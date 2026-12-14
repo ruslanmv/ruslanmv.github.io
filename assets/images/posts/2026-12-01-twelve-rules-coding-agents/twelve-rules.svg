@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 776 372" role="img" aria-label="Twelve rules in six groups: who can ask, what it may change, where its code runs, what it may produce, how long it keeps going, honesty.">
+  <title>The twelve rules, grouped</title>
+  <style>
+    :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel-1:#f6f7fb; --panel-2:#eef0fa;
+      --panel-3:#e5e8fb; --accent:#4f46e5; --accent-s:#6366f1; --ok:#059669; --ok-s:#d1fae5; --bad:#dc2626;
+      --bad-s:#fee2e2; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d;
+      --panel-1:#191b2b; --panel-2:#1e2138; --panel-3:#242847; --accent:#8b8bf5; --accent-s:#a5a5f7;
+      --ok:#34d399; --ok-s:#063d2c; --bad:#f87171; --bad-s:#3f1414; --warn:#fbbf24; } }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; }
+    .h { font-size:17px; font-weight:650; fill:var(--ink); }
+    .h2 { font-size:15px; font-weight:650; fill:var(--ink); }
+    .sub { font-size:13px; fill:var(--muted); }
+    .sm { font-size:11.5px; fill:var(--muted); }
+    .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+    .chip { font-size:12.5px; font-weight:550; fill:var(--ink); }
+    .ok { fill:var(--ok); } .bad { fill:var(--bad); }
+    .card { stroke:var(--border); stroke-width:1.25; }
+    .line { stroke:var(--accent-s); stroke-width:2; fill:none; }
+    .dash { stroke:var(--accent-s); stroke-width:2; fill:none; stroke-dasharray:6 6; }
+    .flow { animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:-24; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+    .blink { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
+    .move { animation: travel 6s linear infinite; } @keyframes travel { from { transform: translateX(0); } to { transform: translateX(var(--dist, 600px)); } }
+    @media (prefers-reduced-motion: reduce) { .flow, .pulse, .blink, .move { animation:none !important; } }
+  </style>
+<rect class="card" x="20" y="20" width="356" height="94" rx="14" fill="var(--panel-1)"/>
+<text class="tag" x="38" y="44">WHO CAN ASK</text>
+<circle cx="50" cy="64" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="50" y="68" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">1</text><text class="chip" x="70" y="68">Unsigned requests</text><text x="350" y="69" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<circle cx="50" cy="94" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="50" y="98" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">2</text><text class="chip" x="70" y="98">Unknown repositories</text><text x="350" y="99" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<rect class="card" x="400" y="20" width="356" height="154" rx="14" fill="var(--panel-1)"/>
+<text class="tag" x="418" y="44">WHAT IT MAY CHANGE</text>
+<circle cx="430" cy="64" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="430" y="68" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">3</text><text class="chip" x="450" y="68">Wider approval</text><text x="730" y="69" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<circle cx="430" cy="94" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="430" y="98" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">4</text><text class="chip" x="450" y="98">Files out of scope</text><text x="730" y="99" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<circle cx="430" cy="124" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="430" y="128" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">5</text><text class="chip" x="450" y="128">Another plan's approval</text><text x="730" y="129" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<circle cx="430" cy="154" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="430" y="158" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">6</text><text class="chip" x="450" y="158">Reused approval</text><text x="730" y="159" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<rect class="card" x="20" y="130" width="356" height="94" rx="14" fill="var(--panel-1)"/>
+<text class="tag" x="38" y="154">WHERE ITS CODE RUNS</text>
+<circle cx="50" cy="174" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="50" y="178" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">7</text><text class="chip" x="70" y="178">Network / writes</text><text x="350" y="179" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<circle cx="50" cy="204" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="50" y="208" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">8</text><text class="chip" x="70" y="208">Your secrets</text><text x="350" y="209" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<rect class="card" x="400" y="190" width="356" height="64" rx="14" fill="var(--panel-1)"/>
+<text class="tag" x="418" y="214">WHAT IT MAY PRODUCE</text>
+<circle cx="430" cy="234" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="430" y="238" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">9</text><text class="chip" x="450" y="238">Unverified PRs</text><text x="730" y="239" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<rect class="card" x="20" y="240" width="356" height="94" rx="14" fill="var(--panel-1)"/>
+<text class="tag" x="38" y="264">HOW LONG IT KEEPS GOING</text>
+<circle cx="50" cy="284" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="50" y="288" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">10</text><text class="chip" x="70" y="288">Ignoring cancel</text><text x="350" y="289" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<circle cx="50" cy="314" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="50" y="318" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">11</text><text class="chip" x="70" y="318">Endless retries</text><text x="350" y="319" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+<rect class="card" x="400" y="270" width="356" height="64" rx="14" fill="var(--panel-1)"/>
+<text class="tag" x="418" y="294">HONESTY</text>
+<circle cx="430" cy="314" r="11" fill="var(--panel-3)" stroke="var(--accent-s)"/><text x="430" y="318" text-anchor="middle" class="sm" style="fill:var(--accent);font-weight:700">12</text><text class="chip" x="450" y="318">Stubs as repairs</text><text x="730" y="319" text-anchor="end" font-size="15" font-weight="700" class="ok">✓</text>
+</svg>

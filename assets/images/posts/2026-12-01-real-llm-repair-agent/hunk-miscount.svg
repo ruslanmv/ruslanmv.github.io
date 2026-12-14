@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 776 290" role="img" aria-label="The hunk header claims four new lines; the hunk has six; git reads four and drops the new return statement; the sandboxed tests catch it.">
+  <title>A miscounted diff hunk drops a line</title>
+  <style>
+    :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel-1:#f6f7fb; --panel-2:#eef0fa;
+      --panel-3:#e5e8fb; --accent:#4f46e5; --accent-s:#6366f1; --ok:#059669; --ok-s:#d1fae5; --bad:#dc2626;
+      --bad-s:#fee2e2; --warn:#d97706; }
+    @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d;
+      --panel-1:#191b2b; --panel-2:#1e2138; --panel-3:#242847; --accent:#8b8bf5; --accent-s:#a5a5f7;
+      --ok:#34d399; --ok-s:#063d2c; --bad:#f87171; --bad-s:#3f1414; --warn:#fbbf24; } }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; }
+    .h { font-size:17px; font-weight:650; fill:var(--ink); }
+    .h2 { font-size:15px; font-weight:650; fill:var(--ink); }
+    .sub { font-size:13px; fill:var(--muted); }
+    .sm { font-size:11.5px; fill:var(--muted); }
+    .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+    .chip { font-size:12.5px; font-weight:550; fill:var(--ink); }
+    .ok { fill:var(--ok); } .bad { fill:var(--bad); }
+    .card { stroke:var(--border); stroke-width:1.25; }
+    .line { stroke:var(--accent-s); stroke-width:2; fill:none; }
+    .dash { stroke:var(--accent-s); stroke-width:2; fill:none; stroke-dasharray:6 6; }
+    .flow { animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:-24; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+    .blink { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
+    .move { animation: travel 6s linear infinite; } @keyframes travel { from { transform: translateX(0); } to { transform: translateX(var(--dist, 600px)); } }
+    @media (prefers-reduced-motion: reduce) { .flow, .pulse, .blink, .move { animation:none !important; } }
+  </style>
+
+  <rect class="card" x="20" y="20" width="360" height="250" rx="14" fill="var(--panel-1)"/><text class="tag" x="40" y="48">WHAT THE MODEL WROTE</text>
+  <text class="mono" x="40" y="82" font-size="14" fill="var(--accent)">@@ -5,3 +5,4 @@</text>
+  <text class="sm" x="210" y="82">says: 4 new lines</text>
+  <text class="mono" x="40" y="110" font-size="14" fill="var(--ink)"> if end &lt; start:</text>
+  <text class="mono" x="40" y="132" font-size="14" fill="var(--ink)">   raise ValueError(...)</text>
+  <text class="mono bad" x="40" y="154" font-size="14">-  return (end - start).days</text>
+  <text class="mono ok" x="40" y="176" font-size="14">+  # count both the start</text>
+  <text class="mono ok" x="40" y="198" font-size="14">+  # and the end date</text>
+  <text class="mono ok" x="40" y="220" font-size="14">+  # (both inclusive)</text>
+  <text class="mono ok blink" x="40" y="242" font-size="14">+  return (end - start).days + 1</text>
+  <rect class="card" x="400" y="20" width="356" height="250" rx="14" fill="var(--panel-2)"/><text class="tag" x="420" y="48">WHAT GIT DID</text>
+  <text class="sub" x="420" y="82">The hunk really has 6 new lines.</text><text class="sub" x="420" y="104">Git trusted the header and read 4.</text>
+  <text class="sub" x="420" y="138">The last line — the new return —</text><text class="sub" x="420" y="160">was silently dropped.</text>
+  <rect x="420" y="184" width="316" height="62" rx="12" fill="var(--bad-s)"/><text class="chip" x="436" y="210" style="fill:var(--bad)">days_between() returned None</text>
+  <text class="sm" x="436" y="232">caught by the sandboxed tests · no PR</text>
+</svg>
