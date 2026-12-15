@@ -1,0 +1,31 @@
+---
+layout: "research"
+sitemap: true
+title: "Verified multi-agent and robotic coordination"
+og_title: "Trustworthy Autonomy | Ruslan Magana Vsevolodovna, PhD"
+permalink: "/research/trustworthy-autonomy/"
+description: "Research by Ruslan Magana Vsevolodovna on multi-agent plan verification, bounded correction and simulation-first evaluation of autonomous robotic systems."
+research_number: "02"
+research_name: "Trustworthy Autonomy"
+research_tag: "Multi-agent systems · Embodied AI"
+research_headline: "Verified multi-agent and robotic coordination"
+research_lead: "How can heterogeneous autonomous agents coordinate reliably when plans, resources or world states change? This research direction investigates verification and bounded repair before execution in controlled simulations."
+research_hero: "/assets/images/research/trustworthy-autonomy-hero.svg"
+research_hero_alt: "Conceptual scene of robotic agents on a shared grid around a verification shield and planned routes"
+topics: ["Plan verification","Bounded correction","ROS 2 simulations","Multi-agent coordination"]
+challenge: "A plan that is syntactically valid may still violate dependencies, allocate a resource twice or direct an agent into an unavailable region. A reliable coordinator must identify invalid proposals and either correct them within explicit limits or hold execution. The research studies that decision process under controlled disturbances."
+questions: [{"title":"Verification","text":"Which typed constraints and state observations identify invalid task batches before simulated dispatch?"},{"title":"Correction","text":"When does bounded local repair improve mission completion relative to guarded scheduling or replanning under matched faults?"},{"title":"Execution feedback","text":"How should rejection, failure, timeout and terminal results change subsequent planning decisions?"}]
+diagram: "/assets/images/research/verified-coordination-architecture.svg"
+diagram_alt: "Mission objective enters planner then verifier; a valid plan goes to simulated execution and terminal result. Invalid plans enter bounded correction and return for verification, or stop when the budget is exhausted."
+diagram_caption: "Conceptual verify–correct–execute cycle. Unresolved violations or exhausted correction budgets lead to hold or stop. Only confirmed terminal success may unlock dependent tasks."
+architecture: "Use a typed task graph, explicit resource and dependency constraints, a state model and an independent checker. A bounded correction policy proposes changes that must be verified again. Execution is simulation-first; terminal outcomes update state rather than treating dispatch as completion."
+method: [{"title":"Freeze task scenarios","text":"Define task graphs, capabilities, dependencies, fault traces, budgets and held-out seeds."},{"title":"Compare strategies","text":"Use guarded scheduling, verify-and-hold, bounded repair and competent replanning where implemented."},{"title":"Inject matched disturbances","text":"Replay identical resource conflicts, blocked paths, missing objects and terminal failures."},{"title":"Evaluate evidence","text":"Record invalid attempts, holds, task outcomes, correction cost and uncertainty; retain negative results."}]
+metrics: [{"title":"Constraint violations","text":"Invalid attempted plans and detected violations against an independent symbolic checker."},{"title":"Mission completion","text":"Successful missions and tasks with explicit denominators, including held and failed cases."},{"title":"Correction cost","text":"Number of correction attempts, verification latency and resource overhead."},{"title":"Execution reliability","text":"Terminal outcomes, timeouts, failure propagation and completion or censored makespan."}]
+boundary: "Symbolic task checks, mock action transport, physics simulation and physical robotics are different evidence levels. A symbolic pass does not certify geometric collision avoidance or real-world safety. Physical operation would require separate validation, qualified supervision and an approved operating envelope. No physical safety or validated performance claim is made here."
+milestones: [{"title":"Controlled symbolic evaluation","text":"Establish deterministic scenarios and explicit outcome semantics."},{"title":"Simulation fidelity","text":"Evaluate transport and, subsequently, independently checked physics-based scenarios."},{"title":"Independent reproduction","text":"Review methods, limitations and approved evidence before public scientific dissemination."}]
+collaboration: "I welcome discussions with researchers and engineers working on multi-agent planning, formal or runtime verification, ROS 2 simulation and responsible autonomous systems."
+other_title: "Distributed intelligence"
+other_url: "/research/distributed-intelligence/"
+other_text: "Resource-efficient inference and distributed computing."
+header: {"og_image":"/assets/images/home/trustworthy-autonomy-desktop.webp"}
+---

@@ -137,11 +137,4 @@ Everything here is reproducible: the [evidence file](https://github.com/ruslanmv
 
 *If you build coding agents: what's the most convincing-but-wrong patch you've seen one produce? I'd love to turn those into test cases.*
 
-<!--
-OWNER CHECKLIST (remove before publishing)
-- [ ] Publish after SelfRepair and GitPilot `ultimate` are released to `master` (the evidence and runner links point
-      there) and GitPilot 0.2.9 is on PyPI (it carries the fixes from #74).
-- [ ] Copy assets/images/posts/2026-12-01-real-llm-repair-agent/ into the blog.
-- [ ] Set the real publish date (front matter, file name, image folder); about two weeks after post 1.
-- [ ] Share on LinkedIn, dev.to and Hacker News on the day.
--->
+

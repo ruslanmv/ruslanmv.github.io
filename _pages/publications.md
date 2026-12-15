@@ -1,7 +1,9 @@
 ---
 title: "Publications"
 layout: single
-excerpt: "List of articles and contributions I've done."
+excerpt: "Scientific publications, conference contributions and research profiles."
+description: "Scientific publications by Ruslan Magana Vsevolodovna, PhD, including nuclear physics research, conference contributions, doctoral thesis and research profile links."
+og_title: "Scientific Publications | Ruslan Magana Vsevolodovna, PhD"
 sitemap: true
 permalink: /publications
 author_profile: true
@@ -16,9 +18,16 @@ header:
 
 
 
-# Research profile:
+# Research profile
 
-  [![orcid](/assets/images/orcid2.png)](https://orcid.org/0000-0001-6754-4238)
+My academic work includes nuclear structure, transfer reactions, nuclear matrix elements and neutrinoless double-beta decay. My current AI research interests connect this scientific background with resource-efficient computing and trustworthy autonomous systems; see [research directions](/labs/#scientific-research).
+
+- [ORCID — 0000-0001-6754-4238](https://orcid.org/0000-0001-6754-4238)
+- [Google Scholar](https://scholar.google.com/citations?user=rWBrOpwAAAAJ)
+- [INSPIRE-HEP](https://inspirehep.net/authors/1073175)
+- [ResearchGate](https://www.researchgate.net/profile/Ruslan_Magana_Vsevolodovna/research)
+
+The list below preserves existing publication references; research in progress is not presented as published work.
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
@@ -144,12 +153,6 @@ header:
   
   DOI: [10.1088/1742-6596/966/1/012021](https://doi.org/10.1088/1742-6596/966/1/012021)
   
-- ### Heavy-ion double-charge-exchange and its relation to neutrinoless double-$β$ decay
-   Physical Review C
-   
-   DOI:[10.1103/PhysRevC.98.061601](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.98.061601)
-
-
 - ### Study of the 18O + 64Ni Two-neutron Transfer Reaction at 84 MeV by MAGNEX
   
   Acta Physica Polonica B
@@ -167,19 +170,6 @@ header:
   
   DOI: [10.1103/PhysRevC.96.044612](https://doi.org/10.1103/physrevc.96.044612)
   
-- ### **Study of the 18o+ 64ni two-neutron transfer reaction at 84 MeV by MAGNEX**
-  DOI: [10.5506/APhysPolB.49.381](https://doi.org/10.5506/APhysPolB.49.381)
-
-- ### **The NUMEN project @ LNS: Status and perspectives**
-  AIP Conference Proceedings
-  
-  DOI: [10.1063/1.5007629](https://doi.org/10.1063/1.5007629)
-  
-- ### **The NUMEN project@ LNS: Status and perspectives***AIP Conference Proceedings*
-   Conference-paper
-  
-  DOI:[10.1063/1.5124592](https://aip.scitation.org/doi/10.1063/1.5124592)
-  
 - ### **An Interacting Quark–Diquark Model***Few-Body Systems*
   Journal-article : Few-Body Systems
   
@@ -192,18 +182,6 @@ header:
    Conference Series
   
   DOI: [10.1088/1742-6596/730/1/012006](https://doi.org/10.1088/1742-6596/730/1/012006)
-  
-- ### **An Interacting Quark--Diquark Model**
-  Few-Body Systems
-  
-  DOI:[10.1007/s00601-016-1139-4](https://link.springer.com/article/10.1007/s00601-016-1139-4)
-
-- ### **An Interacting Quark--Diquark Model; Strange and Nonstrange Baryon Spectroscopy and Other Observables**
-  Few-Body Systems
-
-  DOI: [10.1007/s00601-016-1139-4](https://doi.org/10.1007/s00601-016-1139-4)
-
-  
   
 - ### **Electronic Spectra in Molecular Supersymmetry**
   

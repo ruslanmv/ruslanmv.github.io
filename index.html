@@ -1,14 +1,14 @@
 ---
 layout: splash
 author_profile: false
-description: "Ruslan Magana Vsevolodovna — Senior AI Engineer building agentic AI, machine learning systems, and cloud-native automation. Practical AI solutions, tutorials, and free developer tools with Python, Hugging Face, LangChain, and Kubernetes."
+description: "Ruslan Magana Vsevolodovna — Senior AI Engineer building agentic AI, machine learning systems, and cloud-native automation. Practical AI solutions, tutorials, and free developer tools with Python, Hugging Face, LangChain, and Kubernetes. Explore research and open-source projects in private AI infrastructure, distributed inference, trustworthy agents and scientific computing."
 title: "Ruslan Magana Vsevolodovna"
-og_title: "Ruslan Magana Vsevolodovna"
+og_title: "Ruslan Magana Vsevolodovna, PhD | AI Systems Engineering & Research"
 
 header:
     overlay_image: "/assets/images/header-home.webp"
     og_image: "/assets/images/og-default-header.jpg"
-excerpt: "<div class='header_box'><div class='author__avatar'><img src='/assets/images/avatar.png' itemprop='image'></div>
+excerpt: "<div class='header_box'><div class='author__avatar'><img src='/assets/images/avatar.png' alt='Ruslan Magana Vsevolodovna' itemprop='image'></div>
 <div class='social__links'>
 <a href='mailto:contact@ruslanmv.com'><i class='fas fa-envelope' aria-hidden='true'></i></a>
 <a href='https://github.com/ruslanmv'><i class='fab fa-github' aria-hidden='true'></i></a>
@@ -51,9 +51,86 @@ feature_row2:
 
 {% include feature_row %}
 
-<div class="archive">
+{% if paginator.page == 1 or paginator == nil %}
+<section class="rmv-focus" aria-labelledby="rmv-focus-title">
+  <style>
+    /* Research banners follow the existing homepage feature-card language. */
+    .rmv-focus{clear:both;margin:28px 0 0;padding-top:24px;border-top:1px solid #e3ebe6;color:#18332a}
+    .rmv-focus__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+    .rmv-focus a.rmv-focus__card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:180px;aspect-ratio:2/1;overflow:hidden;border-radius:11px;background:#05231d;color:#fff;text-decoration:none}
+    .rmv-focus__picture{position:absolute;inset:0;z-index:-2;display:block;pointer-events:none}
+    .rmv-focus__image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top;margin:0;border-radius:0}
+    .rmv-focus__card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 28%,rgba(3,19,15,.10) 43%,rgba(3,19,15,.78) 73%,rgba(3,19,15,.96) 100%);pointer-events:none}
+    .rmv-focus__caption{box-sizing:border-box;width:100%;padding:24px}
+    .rmv-focus__card h3{margin:0 0 5px;padding:0;border:0;color:#fff;font-size:clamp(18px,1.55vw,25px);font-weight:700;line-height:1.16;letter-spacing:-.018em;overflow-wrap:anywhere}
+    .rmv-focus__card p{margin:0;color:#92f2d3;font-size:clamp(14px,1.12vw,18px);font-weight:400;line-height:1.35;overflow-wrap:anywhere}
+    .rmv-focus a.rmv-focus__card:visited{color:#fff}
+    .rmv-focus a.rmv-focus__card:focus-visible{outline:3px solid #16825f;outline-offset:3px}
+    /* AI Highlights already supplies its own top divider; only tighten the gap. */
+    .rmv-focus + .rmv-hl{margin-top:28px}
+    @media (hover:hover) and (prefers-reduced-motion:no-preference){
+      .rmv-focus__card,.rmv-focus__image{transition:transform 200ms ease,box-shadow 200ms ease}
+      .rmv-focus__card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,44,35,.12)}
+      .rmv-focus__card:hover .rmv-focus__image{transform:scale(1.025)}
+    }
+    @media(min-width:601px) and (max-width:1023px){
+      .rmv-focus__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+      .rmv-focus__caption{padding:20px}
+    }
+    @media(max-width:600px){
+      .rmv-focus{margin-top:24px;padding-top:24px}
+      .rmv-focus__grid{grid-template-columns:1fr;gap:16px}
+      .rmv-focus a.rmv-focus__card{min-height:164px}
+      .rmv-focus__image{object-position:right center}
+      .rmv-focus__card::before{background:linear-gradient(90deg,rgba(3,19,15,.96) 0%,rgba(3,19,15,.84) 38%,rgba(3,19,15,.18) 76%,transparent 100%),linear-gradient(0deg,rgba(3,19,15,.25),transparent 65%)}
+      .rmv-focus__caption{width:72%;padding:18px}
+      .rmv-focus__card h3{font-size:clamp(19px,4.6vw,23px)}
+      .rmv-focus__card p{font-size:14px}
+    }
+    @media(max-width:360px){.rmv-focus__caption{width:78%;padding:14px}}
+  </style>
+  <header class="rmv-section-header">
+    <h2 class="rmv-section-header__title" id="rmv-focus-title"><span aria-hidden="true">🔬</span> Research &amp; Engineering</h2>
+    <p class="rmv-section-header__subtitle">Research in distributed AI systems</p>
+  </header>
+  <div class="rmv-focus__grid">
+    <a class="rmv-focus__card" href="{{ '/research/distributed-intelligence/' | relative_url }}" aria-labelledby="rmv-focus-card-1" aria-describedby="rmv-focus-desc-1">
+      <picture class="rmv-focus__picture">
+        <source media="(max-width: 600px)" srcset="{{ '/assets/images/home/distributed-intelligence-mobile.webp' | relative_url }}" width="1440" height="640">
+        <img class="rmv-focus__image" src="{{ '/assets/images/home/distributed-intelligence-desktop.webp' | relative_url }}" alt="Central processor connected to four distributed compute nodes" width="1200" height="675" loading="lazy" decoding="async">
+      </picture>
+      <div class="rmv-focus__caption">
+        <h3 id="rmv-focus-card-1">Distributed intelligence</h3>
+        <p id="rmv-focus-desc-1">CPU inference and resource-efficient computing.</p>
+      </div>
+    </a>
+    <a class="rmv-focus__card" href="{{ '/research/trustworthy-autonomy/' | relative_url }}" aria-labelledby="rmv-focus-card-2" aria-describedby="rmv-focus-desc-2">
+      <picture class="rmv-focus__picture">
+        <source media="(max-width: 600px)" srcset="{{ '/assets/images/home/trustworthy-autonomy-mobile.webp' | relative_url }}" width="1440" height="640">
+        <img class="rmv-focus__image" src="{{ '/assets/images/home/trustworthy-autonomy-desktop.webp' | relative_url }}" alt="Autonomous rovers following planned paths beneath a verification shield" width="1200" height="675" loading="lazy" decoding="async">
+      </picture>
+      <div class="rmv-focus__caption">
+        <h3 id="rmv-focus-card-2">Trustworthy autonomy</h3>
+        <p id="rmv-focus-desc-2">Verification and multi-agent systems.</p>
+      </div>
+    </a>
+    <a class="rmv-focus__card" href="{{ '/projects/' | relative_url }}" aria-labelledby="rmv-focus-card-3" aria-describedby="rmv-focus-desc-3">
+      <picture class="rmv-focus__picture">
+        <source media="(max-width: 600px)" srcset="{{ '/assets/images/home/open-source-engineering-mobile.webp' | relative_url }}" width="1440" height="640">
+        <img class="rmv-focus__image" src="{{ '/assets/images/home/open-source-engineering-desktop.webp' | relative_url }}" alt="Layered code panels, branching connections and modular software components" width="1200" height="675" loading="lazy" decoding="async">
+      </picture>
+      <div class="rmv-focus__caption">
+        <h3 id="rmv-focus-card-3">Open-source engineering</h3>
+        <p id="rmv-focus-desc-3">Private AI infrastructure and practical development tools.</p>
+      </div>
+    </a>
+  </div>
+</section>
+{% endif %}
 
 {% include home-highlights.html %}
+
+<div class="archive">
 
 <h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
 

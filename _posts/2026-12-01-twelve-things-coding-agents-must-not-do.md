@@ -119,11 +119,3 @@ The whole suite is open: [`tests/e2e/agent_repair`](https://github.com/ruslanmv/
 
 *So — what would your rule thirteen be?*
 
-<!--
-OWNER CHECKLIST (remove before publishing)
-- [ ] Publish after SelfRepair `ultimate` is released to `master` (the evidence and test links point there) and after
-      post 2, which it links to.
-- [ ] Copy assets/images/posts/2026-12-01-twelve-rules-coding-agents/ into the blog.
-- [ ] Set the real publish date (front matter, file name, image folder).
-- [ ] Share on LinkedIn, dev.to and Hacker News on the day.
--->

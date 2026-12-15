@@ -16,7 +16,7 @@ pj_intro: "Applied AI systems, infrastructure tools, and research prototypes."
 # ---- Premium project cards (with quick-details modal) ----
 featured:
   - title: "GitPilot"
-    desc: "The first open-source multi-agent AI coding assistant."
+    desc: "An open-source multi-agent AI coding assistant."
     long: "GitPilot orchestrates a team of specialized agents — Explorer, Planner, Coder, and Reviewer — that collaborate like a real engineering team: read the repository, draft a step-by-step plan, write and test the changes, then review and open a pull request. It runs in VS Code, the web, and the CLI, works with any LLM (OpenAI, Claude, IBM watsonx, Ollama, OllaBridge), and is private by default."
     status: "Live"
     category: "AI Coding Assistant"
@@ -86,7 +86,7 @@ featured:
       - "Outbound WebSocket nodes work behind NAT and firewalls."
       - "Smart router, admin dashboard, and model catalog."
     url: "https://ollabridge.com"
-    github: "https://github.com/ruslanmv"
+    github: "https://github.com/ruslanmv/ollabridge"
     docs: "https://pypi.org/project/ollabridge/"
   - title: "MedOS"
     desc: "A private, multilingual medical assistant aligned with WHO, CDC, and NHS guidance."

@@ -3,6 +3,7 @@ title: "Ruslan Labs"
 permalink: /labs/
 layout: labs
 excerpt: "Live AI systems, research prototypes, and applied experiments built at the intersection of machine learning, agents, and scientific computing."
+description: "Ruslan Magana Vsevolodovna’s research directions in distributed inference and trustworthy autonomous systems, alongside public AI demos and open-source engineering projects."
 sitemap: true
 canonical_url: https://ruslanmv.com/labs/
 header:
@@ -12,7 +13,7 @@ tags: [agent-matrix, demos]
 # ---- Hero ----
 labs_title: "Ruslan Labs"
 labs_subtitle: "Live AI systems, research prototypes, and applied experiments."
-labs_intro: "A curated collection of public AI systems, infrastructure tools, and research prototypes built at the intersection of machine learning, agents, and scientific computing. Everything here is functional, public, and one click away."
+labs_intro: "A curated collection of public AI systems, infrastructure tools, and research prototypes built at the intersection of machine learning, agents, and scientific computing. Explore public systems and prototypes below, together with the scientific questions guiding my ongoing research."
 
 # ---- Featured (flagship) ----
 featured:

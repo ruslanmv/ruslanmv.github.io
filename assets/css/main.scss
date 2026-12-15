@@ -428,3 +428,40 @@ h3.archive__date {
   /* wider, more forgiving touch target on phones; line stays thin */
   .article-audio__seek { width: 60vw; max-width: 300px; padding: 15px 0; }
 }
+
+/* Shared homepage section headings — Research & Engineering and AI Highlights.
+   Keep the typography, spacing and divider identical in both sections. */
+.page__content .rmv-section-header {
+  text-align: center;
+  margin: 0 0 22px;
+}
+.page__content .rmv-section-header__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #12382d;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.rmv-section-header__title::after {
+  content: "";
+  display: block;
+  width: 50%;
+  min-width: 120px;
+  max-width: 42rem;
+  height: 1px;
+  margin: 12px auto;
+  background: #e3ebe6;
+}
+.page__content .rmv-section-header__subtitle {
+  margin: 0;
+  color: #68736d;
+  font-size: .84rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+@media (max-width: 600px) {
+  .page__content .rmv-section-header { margin-bottom: 20px; }
+}

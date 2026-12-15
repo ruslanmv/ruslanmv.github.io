@@ -12,23 +12,13 @@
      Both sources rebuild themselves daily, so these cards update on their own.
      If a fetch fails, the static fallback content below is shown as-is.
      ========================================================================== -->
-<section class="rmv-hl" aria-label="Today's AI Highlights">
+<section class="rmv-hl" aria-labelledby="rmv-hl-title">
   <style>
     /* Compact: the cards match the height & rhythm of the Recent posts card,
        so they read as part of the blog layout, not full-width banners. */
-    /* No divider above this section — just comfortable open spacing. */
-    .rmv-hl { margin: 2em 0 1.25em; }
-    .rmv-hl__head { text-align: center; margin: 0 0 1rem; }
-    .rmv-hl__head-title {
-      margin: 0 0 .25rem;
-      font-size: 1.4rem;
-      line-height: 1.2;
-      font-weight: 700;
-      color: #1b1f1d;
-      letter-spacing: -.01em;
-    }
-    .rmv-hl__head-sub { margin: 0; color: #828983; font-size: .84rem; font-weight: 400; line-height: 1.45; }
-    @media (max-width: 600px) { .rmv-hl__head-title { font-size: 1.22rem; } }
+    /* Full-width heading aligned with the homepage; retain the archive card layout. */
+    .rmv-hl { display: flow-root; clear: both; margin: clamp(48px,4vw,64px) 0 0; padding-top: 24px; border-top: 1px solid #cad9d2; }
+    .rmv-hl .rmv-hl__cards { margin-top: 0; margin-bottom: 0; }
     .rmv-hl__card {
       display: block;
       background: #ffffff;
@@ -154,11 +144,12 @@
     }
   </style>
 
-  <div class="rmv-hl__head">
-    <h2 class="rmv-hl__head-title">✨ Today&rsquo;s AI Highlights</h2>
-    <p class="rmv-hl__head-sub">Curated AI rankings, news, and trend analysis &mdash; updated daily.</p>
-  </div>
+  <header class="rmv-section-header">
+    <h2 class="rmv-section-header__title" id="rmv-hl-title"><span aria-hidden="true">✨</span> Today&rsquo;s AI Highlights</h2>
+    <p class="rmv-section-header__subtitle">Curated AI rankings, news, and trend analysis &mdash; updated daily.</p>
+  </header>
 
+  <div class="archive rmv-hl__cards">
   <!-- Featured Trend -->
   <a class="rmv-hl__card" id="rmv-hl-trend" href="/news-and-trends/" aria-label="Read full trend analysis">
     <span class="rmv-hl__banner" data-banner="trend"></span>
@@ -186,6 +177,7 @@
       <p class="rmv-hl__desc" data-field="summary">Today&rsquo;s best AI repository, paper, package, course or tutorial.</p>
       <a class="rmv-hl__cta" id="rmv-hl-pick-cta" href="/Best-of-the-Best/" aria-label="View all Best-of-the-Best rankings">View full ranking <span class="rmv-hl__arrow" aria-hidden="true">→</span></a>
     </div>
+  </div>
   </div>
 </section>
 

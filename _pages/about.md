@@ -1,7 +1,8 @@
 ---
 title: "About"
 layout: single
-description: "Ruslan Magana Vsevolodovna — Senior AI Engineer and Physicist (PhD) building governed, production-grade agentic AI: multi-agent systems, LLMs, and cloud-native MLOps."
+description: "Ruslan Magana Vsevolodovna — Senior AI Engineer and Physicist (PhD) building governed, production-grade agentic AI: multi-agent systems, LLMs, and cloud-native MLOps. Research interests include distributed inference, trustworthy autonomous systems, scientific computing and private AI infrastructure."
+og_title: "About Ruslan Magana Vsevolodovna, PhD | AI Systems Engineering & Research"
 excerpt: "Hi there! I'm Ruslan Magana Vsevolodovna."
 sitemap: true
 permalink: /about/
@@ -37,6 +38,8 @@ header:
 
 <p class="about-lead">Senior AI Engineer — building governed, production-grade agentic AI.</p>
 
+<p>Physicist (PhD) and AI systems engineer with research interests in distributed intelligence, trustworthy AI and scientific computing.</p>
+
 I design and ship **multi-agent AI platforms** that actually hold up in enterprise environments — combining reasoning, execution, safety, and cost-awareness into systems that are reliable, not just demos. My work spans LLM applications, national-scale data platforms, and cloud-native MLOps.
 
 Before AI engineering, I trained as a **physicist (PhD)** — and the same research-driven mindset I used to study the universe now goes into building scalable, secure AI infrastructure.
@@ -48,6 +51,26 @@ Before AI engineering, I trained as a **physicist (PhD)** — and the same resea
 - **Agentic & multi-agent systems** — orchestration, reasoning, tool use, and safety enforcement with MCP, LangGraph, CrewAI, and BeeAI.
 - **Generative AI & LLMs** — RAG, fine-tuning (PEFT/LoRA), and prompt engineering with Hugging Face and PyTorch.
 - **Cloud-native MLOps** — Kubernetes/OpenShift, Docker/Podman, Terraform, and CI/CD across AWS, Azure, Google Cloud, and IBM Cloud.
+
+## Research interests and open-source engineering
+
+My research interests bring together two complementary questions:
+
+- **Distributed intelligence:** how can resource-constrained systems run language models efficiently, and how should we evaluate performance and reliability across different computing environments?
+- **Trustworthy autonomous systems:** how can multi-agent plans be verified, corrected and evaluated before execution, including simulation-first investigations of embodied AI?
+
+These are ongoing research directions, not claims of published AI results or validated physical robot operation. See [research directions and demos](/labs/#scientific-research) and [scientific publications](/publications).
+
+My public engineering projects include [OllaBridge](https://github.com/ruslanmv/ollabridge), an open-source model gateway, [GitPilot](https://github.com/ruslanmv/gitpilot), an AI coding assistant, and [SelfRepair](https://github.com/ruslanmv/SelfRepair), a repository maintenance and AI-assisted repair project. Their repositories describe implementation details and current status.
+
+## Research and professional profiles
+
+- [ORCID — 0000-0001-6754-4238](https://orcid.org/0000-0001-6754-4238)
+- [Google Scholar](https://scholar.google.com/citations?user=rWBrOpwAAAAJ)
+- [INSPIRE-HEP](https://inspirehep.net/authors/1073175)
+- [GitHub](https://github.com/ruslanmv) and [LinkedIn](https://www.linkedin.com/in/ruslanmv)
+
+For research collaborations, technical discussions or speaking invitations, use the [contact page](/contact/).
 
 ## My journey
 
