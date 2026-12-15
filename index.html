@@ -51,11 +51,66 @@ feature_row2:
 
 {% include feature_row %}
 
+<style>
+  /* Critical homepage header styles travel with the HTML, even with cached theme CSS. */
+  .page__content .rmv-focus,
+  .page__content .rmv-hl {
+    margin: 20px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid #e3ebe6;
+  }
+  .page__content .rmv-section-header {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 0;
+    text-align: center;
+  }
+  .page__content .rmv-section-header__title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: center;
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: #12382d;
+  }
+  .page__content .rmv-section-header__title::after {
+    content: "";
+    display: block;
+    width: 50%;
+    max-width: 42rem;
+    height: 1px;
+    margin: 8px auto;
+    background: #e3ebe6;
+  }
+  .page__content .rmv-section-header__subtitle {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #68736d;
+    font-size: .84rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  @media (max-width: 600px) {
+    .page__content .rmv-focus,
+    .page__content .rmv-hl {
+      margin-top: 16px;
+      padding-top: 14px;
+    }
+    .page__content .rmv-section-header { margin-bottom: 14px; }
+  }
+</style>
+
 {% if paginator.page == 1 or paginator == nil %}
 <section class="rmv-focus" aria-labelledby="rmv-focus-title">
   <style>
     /* Research banners follow the existing homepage feature-card language. */
-    .rmv-focus{clear:both;margin:28px 0 0;padding-top:24px;border-top:1px solid #e3ebe6;color:#18332a}
+    .rmv-focus{clear:both;color:#18332a}
     .rmv-focus__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
     .rmv-focus a.rmv-focus__card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:180px;aspect-ratio:2/1;overflow:hidden;border-radius:11px;background:#05231d;color:#fff;text-decoration:none}
     .rmv-focus__picture{position:absolute;inset:0;z-index:-2;display:block;pointer-events:none}
@@ -66,8 +121,6 @@ feature_row2:
     .rmv-focus__card p{margin:0;color:#92f2d3;font-size:clamp(14px,1.12vw,18px);font-weight:400;line-height:1.35;overflow-wrap:anywhere}
     .rmv-focus a.rmv-focus__card:visited{color:#fff}
     .rmv-focus a.rmv-focus__card:focus-visible{outline:3px solid #16825f;outline-offset:3px}
-    /* AI Highlights already supplies its own top divider; only tighten the gap. */
-    .rmv-focus + .rmv-hl{margin-top:28px}
     @media (hover:hover) and (prefers-reduced-motion:no-preference){
       .rmv-focus__card,.rmv-focus__image{transition:transform 200ms ease,box-shadow 200ms ease}
       .rmv-focus__card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,44,35,.12)}
@@ -78,7 +131,6 @@ feature_row2:
       .rmv-focus__caption{padding:20px}
     }
     @media(max-width:600px){
-      .rmv-focus{margin-top:24px;padding-top:24px}
       .rmv-focus__grid{grid-template-columns:1fr;gap:16px}
       .rmv-focus a.rmv-focus__card{min-height:164px}
       .rmv-focus__image{object-position:right center}
