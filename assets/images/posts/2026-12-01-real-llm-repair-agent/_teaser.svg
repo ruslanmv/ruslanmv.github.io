@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" width="1100" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
   <defs>
-    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0c18"/>
-      <stop offset=".45" stop-color="#111536"/><stop offset="1" stop-color="#0c1026"/></linearGradient>
-    <radialGradient id="glowA" cx="18%" cy="22%" r="55%"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
-    <radialGradient id="glowB" cx="82%" cy="82%" r="52%"><stop offset="0" stop-color="#3ddc97" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
-    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
-    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".085"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity=".028"/></linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".032"/></pattern>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a0c18"/><stop offset=".45" stop-color="#111536"/><stop offset="1" stop-color="#0c1026"/></linearGradient>
+    <radialGradient id="glowA" cx="30%" cy="20%" r="65%"><stop stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="72%" cy="62%" r="55%"><stop stop-color="#3ddc97" stop-opacity=".22"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".035"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
   </defs>
-  <style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-    .k{font-size:15px;font-weight:700;letter-spacing:.16em;fill:#3ddc97}.t{font-weight:750;fill:#f4f5fb}
-    .s{fill:#b9bdd6}.c{fill:url(#cardFill);stroke:#ffffff;stroke-opacity:.14}.l{fill:#e9eaf3;font-weight:600}
-    .m{fill:#9ea3c2}.d{stroke:#818cf8;stroke-width:3;fill:none;stroke-dasharray:8 9}</style>
-  <rect width="100%" height="100%" fill="url(#ground)"/><rect width="100%" height="100%" fill="url(#grid)"/>
-  <rect width="100%" height="100%" fill="url(#glowA)"/><rect width="100%" height="100%" fill="url(#glowB)"/><text class="k" x="60" y="100" font-size="15">A REAL MODEL IN THE LOOP</text><text class="t" x="60" y="170" font-size="46">What broke when my</text><text class="t" x="60" y="228" font-size="46">repair agent got a real LLM</text><g transform="scale(.8)"><g transform="translate(470,40)">
-  <rect class="c" x="0" y="60" width="250" height="300" rx="18"/>
-  <text class="l mono" x="22" y="104" font-size="17" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">--- a/dates.py</text>
-  <text class="l mono" x="22" y="134" font-size="17" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">+++ b/dates.py</text>
-  <text x="22" y="164" font-size="17" fill="#818cf8" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">@@ -5,3 +5,4 @@</text>
-  <text x="22" y="200" font-size="17" fill="#fca5a5" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">-  return days</text>
-  <text x="22" y="230" font-size="17" fill="#86efac" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">+  # count both ends</text>
-  <text x="22" y="260" font-size="17" fill="#86efac" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">+  return days + 1</text>
-  <rect x="300" y="20" width="20" height="380" rx="10" fill="#f87171" opacity=".85"/>
-  <rect class="c" x="350" y="120" width="230" height="170" rx="18"/>
-  <text class="l" x="374" y="168" font-size="22">Tests in</text><text class="l" x="374" y="198" font-size="22">a sandbox</text>
-  <text x="374" y="244" font-size="20" fill="#f87171" font-weight="700">✗ stopped</text>
-  <text class="m" x="374" y="272" font-size="15">no pull request</text></g></g></svg>
+  <rect width="1100" height="480" fill="url(#ground)"/>
+  <rect width="1100" height="480" fill="url(#grid)"/>
+  <rect width="1100" height="480" fill="url(#glowA)"/>
+  <rect width="1100" height="480" fill="url(#glowB)"/>
+  <!-- Abstract code diff, verification gate and approved check; no text. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="358" y="93" width="176" height="168" rx="15" fill="url(#cardFill)" stroke="#818cf8" stroke-width="2"/>
+    <path d="M358 124h176" stroke="#818cf8" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="375" cy="109" r="3.5" fill="#f87171"/><circle cx="387" cy="109" r="3.5" fill="#fbbf24"/><circle cx="399" cy="109" r="3.5" fill="#5eead4"/>
+    <path d="M380 145h78m-60 12h110" stroke="#a5b4fc" stroke-width="5" opacity=".8"/>
+    <rect x="371" y="169" width="150" height="27" rx="5" fill="#f87171" fill-opacity=".13"/>
+    <path d="M382 182h12m10 0h92" stroke="#f87171" stroke-width="4"/>
+    <rect x="371" y="204" width="150" height="39" rx="5" fill="#3ddc97" fill-opacity=".14"/>
+    <path d="M382 216h12m-6-6v12m16-6h95m-95 14h72" stroke="#5eead4" stroke-width="4"/>
+    <path d="M537 177h38m-10-8 10 8-10 8" stroke="#818cf8" stroke-width="3" fill="none"/>
+    <path d="M585 109v136" stroke="#f87171" stroke-width="9" opacity=".85"/>
+    <path d="M598 177h20" stroke="#818cf8" stroke-width="3" stroke-dasharray="4 5"/>
+    <path d="M674 102l56 21v53c0 34-24 57-56 70-32-13-56-36-56-70v-53Z" fill="url(#cardFill)" stroke="#5eead4" stroke-width="2.5"/>
+    <path d="M651 174l16 16 31-35" stroke="#5eead4" stroke-width="7" fill="none"/>
+  </g>
+</svg>

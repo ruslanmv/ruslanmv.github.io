@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+<main class="rmv-research" id="main">
+  <nav class="rr-crumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/labs/#scientific-research' | relative_url }}">Labs</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.research_name | escape }}</span></nav>
+  <header class="rr-hero">
+    <div class="rr-hero-copy">
+      <p class="rr-eyebrow">Research {{ page.research_number }} <span aria-hidden="true">·</span> {{ page.research_name | escape }}</p>
+      <h1>{{ page.research_headline | escape }}</h1>
+      <p class="rr-lead">{{ page.research_lead | escape }}</p>
+      <p class="rr-author"><a href="{{ '/about/' | relative_url }}">Ruslan Magana Vsevolodovna, PhD</a><span>Ongoing research direction</span></p>
+      <a class="rr-primary" href="#methodology">Research methodology <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="rr-hero-art"><img src="{{ page.research_hero | relative_url }}" alt="{{ page.research_hero_alt | escape }}" width="800" height="640" fetchpriority="high" decoding="async"></div>
+  </header>
+  <div class="rr-topics" aria-label="Research topics">{% for topic in page.topics %}<span>{{ topic | escape }}</span>{% endfor %}</div>
+  <nav class="rr-nav" aria-label="On this page">
+    <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#methodology">Methodology</a><a href="#evaluation">Evaluation</a><a href="#progress">Research progress</a><a href="#collaboration">Collaboration</a>
+  </nav>
+  <div class="rr-reading">
+    <section class="rr-section" id="overview">
+      <p class="rr-eyebrow">01 / Scientific challenge</p><h2>The research question</h2>
+      <p class="rr-standfirst">{{ page.challenge | escape }}</p>
+      <div class="rr-question-grid">{% for q in page.questions %}<article class="rr-question"><span class="rr-index">Q{{ forloop.index }}</span><h3>{{ q.title | escape }}</h3><p>{{ q.text | escape }}</p></article>{% endfor %}</div>
+    </section>
+    <section class="rr-section" id="architecture">
+      <p class="rr-eyebrow">02 / System design</p><h2>Conceptual architecture</h2>
+      <p>{{ page.architecture | escape }}</p>
+      <figure class="rr-diagram"><img src="{{ page.diagram | relative_url }}" alt="{{ page.diagram_alt | escape }}" width="760" height="580" loading="lazy" decoding="async"><figcaption>{{ page.diagram_caption | escape }} <a class="rr-diagram-link" href="{{ page.diagram | relative_url }}">View full-size diagram</a></figcaption></figure>
+    </section>
+    <section class="rr-section" id="methodology">
+      <p class="rr-eyebrow">03 / Experimental design</p><h2>Research methodology</h2>
+      <p>The proposed protocol emphasizes comparable conditions, explicit assumptions and repeatable evaluation.</p>
+      <ol class="rr-steps">{% for step in page.method %}<li><span class="rr-index" aria-hidden="true">0{{ forloop.index }}</span><div><h3>{{ step.title | escape }}</h3><p>{{ step.text | escape }}</p></div></li>{% endfor %}</ol>
+    </section>
+    <section class="rr-section" id="evaluation">
+      <p class="rr-eyebrow">04 / Evidence</p><h2>What we aim to measure</h2>
+      <div class="rr-metrics">{% for metric in page.metrics %}<article><h3>{{ metric.title | escape }}</h3><p>{{ metric.text | escape }}</p></article>{% endfor %}</div>
+      <aside class="rr-boundary" aria-label="Research boundaries"><h3>Scope and limitations</h3><p>{{ page.boundary | escape }}</p></aside>
+    </section>
+    <section class="rr-section" id="progress">
+      <p class="rr-eyebrow">05 / Research progress</p><h2>From questions to reproducible evidence</h2>
+      <p>The following are proposed milestones, not completed experimental results or a publication schedule.</p>
+      <ol class="rr-milestones">{% for milestone in page.milestones %}<li><span class="rr-milestone-marker" aria-hidden="true">{{ forloop.index }}</span><div><h3>{{ milestone.title | escape }}</h3><p>{{ milestone.text | escape }}</p></div></li>{% endfor %}</ol>
+      <div class="rr-publications"><div><h3>Publications &amp; reproducibility</h3><p>Approved findings, manuscripts and reproducibility artifacts will be linked when available. The existing publication record documents my scientific background; it is not evidence of results from this ongoing AI study.</p></div><a href="{{ '/publications' | relative_url }}">Publication record <span aria-hidden="true">→</span></a></div>
+    </section>
+    <section class="rr-collaboration" id="collaboration">
+      <p class="rr-eyebrow">06 / Collaboration</p><h2>Let's investigate these questions together.</h2><p>{{ page.collaboration | escape }}</p><a class="rr-primary" href="{{ '/contact/' | relative_url }}">Contact for research collaboration</a>
+      <div class="rr-profile-links"><a href="{{ '/about/' | relative_url }}">Research background</a><a href="https://orcid.org/0000-0001-6754-4238">ORCID</a><a href="https://github.com/ruslanmv">GitHub</a></div>
+    </section>
+    <nav class="rr-next" aria-label="Related research"><a href="{{ '/labs/#scientific-research' | relative_url }}">← All research directions</a><a href="{{ page.other_url | relative_url }}"><span>Complementary research</span><strong>{{ page.other_title | escape }} →</strong><small>{{ page.other_text | escape }}</small></a></nav>
+  </div>
+</main>

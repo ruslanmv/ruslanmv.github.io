@@ -1,19 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" width="1100" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
   <defs>
-    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0c18"/>
-      <stop offset=".45" stop-color="#111536"/><stop offset="1" stop-color="#0c1026"/></linearGradient>
-    <radialGradient id="glowA" cx="18%" cy="22%" r="55%"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
-    <radialGradient id="glowB" cx="82%" cy="82%" r="52%"><stop offset="0" stop-color="#3ddc97" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
-    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
-    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".085"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity=".028"/></linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".032"/></pattern>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a0c18"/><stop offset=".45" stop-color="#111536"/><stop offset="1" stop-color="#0c1026"/></linearGradient>
+    <radialGradient id="glowA" cx="30%" cy="20%" r="65%"><stop stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="72%" cy="62%" r="55%"><stop stop-color="#3ddc97" stop-opacity=".22"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".035"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
   </defs>
-  <style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-    .k{font-size:15px;font-weight:700;letter-spacing:.16em;fill:#3ddc97}.t{font-weight:750;fill:#f4f5fb}
-    .s{fill:#b9bdd6}.c{fill:url(#cardFill);stroke:#ffffff;stroke-opacity:.14}.l{fill:#e9eaf3;font-weight:600}
-    .m{fill:#9ea3c2}.d{stroke:#818cf8;stroke-width:3;fill:none;stroke-dasharray:8 9}</style>
-  <rect width="100%" height="100%" fill="url(#ground)"/><rect width="100%" height="100%" fill="url(#grid)"/>
-  <rect width="100%" height="100%" fill="url(#glowA)"/><rect width="100%" height="100%" fill="url(#glowB)"/><text class="k" x="60" y="100" font-size="15">GOVERNING AI CODING AGENTS</text><text class="t" x="60" y="170" font-size="46">12 things an AI coding</text><text class="t" x="60" y="228" font-size="46">agent must never do</text><g transform="scale(.8)"><g transform="translate(560,40)"><path d="M184 0 L368 50 L368 230 C368 330 280 380 184 410 C88 380 0 330 0 230 L0 50 Z" fill="url(#cardFill)" stroke="#ffffff" stroke-opacity=".16"/><rect x="40" y="70" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="80" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">1</text><rect x="136" y="70" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="176" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">2</text><rect x="232" y="70" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="272" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">3</text><rect x="40" y="150" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="80" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">4</text><rect x="136" y="150" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="176" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">5</text><rect x="232" y="150" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="272" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">6</text><rect x="40" y="230" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="80" y="270" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">7</text><rect x="136" y="230" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="176" y="270" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">8</text><rect x="232" y="230" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="272" y="270" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">9</text><rect x="40" y="310" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="80" y="350" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">10</text><rect x="136" y="310" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="176" y="350" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">11</text><rect x="232" y="310" width="80" height="64" rx="12" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/><text x="272" y="350" text-anchor="middle" font-size="22" font-weight="700" fill="#e9eaf3">12</text></g></g></svg>
+  <rect width="1100" height="480" fill="url(#ground)"/>
+  <rect width="1100" height="480" fill="url(#grid)"/>
+  <rect width="1100" height="480" fill="url(#glowA)"/>
+  <rect width="1100" height="480" fill="url(#glowB)"/>
+  <!-- Shield with twelve visual checks, not numbered labels. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M550 48l142 39v87c0 72-61 111-142 145-81-34-142-73-142-145V87Z" fill="url(#cardFill)" stroke="#818cf8" stroke-width="2.5"/>
+    <path d="M550 65l125 34v75c0 63-53 96-125 129-72-33-125-66-125-129V99Z" fill="#111536" fill-opacity=".42" stroke="#5eead4" stroke-opacity=".25"/>
+    <rect x="460" y="115" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M470 134l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="506" y="115" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M516 134l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="552" y="115" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M562 134l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="598" y="115" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M608 134l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="460" y="161" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M470 180l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="506" y="161" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M516 180l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="552" y="161" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M562 180l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="598" y="161" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M608 180l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="460" y="207" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M470 226l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="506" y="207" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M516 226l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="552" y="207" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M562 226l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+    <rect x="598" y="207" width="38" height="38" rx="8" fill="#3ddc97" fill-opacity=".14" stroke="#3ddc97" stroke-opacity=".7"/><path d="M608 226l6 6 13-14" stroke="#5eead4" stroke-width="3.5" fill="none"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 {% assign u = page.url %}
 {% assign sect = "home" %}
 {% if u contains "/about" or u contains "/certifications" or u contains "/personas-and-memory" %}{% assign sect = "About" %}
-{% elsif u contains "/projects" or u contains "/labs" or u contains "/alive-system" %}{% assign sect = "Work" %}
+{% elsif u contains "/projects" or u contains "/labs" or u contains "/research/" or u contains "/alive-system" %}{% assign sect = "Work" %}
 {% elsif u contains "/essays" or u contains "/blog" %}{% assign sect = "Writing" %}
 {% elsif u contains "/publications" %}{% assign sect = "Publications" %}
 {% elsif u contains "/talks" %}{% assign sect = "Talks" %}

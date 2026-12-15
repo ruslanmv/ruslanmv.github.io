@@ -18,7 +18,7 @@ locale                   : "en"
 title                    : "Ruslan Magana Vsevolodovna"
 title_separator          : "-"
 name                     : "Ruslan Magana Vsevolodovna"
-description              : "Ruslan Magana Vsevolodovna — Senior AI Engineer building agentic AI, machine learning systems, and cloud-native automation. Practical AI solutions, tutorials, and free developer tools."
+description              : "Ruslan Magana Vsevolodovna — Senior AI Engineer building agentic AI, machine learning systems, and cloud-native automation. Practical AI solutions, tutorials, and free developer tools. Explore research and open-source projects in private AI infrastructure, distributed inference, trustworthy agents and scientific computing."
 url                      : "https://ruslanmv.com"
 # baseurl                  : "/"
 repository               : "ruslanmv/ruslanmv.github.io"
@@ -97,6 +97,10 @@ social:
     - "https://twitter.com/ruslanmv_"
     - "https://keybase.io/ruslanmv"
     - "https://podcastindex.social/@ruslanmv"
+    - "https://orcid.org/0000-0001-6754-4238"
+    - "https://scholar.google.com/citations?user=rWBrOpwAAAAJ"
+    - "https://inspirehep.net/authors/1073175"
+    - "https://www.researchgate.net/profile/Ruslan_Magana_Vsevolodovna/research"
 
 # Analytics
 analytics:
@@ -110,11 +114,12 @@ analytics:
 author:
   name             : "Ruslan Magana Vsevolodovna"
   avatar           : "/assets/images/avatar.png"
-  bio              : "Senior AI Engineer · Agentic AI &amp; Multi-Agent Systems"
+  bio              : "Senior AI Engineer · Agentic AI &amp; Multi-Agent Systems · Physicist (PhD) · Distributed computing"
+  job_title        : "Senior AI Engineer"
   location         : "Genoa, Italy"
   email            : "contact@ruslanmv.com"
   uri              :
-  home             : # null (default), "absolute or relative url to link to author home"
+  home             : "/about/" # Canonical author biography
   bitbucket        :
   codepen          :
   dribbble         :

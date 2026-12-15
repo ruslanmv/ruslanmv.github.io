@@ -113,12 +113,13 @@ body.layout--labs .page__hero--overlay { display: none; }
 .lb-featured__open:hover { border-color: var(--lb-accent); color: var(--lb-accent-deep); }
 
 /* ---- Card grid -------------------------------------------------------- */
-.lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.1rem; }
+.lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.1rem; }
 .lb-card {
   display: flex; flex-direction: column; background: var(--lb-card);
   border: 1px solid var(--lb-line); border-radius: 18px; overflow: hidden;
   text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
+.lb-research-grid a.lb-card:focus-visible { outline: 3px solid var(--lb-accent-deep); outline-offset: 4px; }
 .lb-card:hover { border-color: var(--lb-accent); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,0.07); }
 .lb-card__media { aspect-ratio: 16 / 9; background: #0d1320; overflow: hidden; }
 .lb-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -129,6 +130,62 @@ body.layout--labs .page__hero--overlay { display: none; }
 .lb-card:hover .lb-card__open { color: var(--lb-accent-deep); }
 .lb-card__open .arr { transition: transform 0.15s ease; }
 .lb-card:hover .lb-card__open .arr { transform: translateX(3px); }
+
+/* ---- Scientific research: a two-column editorial collection ---------- */
+#scientific-research { scroll-margin-top: 5rem; }
+#scientific-research .labs__section-sub { max-width: 62rem; }
+#scientific-research .lb-research-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+  align-items: stretch;
+}
+#scientific-research .lb-card {
+  min-width: 0;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px rgba(15, 54, 43, 0.035), 0 12px 28px rgba(15, 54, 43, 0.045);
+}
+#scientific-research .lb-card:hover {
+  border-color: var(--lb-line);
+  transform: none;
+  box-shadow: 0 2px 6px rgba(15, 54, 43, 0.035), 0 12px 28px rgba(15, 54, 43, 0.045);
+}
+#scientific-research .lb-card__media {
+  aspect-ratio: 16 / 9;
+  background: #e9eee6;
+  border-bottom: 1px solid var(--lb-line);
+}
+#scientific-research .lb-card__media img { object-position: center; }
+#scientific-research .lb-card__body { padding: clamp(1rem, 2.4vw, 1.5rem); }
+#scientific-research .lb-meta { margin: 0 0 0.65rem; }
+#scientific-research .lb-card__title {
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  margin: 0 0 0.6rem;
+}
+#scientific-research .lb-card__desc { line-height: 1.65; }
+#scientific-research .lb-research-links {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lb-line);
+  line-height: 1.65;
+}
+#scientific-research .lb-research-links a {
+  color: var(--lb-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+#scientific-research .lb-research-links a:focus-visible {
+  outline: 2px solid var(--lb-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (max-width: 700px) {
+  #scientific-research .lb-research-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---- Footer note ------------------------------------------------------ */
 .labs__foot { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--lb-line); color: var(--lb-muted); font-size: 1rem; }
@@ -160,7 +217,7 @@ body.layout--labs .page__hero--overlay { display: none; }
         {% if A.avatar %}<img src="{{ A.avatar | relative_url }}" alt="{{ A.name }}">{% endif %}
         <div>
           <div class="nm">{{ A.name }}</div>
-          <div class="rl">Machine Learning Engineer · Data Scientist · Physicist</div>
+          <div class="rl">Machine Learning Engineer · Data Scientist · Physicist (PhD) · AI systems engineer</div>
           {% if A.location %}<div class="lo">{{ A.location }}</div>{% endif %}
         </div>
       </div>
@@ -180,6 +237,42 @@ body.layout--labs .page__hero--overlay { display: none; }
       </g>
     </svg>
   </header>
+
+  <!-- Research interests are separate from live systems and unpublished results. -->
+  <section class="labs__section" id="scientific-research" aria-labelledby="scientific-research-title">
+    <div class="labs__section-head">
+      <div>
+        <p class="labs__eyebrow">Scientific direction</p>
+        <h2 class="labs__h2" id="scientific-research-title">Research in distributed and trustworthy intelligence</h2>
+        <p class="labs__section-sub">Two complementary research directions, informed by a background in physics and scientific computing. These are ongoing investigations rather than published results or live product claims.</p>
+      </div>
+    </div>
+    <div class="lb-grid lb-research-grid">
+      <a class="lb-card" href="{{ '/research/distributed-intelligence/' | relative_url }}" aria-label="Resource-efficient language model inference — research page">
+        <div class="lb-card__media">
+          <img src="{{ '/assets/images/labs/resource-efficient-inference.webp' | relative_url }}" alt="Conceptual illustration of a language model compute core connected to distributed processing nodes" width="960" height="720" loading="lazy" decoding="async">
+        </div>
+        <div class="lb-card__body">
+          <div class="lb-meta"><span class="lb-status is-proto"><span class="dot"></span>Research direction</span><span class="lb-cat">Distributed AI</span></div>
+          <h3 class="lb-card__title">Resource-efficient language model inference</h3>
+          <p class="lb-card__desc">Investigating CPU-based inference, model partitioning and deployment trade-offs. The research goal is to compare performance, resource use and quality under reproducible conditions.</p>
+          <span class="lb-card__open">Research overview <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="lb-card" href="{{ '/research/trustworthy-autonomy/' | relative_url }}" aria-label="Verified multi-agent and robotic coordination — research page">
+        <div class="lb-card__media">
+          <img src="{{ '/assets/images/labs/verified-robotic-coordination.webp' | relative_url }}" alt="Conceptual illustration of three robotic agents following planned routes around an obstacle with a verification shield" width="960" height="720" loading="lazy" decoding="async">
+        </div>
+        <div class="lb-card__body">
+          <div class="lb-meta"><span class="lb-status is-proto"><span class="dot"></span>Research direction</span><span class="lb-cat">Embodied AI</span></div>
+          <h3 class="lb-card__title">Verified multi-agent and robotic coordination</h3>
+          <p class="lb-card__desc">Studying plan verification, bounded correction and simulation-first evaluation of heterogeneous agents. Physical safety and real-world performance require separate validation.</p>
+          <span class="lb-card__open">Research overview <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+    <p class="labs__section-sub lb-research-links">Explore my <a href="{{ '/publications' | relative_url }}">publication record</a>, <a href="{{ '/about/' | relative_url }}">research background</a>, or <a href="{{ '/contact/' | relative_url }}">get in touch about collaboration</a>.</p>
+  </section>
 
   <!-- ============ FEATURED ============ -->
   {% assign f = page.featured %}

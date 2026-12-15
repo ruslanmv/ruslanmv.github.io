@@ -22,32 +22,42 @@
 
 {%- assign seo_description = page.description | default: page.excerpt | default: site.description -%}
 {%- if seo_description -%}
-  {%- assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once -%}
+  {%- assign seo_description = seo_description | markdownify | strip_html | strip_newlines | strip -%}
 {%- endif -%}
 
-{%- assign author = site:author -%}
+{%- comment -%} Keep the site owner identity distinct from any explicit guest author. {%- endcomment -%}
+{%- assign author = site.author -%}
+{%- assign site_author_article = true -%}
+{%- if page.authors and page.authors != empty -%}
+  {%- assign site_author_article = false -%}
+{%- endif -%}
+{%- if page.author and page.author != empty and page.author != site.author.name -%}
+  {%- assign site_author_article = false -%}
+{%- endif -%}
+{%- assign person_id = '/about/#person' | absolute_url -%}
+{%- assign profile_url = '/about/' | absolute_url -%}
+{%- assign website_id = '/#website' | absolute_url -%}
 
 {%- if author.twitter -%}
   {%- assign author_twitter = author.twitter | replace: "@", "" -%}
 {%- endif -%}
 
 {%- assign page_large_image = page.header.og_image | default: page.header.overlay_image | default: page.header.image -%}
-{%- unless page_large_image contains '://' -%}
-  {%- assign page_large_image = page_large_image | absolute_url -%}
-{%- endunless -%}
-{%- assign page_large_image = page_large_image | escape -%}
-
-{%- assign page_teaser_image = page.header.teaser | default: site.og_image -%}
-{%- unless page_teaser_image contains '://' -%}
-  {%- assign page_teaser_image = page_teaser_image | absolute_url -%}
-{%- endunless -%}
-{%- assign page_teaser_image = page_teaser_image | escape -%}
-
-{%- assign site_og_image = site.og_image -%}
-{%- unless site_og_image contains '://' -%}
-  {%- assign site_og_image = site_og_image | absolute_url -%}
-{%- endunless -%}
-{%- assign site_og_image = site_og_image | escape -%}
+{%- if page_large_image and page_large_image != empty -%}
+  {%- unless page_large_image contains '://' -%}
+    {%- assign page_large_image = page_large_image | absolute_url -%}
+  {%- endunless -%}
+{%- else -%}
+  {%- assign page_large_image = nil -%}
+{%- endif -%}
+{%- assign page_teaser_image = page.header.teaser | default: site.og_image | default: site.teaser -%}
+{%- if page_teaser_image and page_teaser_image != empty -%}
+  {%- unless page_teaser_image contains '://' -%}
+    {%- assign page_teaser_image = page_teaser_image | absolute_url -%}
+  {%- endunless -%}
+{%- else -%}
+  {%- assign page_teaser_image = nil -%}
+{%- endif -%}
 
 {%- if page.date -%}
   {%- assign og_type = "article" -%}
@@ -56,45 +66,45 @@
 {%- endif -%}
 
 <title>{{ seo_title | default: site.title }}{% if paginator %}{% unless paginator.page == 1 %} {{ title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
-<meta name="description" content="{{ seo_description }}">
+<meta name="description" content="{{ seo_description | escape_once }}">
 
-{% if author.name %}
-  <meta name="author" content="{{ author.name | default: author }}">
+{% if author.name and site_author_article %}
+  <meta name="author" content="{{ author.name | escape_once }}">
 {% endif %}
 
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:locale" content="{{ site.locale | replace: "-", "_" | default: "en_US" }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
+<meta property="og:title" content="{{ page.og_title | default: page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 <meta property="og:url" content="{{ canonical_url }}">
 
-{% if page.excerpt %}
-  <meta property="og:description" content="{{ seo_description }}">
+{% if seo_description and seo_description != empty %}
+  <meta property="og:description" content="{{ seo_description | escape_once }}">
 {% endif %}
 
 {% if page_large_image %}
-  <meta property="og:image" content="{{ page_large_image }}">
+  <meta property="og:image" content="{{ page_large_image | escape_once }}">
 {% elsif page_teaser_image %}
-  <meta property="og:image" content="{{ page_teaser_image }}">
+  <meta property="og:image" content="{{ page_teaser_image | escape_once }}">
 {% endif %}
 
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
-  <meta name="twitter:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
-  <meta name="twitter:description" content="{{ seo_description }}">
+  <meta name="twitter:title" content="{{ page.og_title | default: page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
+  <meta name="twitter:description" content="{{ seo_description | escape_once }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
 
   {% if page_large_image %}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ page_large_image }}">
+    <meta name="twitter:image" content="{{ page_large_image | escape_once }}">
   {% else %}
     <meta name="twitter:card" content="summary">
     {% if page_teaser_image %}
-      <meta name="twitter:image" content="{{ page_teaser_image }}">
+      <meta name="twitter:image" content="{{ page_teaser_image | escape_once }}">
     {% endif %}
   {% endif %}
 
-  {% if author_twitter %}
+  {% if author_twitter and site_author_article %}
     <meta name="twitter:creator" content="@{{ author_twitter }}">
     <meta name="twitter:label1" content="Written by">
     <meta name="twitter:data1" content="{{ author.name | default: author }}">
@@ -131,62 +141,86 @@
   <link rel="next" href="{{ paginator.next_page_path | absolute_url }}">
 {% endif %}
 
-  <script type="application/ld+json">
+{%- comment -%}
+  One stable Person for the author. ProfilePage is used only for the biography.
+  Do not identify a guest or multi-author article as the site owner's work.
+  Keep public profile links in _config.yml; never add unpublished results.
+{%- endcomment -%}
+{% if site.social.type == "Person" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "http://schema.org",
-      "@type": "Organization",
-      "name": {{ site.title | jsonify }},
-      "url": {{ seo_url | jsonify }},
-      "logo": {{ "/icon-512.png" | absolute_url | jsonify }}
-    }
-  </script>
-
-{% if site.social %}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "{% if site.social.type %}{{ site.social.type }}{% else %}Person{% endif %}",
-      "name": {{ site.social.name | default: site.name | jsonify }},
-      "url": {{ seo_url | jsonify }},
-      "image": {{ "/assets/images/avatar.png" | absolute_url | jsonify }},
-      "jobTitle": "Senior AI Engineer",
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.social.name | default: site.author.name | jsonify }},
+      "alternateName": ["Ruslan Magana", "ruslanmv"],
+      "url": {{ profile_url | jsonify }},
+      "image": {{ site.author.avatar | absolute_url | jsonify }},
+      "jobTitle": {{ site.author.job_title | jsonify }},
       "description": {{ site.description | jsonify }},
-      "knowsAbout": ["Agentic AI", "Large Language Models", "Machine Learning", "Data Science", "Cloud Computing", "Model Context Protocol", "Agent-to-Agent Protocol", "Physics"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Genoa", "addressRegion": "Liguria", "addressCountry": "IT" },
+      "knowsAbout": ["Artificial Intelligence", "Distributed Computing", "Large Language Models", "Multi-Agent Systems", "Scientific Computing", "Cloud Computing", "Machine Learning", "Physics"],
       "sameAs": {{ site.social.links | jsonify }}
-    }
-  </script>
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "publisher": {"@id": {{ person_id | jsonify }}}
+    }{% if page.url == '/about/' %},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ canonical_url | append: '#profile' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ site.social.name | append: ' — About' | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "mainEntity": {"@id": {{ person_id | jsonify }}}
+    }{% endif %}
+  ]
+}
+</script>
 {% endif %}
 
-{% if page.date %}
-  {%- assign post_image = page.header.og_image | default: page.header.image | default: page.header.teaser -%}
-  {%- if post_image -%}
-    {%- unless post_image contains "://" -%}
-      {%- assign post_image = post_image | replace: "../", "" | replace: "./", "" | absolute_url -%}
-    {%- endunless -%}
-  {%- endif -%}
+{% if page.layout == "research" and site_author_article and site.social.type == "Person" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+  "url": {{ canonical_url | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "author": {"@id": {{ person_id | jsonify }}},
+  "isPartOf": {"@id": {{ website_id | jsonify }}},
+  "about": [{% for topic in page.topics %}{"@type": "Thing", "name": {{ topic | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "image": {{ page_large_image | jsonify }}
+}
+</script>
+{% endif %}
+
+{% if page.date and site_author_article and site.social.type == "Person" %}
+  {%- assign post_image = page_large_image | default: page_teaser_image -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "@id": {{ canonical_url | append: '#article' | jsonify }},
       "headline": {{ page.title | markdownify | strip_html | strip_newlines | jsonify }},
       "description": {{ seo_description | jsonify }},
-      "datePublished": "{{ page.date | date_to_xmlschema }}",
-      "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
       {% if post_image %}"image": {{ post_image | jsonify }},{% endif %}
       "author": {
         "@type": "Person",
-        "name": {{ site.social.name | default: site.name | default: "Ruslan Magana Vsevolodovna" | jsonify }},
-        "url": "{{ '/about/' | absolute_url }}"
+        "@id": {{ person_id | jsonify }},
+        "name": {{ site.social.name | default: site.author.name | jsonify }},
+        "url": {{ profile_url | jsonify }}
       },
-      "publisher": {
-        "@type": "Person",
-        "name": {{ site.social.name | default: site.name | default: "Ruslan Magana Vsevolodovna" | jsonify }}
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": {{ canonical_url | jsonify }}
-      }
+      "publisher": {"@id": {{ person_id | jsonify }}},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": {{ canonical_url | jsonify }}},
+      "isPartOf": {"@id": {{ website_id | jsonify }}}
     }
   </script>
 {% endif %}
