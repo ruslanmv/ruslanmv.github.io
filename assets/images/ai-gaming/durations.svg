@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="t d">
+  <title id="t">StarCraft II match lengths</title>
+  <desc id="d">24 wins per difficulty. The longest game on Medium took 10.8 game minutes and on Hard took 12.7.</desc>
+  <!-- Each column follows final.jsonl order within difficulty. 20 units per game minute. -->
+  <defs>
+    <linearGradient id="space" x2="1" y2="1"><stop stop-color="#142d56"/><stop offset="1" stop-color="#201441"/></linearGradient>
+  </defs>
+  <path fill="url(#space)" d="M0 0h800v500H0z"/>
+  <path d="M85 86H765M85 186H765M85 286H765M85 386H765" stroke="#6980ab" stroke-width="2" opacity=".5"/>
+  <path stroke="#6bffdf" stroke-width="9" stroke-linecap="round" d="M100 386V206.4 M113 386V201.7 M126 386V206.7 M139 386V205.2 M152 386V192.0 M165 386V200.0 M178 386V200.0 M191 386V196.7 M204 386V195.6 M217 386V202.9 M230 386V186.8 M243 386V185.5 M256 386V185.3 M269 386V172.0 M282 386V198.4 M295 386V199.4 M308 386V169.6 M321 386V181.7 M334 386V202.0 M347 386V190.3 M360 386V201.3 M373 386V202.0 M386 386V195.7 M399 386V196.4"/>
+  <path stroke="#bfa9ff" stroke-width="9" stroke-linecap="round" d="M440 386V201.7 M453 386V203.9 M466 386V207.5 M479 386V205.6 M492 386V132.0 M505 386V191.8 M518 386V195.8 M531 386V187.4 M544 386V200.0 M557 386V206.5 M570 386V141.4 M583 386V172.3 M596 386V172.3 M609 386V188.1 M622 386V169.3 M635 386V208.4 M648 386V171.8 M661 386V186.4 M674 386V206.1 M687 386V195.9 M700 386V211.2 M713 386V214.3 M726 386V142.3 M739 386V199.9"/>
+  <g font-family="system-ui,sans-serif" fill="#ecf4ff" font-weight="600" font-size="24">
+    <text x="84" y="52" letter-spacing="3">MATCH LENGTH IN GAME MINUTES</text>
+    <g text-anchor="end"><text x="64" y="94">15</text><text x="64" y="194">10</text><text x="64" y="294">5</text><text x="64" y="394">0</text></g>
+    <text x="106" y="449" fill="#6bffdf">Medium · 24 wins</text>
+    <text x="480" y="449" fill="#bfa9ff">Hard · 24 wins</text>
+  </g>
+</svg>
