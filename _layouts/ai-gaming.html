@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% assign episodes = site.posts | where: "ai_gaming", true | sort: "episode" | reverse %}
+{% assign lead = episodes | first %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-gaming.css' | relative_url }}">
+<main class="agl" id="main">
+  <div class="agl-wrap">
+    <header class="agl-top">
+      <h1><span aria-hidden="true">✦</span> {{ page.title }}</h1>
+      <nav aria-label="AI Gaming Lab">
+        <a href="#experiments">Experiments</a>
+        <a href="#next">Up next</a>
+        <a href="#learn">Try it</a>
+      </nav>
+    </header>
+    {% if lead %}
+    <section class="agl-hero" aria-labelledby="agl-question">
+      <div>
+        <p class="agl-kicker">BOT-MMORPG-AI &nbsp; / &nbsp; Field notes</p>
+        <h2 id="agl-question">What happens when AI plays <em>your favorite games?</em></h2>
+        <p class="agl-copy">{{ lead.excerpt | escape }}</p>
+        <a class="agl-button" href="{{ lead.url | relative_url }}">Read the {{ lead.game | escape }} experiment <span aria-hidden="true">↗︎</span></a>
+      </div>
+      <figure>
+        <img src="{{ lead.header.teaser | relative_url }}" alt="{{ lead.chart_alt | escape }}" width="800" height="500" fetchpriority="high">
+        <figcaption><span>Experiment {{ lead.episode }}</span> {{ lead.title | escape }}</figcaption>
+      </figure>
+    </section>
+    {% endif %}
+
+    <section id="experiments" aria-labelledby="agl-results">
+      <p class="agl-kicker">The results</p>
+      <h2 id="agl-results">Inside the experiments</h2>
+      <div class="agl-grid">
+        {% for post in episodes %}
+        <a class="agl-card" href="{{ post.url | relative_url }}">
+          <img src="{{ post.lab_chart | default: post.header.teaser | relative_url }}" loading="lazy" width="800" height="500" alt="">
+          <div class="agl-card-text">
+            <span class="agl-kicker">{{ post.episode }} &nbsp; / &nbsp; {{ post.game | escape }}</span>
+            <h3>{{ post.title | escape }}</h3>
+            <p>{{ post.finding | escape }}</p>
+            <span class="agl-action">{% if post.youtube_id or post.demo_url %}Watch and read{% else %}See the test{% endif %} →</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="agl-next" id="next" aria-labelledby="agl-roadmap">
+      <div>
+        <p class="agl-kicker">Up next</p>
+        <h2 id="agl-roadmap">Open questions</h2>
+        <p>These are ideas for future tests. No release dates are set.</p>
+      </div>
+      <ul>
+        {% for item in page.questions %}
+        <li><strong>{{ item.game | escape }}</strong>{{ item.question | escape }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="agl-learn" id="learn" aria-labelledby="agl-start">
+      <div>
+        <p class="agl-kicker">Try it yourself</p>
+        <h2 id="agl-start">Start with one lap.</h2>
+        <p>Watch the SuperTuxKart model make a call, then try it on a track you know. You decide when a rival looks close enough to count.</p>
+        <a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get BOT-MMORPG-AI <span aria-hidden="true">↗︎</span></a>
+      </div>
+      <nav aria-label="Learning resources">
+        <a href="https://huggingface.co/ruslanmv/autoteach-supertuxkart-karts">SuperTuxKart model card ↗︎</a>
+        <a href="{{ '/blog/How-to-use-OpenCV-with-Games' | relative_url }}">Reading game frames with OpenCV →</a>
+        <a href="{{ '/blog/Reinforcement-Learning-with-Games-and-Neural-Networks' | relative_url }}">Reinforcement learning with Atari →</a>
+        <a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Explore the source code ↗︎</a>
+      </nav>
+    </section>
+  </div>
+</main>

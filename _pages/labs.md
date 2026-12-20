@@ -59,6 +59,12 @@ live:
 
 # ---- Research Experiments (interactive spaces) ----
 research:
+  - title: "AI Gaming Lab"
+    desc: "Watch a kart detector, test a flight controller and inspect 48 matches played by a strategy bot."
+    category: "Game AI"
+    status: "Research"
+    image: /assets/images/ai-gaming/skyfleet.svg
+    url: /ai-gaming/
   - title: "MatrixLab"
     desc: "A live Matrix CLI console where new agent and tooling ideas get tried before they ship."
     category: "Agents"

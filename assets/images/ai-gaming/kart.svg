@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+  <title id="t">SuperTuxKart · 72% correct on six new tracks</title>
+  <desc id="d">A top-down schematic track beside a 72 percent accuracy bar.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="1">
+      <stop stop-color="#081f31"/><stop offset="1" stop-color="#195759"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#8ffed6" opacity=".1" fill="none"/>
+    </pattern>
+    <pattern id="flag" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path fill="#f9fff0" d="M0 0h16v16H0zm16 16h16v16H16z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#field)" d="M0 0h800v500H0z"/>
+  <path fill="url(#grid)" d="M0 0h800v500H0z"/>
+  <g fill="none">
+    <defs><path id="track" d="M466 625V177C466 15 690 32 690 167S556 475 860 396"/></defs>
+    <use href="#track" stroke-width="143" stroke="#b7ffe3"/>
+    <use href="#track" stroke-width="143" stroke="#f55c5a" stroke-dasharray="28 28"/>
+    <use href="#track" stroke-width="118" stroke="#263249"/>
+    <use href="#track" stroke-width="4" stroke="white" stroke-dasharray="22 18"/>
+  </g>
+  <path fill="url(#flag)" d="M407 368h118v48H407z"/>
+  <g transform="translate(466 263)">
+    <path d="M-30-29v23m60 0v-23M-30 12v27m60 0V12" stroke="#091120" stroke-width="17"/>
+    <path fill="#c6ff72" d="M-24-40h48v69h-48zM-33 32h66v10h-66z"/>
+    <path fill="#122b39" d="M-16-20h32v31h-32z"/>
+    <path stroke="#6bffdf" stroke-width="4" fill="none" d="M-55-39v-20h20m70 0h20v20m0 78v20H35m-70 0h-20V39"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="700" fill="#f2ffff">
+    <text x="48" y="162" font-size="23" letter-spacing="4">KART DETECTION</text>
+    <text x="42" y="285" font-size="126" letter-spacing="-8">72%</text>
+    <path d="M50 326h275" stroke="#436563" stroke-width="16"/>
+    <path d="M50 326h198" stroke="#c6ff72" stroke-width="16"/>
+    <text x="48" y="382" font-size="27" fill="#c6ff72">6 new tracks</text>
+  </g>
+</svg>

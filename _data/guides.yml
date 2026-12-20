@@ -273,3 +273,12 @@
       a: "Basic Python is helpful. Some tutorials start from fundamentals, others are more advanced."
     - q: "Which tools and libraries are used?"
       a: "Python, PyTorch, Hugging Face Transformers, cloud AI services, and related open-source tools."
+
+# The lab owns its episode list and links to the original tutorials.
+- id: ai-gaming
+  title: "AI Gaming Lab"
+  url: /ai-gaming/
+  icon: "fas fa-gamepad"
+  desc: "Learn how to test game-playing agents with real matches, visual models and simple baselines."
+  description: "Experiments in game AI, from recognizing nearby karts to keeping an aircraft level."
+  fallback_thumbnail: /assets/images/ai-gaming/skyfleet.svg
