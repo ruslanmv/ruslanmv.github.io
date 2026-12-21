@@ -55,3 +55,25 @@
 }
 .layout--ai-gaming .page__footer { position: static; margin-top: 0; }
 .agl-hero figcaption { font-family: system-ui, sans-serif; }
+.agl-watch { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 40px; }
+.agl .agl-lede { max-width: 62ch; margin-bottom: 8px; }
+.agl .agl-lede a, .agl .agl-more { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+.agl-group { margin-top: 36px; }
+.agl-group > h3 { font-size: 23px; margin: 0 0 6px; }
+.agl-group > p { font-size: 16px; margin-bottom: 18px; }
+.agl-videos { list-style: none; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,250px),1fr)); gap: 20px; }
+.agl-video { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px #344566; background: #111d32; }
+.agl-video:hover { box-shadow: 0 0 0 2px var(--mint); }
+.agl-video > a:first-child { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; flex: 1; }
+.agl .agl-video img { aspect-ratio: 16/9; background: #0b1424; }
+.agl-video .agl-kicker, .agl-video strong, .agl-result, .agl-more { padding: 0 18px; }
+.agl-video .agl-kicker { margin-top: 8px; }
+.agl-video strong { font-size: 18px; line-height: 1.25; }
+.agl-result { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.agl .agl-more { font-size: 14px; font-weight: 600; padding-bottom: 16px; }
+.agl-method { margin-top: 64px; }
+.agl-method ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 16px; margin: 0; padding: 0; counter-reset: rule; }
+.agl-method li { counter-increment: rule; padding: 20px; border-radius: 14px; background: #101b2e; box-shadow: 0 0 0 1px #2b3a55; color: var(--muted); font-size: 15px; margin: 0; }
+.agl-method li::before { content: counter(rule); display: block; color: var(--mint); font: bold 13px/1 ui-monospace,monospace; margin-bottom: 10px; }
+.agl-method strong { display: block; color: #f5f8ff; font-size: 17px; margin-bottom: 6px; }
+@media (max-width: 860px) { .agl-watch { margin-top: 44px; padding-top: 30px; } .agl-method { margin-top: 44px; } }

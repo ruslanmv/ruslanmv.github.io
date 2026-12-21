@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+  <title id="t">When the AI really plays · final tests on unseen tracks and rooms</title>
+  <desc id="d">CarRacing, mean track covered on 10 new tracks: our AI 58%, teacher 79% (not shipped), driving straight 8%, random steering 5%. Miniworld, rooms where the red box was reached out of 20 new rooms: our AI 20, random moves 4, always forward 1.</desc>
+  <path fill="#0d1628" d="M0 0h800v500H0z"/>
+  <path fill="#14223d" d="M0 0h800v52H0z"/>
+  <g font-family="system-ui,sans-serif" fill="#fff" font-weight="600">
+    <text x="46" y="34" font-size="17" letter-spacing="4" fill="#78f3cc">WHEN THE AI REALLY PLAYS · UNSEEN WORLDS</text>
+    <text x="46" y="96" font-size="21" letter-spacing="1" fill="#ffbe9d">CARRACING · TRACK COVERED, 10 NEW TRACKS</text>
+    <g font-size="22">
+      <text x="46" y="140">Our AI</text><text x="46" y="180" fill="#c9d4ff">Teacher*</text><text x="46" y="220" fill="#d8dfec">Straight</text><text x="46" y="260" fill="#d8dfec">Random</text>
+    </g>
+    <path stroke="#2c3954" stroke-width="20" d="M232 133h360m-360 40h360m-360 40h360m-360 40h360"/>
+    <path stroke="#70f8d3" stroke-width="20" d="M232 133h208.8"/>
+    <path stroke="#a7bcff" stroke-width="20" d="M232 173h284.4"/>
+    <path stroke="#ffba99" stroke-width="20" d="M232 213h28.8m-28.8 40h18"/>
+    <g font-size="22"><text x="612" y="140" fill="#70f8d3">58%</text><text x="612" y="180">79%</text><text x="612" y="220">8%</text><text x="612" y="260">5%</text></g>
+    <text x="46" y="326" font-size="21" letter-spacing="1" fill="#ffbe9d">MINIWORLD · RED BOX REACHED, 20 NEW ROOMS</text>
+    <g font-size="22">
+      <text x="46" y="370">Our AI</text><text x="46" y="410" fill="#d8dfec">Random</text><text x="46" y="450" fill="#d8dfec">Forward</text>
+    </g>
+    <path stroke="#2c3954" stroke-width="20" d="M232 363h360m-360 40h360m-360 40h360"/>
+    <path stroke="#70f8d3" stroke-width="20" d="M232 363h360"/>
+    <path stroke="#ffba99" stroke-width="20" d="M232 403h72m-72 40h18"/>
+    <g font-size="22"><text x="612" y="370" fill="#70f8d3">20/20</text><text x="612" y="410">4/20</text><text x="612" y="450">1/20</text></g>
+    <text x="46" y="484" font-size="15" font-weight="500" fill="#9fb0cc">* The teacher reads the track directly and is not shipped. Pass rules were written before each test.</text>
+  </g>
+</svg>

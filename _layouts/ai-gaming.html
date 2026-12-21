@@ -10,6 +10,8 @@ layout: default
       <h1><span aria-hidden="true">✦</span> {{ page.title }}</h1>
       <nav aria-label="AI Gaming Lab">
         <a href="#experiments">Experiments</a>
+        <a href="#watch">Watch</a>
+        <a href="#method">How we test</a>
         <a href="#next">Up next</a>
         <a href="#learn">Try it</a>
       </nav>
@@ -47,11 +49,49 @@ layout: default
       </div>
     </section>
 
+
+    <section class="agl-watch" id="watch" aria-labelledby="agl-videos">
+      <p class="agl-kicker">Watch the AI</p>
+      <h2 id="agl-videos">Every video, honestly tested</h2>
+      <p class="agl-lede">Real gameplay with an AI-generated voice. Each card shows the result of the final test, not the best moment of the clip. The full list lives in the <a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">BOT-MMORPG-AI Game Library ↗︎</a>.</p>
+      {% for group in page.video_groups %}
+      <div class="agl-group" id="watch-{{ group.id }}">
+        <h3>{{ group.label | escape }}</h3>
+        <p>{{ group.note | escape }}</p>
+        <ul class="agl-videos">
+          {% for video in group.videos %}
+          {% if video.post %}{% assign video_href = video.post | relative_url %}{% else %}{% assign video_href = page.video_base | append: video.folder | append: '/tutorial-16x9.mp4' %}{% endif %}
+          {% if video.thumb %}{% assign video_thumb = video.thumb | relative_url %}{% else %}{% assign video_thumb = page.video_base | append: video.folder | append: '/thumbnail.jpg' %}{% endif %}
+          <li class="agl-video">
+            <a href="{{ video_href }}">
+              <img src="{{ video_thumb }}" loading="lazy" width="640" height="360" alt="">
+              <span class="agl-kicker">{{ video.game | escape }} &nbsp; / &nbsp; {{ video.duration }}</span>
+              <strong>{{ video.title | escape }}</strong>
+              <span class="agl-result">{{ video.result | escape }}</span>
+            </a>
+            {% if video.more %}<a class="agl-more" href="{{ video.more }}">Model card and test ↗︎</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="agl-method" id="method" aria-labelledby="agl-how">
+      <p class="agl-kicker">The method</p>
+      <h2 id="agl-how">How we test</h2>
+      <ol>
+        {% for item in page.method %}
+        <li><strong>{{ item.rule | escape }}</strong>{{ item.text | escape }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+
     <section class="agl-next" id="next" aria-labelledby="agl-roadmap">
       <div>
         <p class="agl-kicker">Up next</p>
         <h2 id="agl-roadmap">Open questions</h2>
-        <p>These are ideas for future tests. No release dates are set.</p>
+        <p>These are ideas for future tests, not promises. No dates are set, and some may never get a video.</p>
       </div>
       <ul>
         {% for item in page.questions %}
@@ -69,6 +109,7 @@ layout: default
       </div>
       <nav aria-label="Learning resources">
         <a href="https://huggingface.co/ruslanmv/autoteach-supertuxkart-karts">SuperTuxKart model card ↗︎</a>
+        <a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">BOT-MMORPG-AI Game Library ↗︎</a>
         <a href="{{ '/blog/How-to-use-OpenCV-with-Games' | relative_url }}">Reading game frames with OpenCV →</a>
         <a href="{{ '/blog/Reinforcement-Learning-with-Games-and-Neural-Networks' | relative_url }}">Reinforcement learning with Atari →</a>
         <a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Explore the source code ↗︎</a>

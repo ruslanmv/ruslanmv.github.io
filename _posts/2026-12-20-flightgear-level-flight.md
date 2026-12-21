@@ -41,6 +41,6 @@ I would test that explanation by counting how often each controller crosses leve
 
 This was a simulated wing-leveling task. Takeoff, landing and navigation were outside the test.
 
-[Read the flight test and pass criteria](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/g03-flightgear-pilot.md) · [Explore the banking classifier](https://huggingface.co/ruslanmv/autoteach-flightgear-bank)
+[Read the flight test and pass criteria](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/g03-flightgear-pilot.md) · [Explore the banking classifier](https://huggingface.co/ruslanmv/autoteach-flightgear-bank) · [Watch the banking classifier tutorial (2:20)](https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/1710a3193ce374b76c2f79acb34a74b51e2c4058/tutorials/autoteach-flightgear-bank/tutorial-16x9.mp4)
 
 For a simpler visual challenge, [watch a kart detector make a confident mistake]({{ '/blog/supertuxkart-confidence' | relative_url }}).

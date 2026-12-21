@@ -60,7 +60,7 @@ live:
 # ---- Research Experiments (interactive spaces) ----
 research:
   - title: "AI Gaming Lab"
-    desc: "Watch a kart detector, test a flight controller and inspect 48 matches played by a strategy bot."
+    desc: "Watch an AI steer CarRacing and find a red box, a kart detector, a flight controller and bots that win their final tests."
     category: "Game AI"
     status: "Research"
     image: /assets/images/ai-gaming/skyfleet.svg
