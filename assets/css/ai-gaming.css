@@ -77,3 +77,16 @@
 .agl-method li::before { content: counter(rule); display: block; color: var(--mint); font: bold 13px/1 ui-monospace,monospace; margin-bottom: 10px; }
 .agl-method strong { display: block; color: #f5f8ff; font-size: 17px; margin-bottom: 6px; }
 @media (max-width: 860px) { .agl-watch { margin-top: 44px; padding-top: 30px; } .agl-method { margin-top: 44px; } }
+
+/* Spotlight: the newest premium video, playable in place */
+.agl-spot { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px,4vw,48px); align-items: center; margin: 8px 0 72px; padding: clamp(18px,3vw,28px); border-radius: 24px; background: linear-gradient(135deg,#0f2238 0%,#0b1628 60%,#10263a 100%); box-shadow: 0 0 0 1px #2f4a6b, 0 30px 80px -40px rgba(120,243,204,.35); }
+.agl-spot-player { border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #3a5577; }
+.agl-spot video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+.agl-spot h2 { font-size: clamp(28px,2.8vw,38px); margin: 10px 0 14px; }
+.agl-spot-text > p { font-size: 16px; }
+.agl-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 22px 0 6px; padding: 0; }
+.agl-facts div { padding: 12px 14px; border-radius: 12px; background: rgba(120,243,204,.07); box-shadow: 0 0 0 1px #2c4766; }
+.agl-facts dt { color: var(--mint); font: 800 24px/1.1 system-ui,sans-serif; letter-spacing: -.02em; }
+.agl-facts dd { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.agl .agl-spot-more { display: inline-block; margin: 22px 0 0 18px; padding: 0; }
+@media (max-width: 860px) { .agl-spot { grid-template-columns: 1fr; margin-bottom: 48px; } .agl .agl-spot-more { margin-left: 12px; } }

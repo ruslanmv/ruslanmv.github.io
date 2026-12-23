@@ -11,6 +11,11 @@ finding: "One timeout exposed a blind spot in the way the fleet searched the map
 header:
   teaser: /assets/images/ai-gaming/skyfleet.svg
 chart_alt: "Skyfleet won 24 of 24 against Medium and 24 of 24 against Hard."
+demo_url: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/94bcd5d82fb463404643be56ef258f9b3ab4e805/tutorials/bot-starcraft2/tutorial-16x9.mp4"
+poster: /assets/images/ai-gaming/starcraft2-real.jpg
+captions: /assets/ai-gaming/starcraft2-en.vtt
+duration: "2:21"
+demo_label: "StarCraft II: Skyfleet against the Very Hard AI, filmed in the real game"
 ---
 
 {% include ai-gaming-note.html %}
@@ -46,6 +51,12 @@ The target, set before testing, was at least 95% against Medium and 70% against 
 The built-in opponent has trouble defending against Void Rays. Hard also sits below several stronger difficulties. I would expect a player who recognizes the strategy to try an early attack before the fleet is ready.
 
 The 48 wins tell us how this version played against these opponents. To measure how many wins the new search rule contributed, I would need to compare both versions under matched conditions. The practice timeout gave me a reason to change the code, but the final test alone cannot tell me the size of that effect.
+
+## Watch it in the real game
+
+The video above is a different game from the 48: a demonstration match on Triton against the built-in **Very Hard** AI, played by the same frozen bot on my PC and filmed in the real game window. It is cut to its fights. Only the camera was moved to follow the action; every command came from the bot. Skyfleet won, and near the end the opponent offers to surrender.
+
+Very Hard is two steps above the final test, and I won't pretend the bot owns it. In a harder test round it won 19 of 24 against Very Hard, but only 16 of 24 against Harder, one short of the 17 the rule asked for. So that round failed, and the video says so.
 
 [Check all 48 match records](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/starcraft2-results/final.jsonl) · [Read the protocol](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/starcraft2-task.md) · [Inspect the strategy](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/devtools/sc2/bots.py)
 

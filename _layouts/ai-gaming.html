@@ -9,6 +9,7 @@ layout: default
     <header class="agl-top">
       <h1><span aria-hidden="true">✦</span> {{ page.title }}</h1>
       <nav aria-label="AI Gaming Lab">
+        {% if page.spotlight %}<a href="#spotlight">New</a>{% endif %}
         <a href="#experiments">Experiments</a>
         <a href="#watch">Watch</a>
         <a href="#method">How we test</a>
@@ -28,6 +29,28 @@ layout: default
         <img src="{{ lead.header.teaser | relative_url }}" alt="{{ lead.chart_alt | escape }}" width="800" height="500" fetchpriority="high">
         <figcaption><span>Experiment {{ lead.episode }}</span> {{ lead.title | escape }}</figcaption>
       </figure>
+    </section>
+    {% endif %}
+
+    {% assign sp = page.spotlight %}
+    {% if sp %}
+    <section class="agl-spot" id="spotlight" aria-labelledby="agl-spot-title">
+      <div class="agl-spot-player">
+        <video controls preload="none" playsinline poster="{{ sp.poster | relative_url }}" aria-label="{{ sp.game | escape }}: {{ sp.title | escape }}">
+          <source src="{{ page.video_base }}{{ sp.folder }}/tutorial-16x9.mp4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="{{ sp.captions | relative_url }}" default>
+        </video>
+      </div>
+      <div class="agl-spot-text">
+        <p class="agl-kicker">{{ sp.kicker | escape }} &nbsp; / &nbsp; {{ sp.game | escape }}</p>
+        <h2 id="agl-spot-title">{{ sp.title | escape }}</h2>
+        <p>{{ sp.text | escape }}</p>
+        <dl class="agl-facts">
+          {% for f in sp.facts %}<div><dt>{{ f.value | escape }}</dt><dd>{{ f.label | escape }}</dd></div>{% endfor %}
+        </dl>
+        <a class="agl-button" href="{{ sp.post | relative_url }}">Read the full story <span aria-hidden="true">→</span></a>
+        {% if sp.more %}<a class="agl-more agl-spot-more" href="{{ sp.more }}">Get the bot ↗︎</a>{% endif %}
+      </div>
     </section>
     {% endif %}
 
