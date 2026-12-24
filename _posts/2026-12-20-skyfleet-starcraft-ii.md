@@ -12,7 +12,7 @@ finding: "One timeout exposed a blind spot in the way the fleet searched the map
 header:
   image: /assets/images/posts/2026-12-20-skyfleet-starcraft-ii/banner.jpg
   teaser: /assets/images/posts/2026-12-20-skyfleet-starcraft-ii/teaser.jpg
-  caption: "Filmed in the real game: Skyfleet against the built-in Very Hard AI on Triton."
+  caption: "A fleet, a hand-written rulebook, and a search that checks every corner of the map."
 lab_teaser: /assets/images/ai-gaming/skyfleet.svg
 chart_alt: "Skyfleet won 24 of 24 against Medium and 24 of 24 against Hard."
 demo_url: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/94bcd5d82fb463404643be56ef258f9b3ab4e805/tutorials/bot-starcraft2/tutorial-16x9.mp4"
@@ -39,7 +39,7 @@ Skyfleet is a Python program that plays Protoss through StarCraft II's official 
 Unlike the other experiments in this lab, there's **no neural network** here, and no training. Skyfleet is a *scripted agent*: rules I wrote by hand.
 
 <figure>
-  <img src="/assets/images/posts/2026-12-20-skyfleet-starcraft-ii/bot-loop.svg" alt="Skyfleet's decision loop: read the game through the StarCraft II AI API, grow the economy, defend with a few Stalkers, build flying Void Rays; when the fleet is ready it attacks; if a target is in sight it fights, otherwise the fleet splits and sweeps the base locations, the map edges and the corners." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-20-skyfleet-starcraft-ii/bot-loop-mobile.svg"><img src="/assets/images/posts/2026-12-20-skyfleet-starcraft-ii/bot-loop.svg" alt="Skyfleet's decision loop: read the game through the StarCraft II AI API, grow the economy, defend with a few Stalkers, build flying Void Rays; when the fleet is ready it attacks; if a target is in sight it fights, otherwise the fleet splits and sweeps the base locations, the map edges and the corners." style="width:100%"></picture>
   <figcaption>The bot runs this loop over and over during a game. The green box is the rule that changed after the practice miss.</figcaption>
 </figure>
 

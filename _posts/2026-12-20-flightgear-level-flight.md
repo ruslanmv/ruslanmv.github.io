@@ -11,7 +11,7 @@ finding: "A model looking at the screen kept the wings near level for 57% of the
 header:
   image: /assets/images/posts/2026-12-20-flightgear-level-flight/banner.jpg
   teaser: /assets/images/posts/2026-12-20-flightgear-level-flight/teaser.jpg
-  caption: "Real FlightGear footage from a test flight at an airport the model never trained on."
+  caption: "The screen goes in, the network decides which way the plane leans, and the ailerons answer."
 lab_teaser: /assets/images/ai-gaming/flight.svg
 chart_alt: "Time within ten degrees of level across nine runs per controller. Classical 62.1%, vision AI 57.0%, hands off 5.6%."
 demo_url: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/575ef419d0a421036f89c1236c2cef9499f0ac96/tutorials/autoteach-flightgear-play/tutorial-16x9.mp4"
@@ -40,7 +40,7 @@ Model: [huggingface.co/ruslanmv/autoteach-flightgear-play](https://huggingface.c
 The pilot is two small parts working together: a model that **sees** and a rule that **acts**.
 
 <figure>
-  <img src="/assets/images/posts/2026-12-20-flightgear-level-flight/model-pipeline.svg" alt="Playing: the screen is resized to 224 by 126, MobileNetV3 gives three scores, bank left, level or bank right, and a control rule turns the answer into aileron input; the plane moves and the next screen shows the result, about once a second. A height-hold rule moves the elevator. Training: 790 frames labelled from the simulator's true roll angle, 6 epochs, held-out macro F1 0.995; test by flying 9 one-minute flights at 3 new airports." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-20-flightgear-level-flight/model-pipeline-mobile.svg"><img src="/assets/images/posts/2026-12-20-flightgear-level-flight/model-pipeline.svg" alt="Playing: the screen is resized to 224 by 126, MobileNetV3 gives three scores, bank left, level or bank right, and a control rule turns the answer into aileron input; the plane moves and the next screen shows the result, about once a second. A height-hold rule moves the elevator. Training: 790 frames labelled from the simulator's true roll angle, 6 epochs, held-out macro F1 0.995; test by flying 9 one-minute flights at 3 new airports." style="width:100%"></picture>
   <figcaption>A vision model that sees, a fixed rule that acts, and a closed loop between them and the simulator.</figcaption>
 </figure>
 

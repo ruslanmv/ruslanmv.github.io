@@ -11,7 +11,7 @@ finding: "At 1:27 the model calls out a nearby kart. The game disagrees. Pause a
 header:
   image: /assets/images/posts/2026-12-20-supertuxkart-confidence/banner.jpg
   teaser: /assets/images/posts/2026-12-20-supertuxkart-confidence/teaser.jpg
-  caption: "Real SuperTuxKart footage. The game's own driver steers; my model only watches."
+  caption: "A frame goes in, a small network answers one question, and out comes the answer with its confidence."
 lab_teaser: /assets/images/ai-gaming/kart.svg
 chart_alt: "The kart detector scored 72% correct on six new tracks."
 demo_url: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/f4b0a238672e7004ec413094bb57b5cead0297f6/tutorials/autoteach-supertuxkart-karts/tutorial-16x9.mp4"
@@ -42,7 +42,7 @@ Here's a little game to play with it. Pause at **1:27** and cover the prediction
 If you're into modelling, this is the part for you. The whole system fits in one picture:
 
 <figure>
-  <img src="/assets/images/posts/2026-12-20-supertuxkart-confidence/model-pipeline.svg" alt="Playing: a game frame is resized to 224 by 126 RGB pixels and scaled to 0 to 1, MobileNetV3 turns it into two scores, kart close or clear, and the higher score is the answer with its confidence. Training: the game's record of where every kart is labels each frame, MobileNetV3 learns from the picture alone, and the test uses six new tracks." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-20-supertuxkart-confidence/model-pipeline-mobile.svg"><img src="/assets/images/posts/2026-12-20-supertuxkart-confidence/model-pipeline.svg" alt="Playing: a game frame is resized to 224 by 126 RGB pixels and scaled to 0 to 1, MobileNetV3 turns it into two scores, kart close or clear, and the higher score is the answer with its confidence. Training: the game's record of where every kart is labels each frame, MobileNetV3 learns from the picture alone, and the test uses six new tracks." style="width:100%"></picture>
   <figcaption>One question per frame. The labels come from the game itself, so nobody had to tag pictures by hand.</figcaption>
 </figure>
 

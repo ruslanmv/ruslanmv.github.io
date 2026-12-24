@@ -11,7 +11,7 @@ finding: "Steering from the picture alone, the AI covered 58% of 10 new tracks. 
 header:
   image: /assets/images/posts/2026-12-21-ai-really-plays/banner.jpg
   teaser: /assets/images/posts/2026-12-21-ai-really-plays/teaser.jpg
-  caption: "Real CarRacing footage on a track the AI never trained on. Every steering move comes from the model."
+  caption: "See, decide, act, and see the result: the loop that turns a model into a player."
 lab_teaser: /assets/images/ai-gaming/play.svg
 chart_alt: "CarRacing, track covered on 10 new tracks: our AI 58%, teacher 79%, straight 8%, random 5%. Miniworld, red box reached in 20 new rooms: our AI 20, random 4, always forward 1."
 demo_url: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/1710a3193ce374b76c2f79acb34a74b51e2c4058/tutorials/autoteach-carracing-play/tutorial-16x9.mp4"
@@ -46,7 +46,7 @@ How did it learn? A teacher driver went first. The teacher cheats a little, beca
 ### How the Driver Works
 
 <figure>
-  <img src="/assets/images/posts/2026-12-21-ai-really-plays/model-carracing.svg" alt="Playing: the top-down picture is resized to 96 by 84, MobileNetV3 picks one of five steering classes, and the car steers while a fixed speed rule handles gas and brake, 50 times a second in a closed loop. Training: a teacher that reads the track labels 13,040 frames with its steering, 6 epochs, held-out macro F1 0.80; test by driving 10 new tracks." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-21-ai-really-plays/model-carracing-mobile.svg"><img src="/assets/images/posts/2026-12-21-ai-really-plays/model-carracing.svg" alt="Playing: the top-down picture is resized to 96 by 84, MobileNetV3 picks one of five steering classes, and the car steers while a fixed speed rule handles gas and brake, 50 times a second in a closed loop. Training: a teacher that reads the track labels 13,040 frames with its steering, 6 epochs, held-out macro F1 0.80; test by driving 10 new tracks." style="width:100%"></picture>
   <figcaption>A student learns from a teacher that can see more than it can. Only the student, which uses pixels alone, is shipped.</figcaption>
 </figure>
 
@@ -88,7 +88,7 @@ Before every move, the model answers one question: where's the red box? **Left, 
 ### How the Explorer Works
 
 <figure>
-  <img src="/assets/images/posts/2026-12-21-ai-really-plays/model-miniworld.svg" alt="Playing: the first-person view is resized to 160 by 120, MobileNetV3 says where the red box is, left, ahead, right or not visible, and a move rule turns toward it, walks, or searches, in a closed loop. Training: 1,350 frames labelled from the box's true position, 6 epochs, held-out macro F1 1.0; test in 20 new rooms." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-21-ai-really-plays/model-miniworld-mobile.svg"><img src="/assets/images/posts/2026-12-21-ai-really-plays/model-miniworld.svg" alt="Playing: the first-person view is resized to 160 by 120, MobileNetV3 says where the red box is, left, ahead, right or not visible, and a move rule turns toward it, walks, or searches, in a closed loop. Training: 1,350 frames labelled from the box's true position, 6 epochs, held-out macro F1 1.0; test in 20 new rooms." style="width:100%"></picture>
   <figcaption>The model answers "where is the box?"; a fixed rule decides how to move.</figcaption>
 </figure>
 
@@ -107,7 +107,7 @@ The pass rule asked for at least 40 points better than the best simple player an
 Here's something people are often surprised by. The network inside both players, **MobileNetV3**, was published in **2019**. In AI years that's ancient. So why am I still using it at the end of 2026?
 
 <figure>
-  <img src="/assets/images/posts/2026-12-21-ai-really-plays/tech-timeline.svg" alt="Publication years: LSTM 1997, causal TCN 2018, MobileNetV3 2019 (in use), EfficientNet 2019, Vision Transformer 2020, Mamba 2023, MobileNetV4 2024 (being benchmarked), Mamba-2 2024." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-21-ai-really-plays/tech-timeline-mobile.svg"><img src="/assets/images/posts/2026-12-21-ai-really-plays/tech-timeline.svg" alt="Publication years: LSTM 1997, causal TCN 2018, MobileNetV3 2019 (in use), EfficientNet 2019, Vision Transformer 2020, Mamba 2023, MobileNetV4 2024 (being benchmarked), Mamba-2 2024." style="width:100%"></picture>
   <figcaption>The ideas behind today's players, and the ones I'm testing next. Years are when the research papers came out.</figcaption>
 </figure>
 
@@ -135,14 +135,14 @@ I wrote the rules before training anything, the same way I do for every test her
 One small engineering win is already measured. A memory model doesn't need to re-read every old frame each time. It can keep the features it already computed and only process the newest frame. In a quick CPU probe (two threads, random weights, synthetic frames, so a speed test only, not a gameplay result), reusing those cached features cut the median time per decision from **210.49 ms** to **44.19 ms**, with identical outputs.
 
 <figure>
-  <img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-cache-latency.svg" alt="Median time per decision on a CPU with two threads: 210.49 ms when every frame is re-read, 44.19 ms when cached features are reused." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-21-ai-really-plays/chart-cache-latency-mobile.svg"><img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-cache-latency.svg" alt="Median time per decision on a CPU with two threads: 210.49 ms when every frame is re-read, 44.19 ms when cached features are reused." style="width:100%"></picture>
   <figcaption>Reusing features cut the median time per decision by 79%. Random weights and synthetic frames: a speed test, not a gameplay result.</figcaption>
 </figure>
 
 Memory is the other quiet constraint. Game frames are big once they're turned into numbers: a single float32 batch of 480 × 270 colour frames grows in a straight line with batch size, and the whole 9,000-frame recording would need **13.04 GiB** in one piece. So the training code converts frames in small batches instead of all at once.
 
 <figure>
-  <img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-batch-memory.svg" alt="Memory for one float32 batch of 480 by 270 RGB frames: 11.9 MiB for 8 frames, 23.7 for 16, 47.5 for 32 and 94.9 for 64." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-21-ai-really-plays/chart-batch-memory-mobile.svg"><img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-batch-memory.svg" alt="Memory for one float32 batch of 480 by 270 RGB frames: 11.9 MiB for 8 frames, 23.7 for 16, 47.5 for 32 and 94.9 for 64." style="width:100%"></picture>
   <figcaption>Memory for one batch of frames, before any other part of the program. Small batches keep training possible on an ordinary PC.</figcaption>
 </figure>
 
@@ -151,7 +151,7 @@ Memory is the other quiet constraint. Game frames are big once they're turned in
 BOT-MMORPG-AI is older than these two players. It started in 2021 as a bot that learned from recorded gameplay, went quiet for two years, and came back this year as a desktop app with the AutoTeach pipeline that trained every model in this lab.
 
 <figure>
-  <img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-project-history.svg" alt="Commits per year, merges included: 37 in 2021 (first commits), 106 in 2022 (training notebooks), none in 2023 and 2024, 13 in 2025 (launcher), 170 in 2026 (AutoTeach and the 1.0 app)." style="width:100%">
+  <picture><source media="(max-width: 600px)" srcset="/assets/images/posts/2026-12-21-ai-really-plays/chart-project-history-mobile.svg"><img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-project-history.svg" alt="Commits per year, merges included: 37 in 2021 (first commits), 106 in 2022 (training notebooks), none in 2023 and 2024, 13 in 2025 (launcher), 170 in 2026 (AutoTeach and the 1.0 app)." style="width:100%"></picture>
   <figcaption>Commits per year in BOT-MMORPG-AI's history, merges included. Commit counts measure activity, not quality: the tests above do that.</figcaption>
 </figure>
 
