@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 886" role="img" aria-label="The top-down picture is resized to 96 by 84, MobileNetV3 picks one of five steering classes, 50 times a second in a closed loop; a fixed speed rule handles gas and brake. Training copied a teacher driver: 13,040 labelled frames.">
+<title>How the CarRacing driver steers from pixels</title>
+<style>
+  :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel:#f6f7fb; --panel2:#eef0fa; --accent:#4f46e5; --mint:#059669; --mints:#d1fae5; }
+  @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d; --panel:#191b2b; --panel2:#1e2138; --accent:#8b8bf5; --mint:#34d399; --mints:#063d2c; } }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .h { font-size:14.5px; font-weight:650; fill:var(--ink); } .s { font-size:12px; fill:var(--muted); }
+  .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+  .box { fill:var(--panel); stroke:var(--border); stroke-width:1.25; } .hot { fill:var(--mints); stroke:var(--mint); stroke-width:1.5; }
+  .ln { stroke:var(--accent); stroke-width:2; fill:none; } .dash { stroke:var(--muted); stroke-width:1.6; fill:none; stroke-dasharray:5 5; }
+  .ah { fill:var(--accent); } .ahm { fill:var(--muted); }
+</style>
+<text class="tag" x="16" y="30">PLAYING: EVERY FRAME</text>
+<rect class="box" x="16" y="42" width="348" height="68" rx="12"/><text class="h" x="30" y="68">Top-down view</text><text class="s" x="30" y="88">CarRacing-v3</text><text class="s" x="30" y="105">(Gymnasium)</text>
+<path class="ln" d="M190 110V125"/><path class="ah" d="M190 132l-5 -9h10z"/>
+<rect class="box" x="16" y="132" width="348" height="68" rx="12"/><text class="h" x="30" y="158">Resize</text><text class="s" x="30" y="178">96 × 84 RGB</text><text class="s" x="30" y="195">pixels ÷ 255</text>
+<path class="ln" d="M190 200V215"/><path class="ah" d="M190 222l-5 -9h10z"/>
+<rect class="hot" x="16" y="222" width="348" height="68" rx="12"/><text class="h" x="30" y="248">MobileNetV3</text><text class="s" x="30" y="268">image classifier</text><text class="s" x="30" y="285">5 classes</text>
+<path class="ln" d="M190 290V305"/><path class="ah" d="M190 312l-5 -9h10z"/>
+<rect class="box" x="16" y="312" width="348" height="85" rx="12"/><text class="h" x="30" y="338">Steering class</text><text class="s" x="30" y="358">hard left · left ·</text><text class="s" x="30" y="375">straight · right ·</text><text class="s" x="30" y="392">hard right</text>
+<path class="ln" d="M190 397V412"/><path class="ah" d="M190 419l-5 -9h10z"/>
+<rect class="box" x="16" y="419" width="348" height="68" rx="12"/><text class="h" x="30" y="445">Car</text><text class="s" x="30" y="465">steering = AI</text><text class="s" x="30" y="482">gas/brake = rule</text>
+<text class="s" x="190" y="509" text-anchor="middle">↻ closed loop: 50 decisions a second, each one</text>
+<text class="s" x="190" y="525" text-anchor="middle">sees the result of the last</text>
+<text class="tag" x="16" y="555">TRAINING: DONE ONCE, BEFORE THE TEST</text>
+<rect class="box" x="16" y="567" width="348" height="85" rx="12"/><text class="h" x="30" y="593">A teacher drives</text><text class="s" x="30" y="613">A teacher reads the track itself</text><text class="s" x="30" y="630">(not shipped). Its steering labels</text><text class="s" x="30" y="647">13,040 frames: imitation learning.</text>
+<path class="dash" d="M190 652V667"/><path class="ahm" d="M190 674l-5 -9h10z"/>
+<rect class="box" x="16" y="674" width="348" height="85" rx="12"/><text class="h" x="30" y="700">Train</text><text class="s" x="30" y="720">MobileNetV3, 6 epochs, batch 32,</text><text class="s" x="30" y="737">learning rate 0.001. Held-out</text><text class="s" x="30" y="754">macro F1 0.80 (majority: 0.09).</text>
+<path class="dash" d="M190 759V774"/><path class="ahm" d="M190 781l-5 -9h10z"/>
+<rect class="box" x="16" y="781" width="348" height="85" rx="12"/><text class="h" x="30" y="807">Test by really driving</text><text class="s" x="30" y="827">10 new tracks, 20 s each:</text><text class="s" x="30" y="844">58% of the track covered,</text><text class="s" x="30" y="861">driving straight 8%.</text>
+</svg>

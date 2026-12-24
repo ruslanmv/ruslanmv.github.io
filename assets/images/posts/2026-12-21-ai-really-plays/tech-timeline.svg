@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776 364" role="img" aria-label="Publication years: LSTM 1997, causal TCN 2018, MobileNetV3 and EfficientNet 2019, Vision Transformer 2020, Mamba 2023, MobileNetV4 and Mamba-2 2024. MobileNetV3 is in use; causal TCN and MobileNetV4 are being benchmarked; LSTM and EfficientNet are older baselines.">
+<title>How old is the technology?</title>
+<style>
+  :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel:#f6f7fb; --panel2:#eef0fa; --accent:#4f46e5; --mint:#059669; --mints:#d1fae5; }
+  @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d; --panel:#191b2b; --panel2:#1e2138; --accent:#8b8bf5; --mint:#34d399; --mints:#063d2c; } }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .h { font-size:14.5px; font-weight:650; fill:var(--ink); } .s { font-size:12px; fill:var(--muted); }
+  .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+  .box { fill:var(--panel); stroke:var(--border); stroke-width:1.25; } .hot { fill:var(--mints); stroke:var(--mint); stroke-width:1.5; }
+  .ln { stroke:var(--accent); stroke-width:2; fill:none; } .dash { stroke:var(--muted); stroke-width:1.6; fill:none; stroke-dasharray:5 5; }
+  .ah { fill:var(--accent); } .ahm { fill:var(--muted); }
+</style>
+<text class="tag" x="20" y="28">WHEN EACH IDEA WAS PUBLISHED</text>
+<path d="M250 46V294" stroke="var(--border)"/><text class="s" x="250" y="312" text-anchor="middle">1995</text>
+<path d="M329 46V294" stroke="var(--border)"/><text class="s" x="329" y="312" text-anchor="middle">2000</text>
+<path d="M408 46V294" stroke="var(--border)"/><text class="s" x="408" y="312" text-anchor="middle">2005</text>
+<path d="M487 46V294" stroke="var(--border)"/><text class="s" x="487" y="312" text-anchor="middle">2010</text>
+<path d="M566 46V294" stroke="var(--border)"/><text class="s" x="566" y="312" text-anchor="middle">2015</text>
+<path d="M645 46V294" stroke="var(--border)"/><text class="s" x="645" y="312" text-anchor="middle">2020</text>
+<path d="M724 46V294" stroke="var(--border)"/><text class="s" x="724" y="312" text-anchor="middle">2025</text>
+<text class="h" x="20" y="74" style="font-size:13.5px">LSTM</text><text class="s" x="160" y="74">sequence</text><path d="M250 69H282" stroke="var(--muted)" stroke-width="2" stroke-opacity=".35"/><circle cx="282" cy="69" r="7" fill="var(--muted)"/><text class="s" x="270" y="73" text-anchor="end" style="font-weight:700;fill:var(--ink)">1997</text>
+<text class="h" x="20" y="104" style="font-size:13.5px">Causal TCN</text><text class="s" x="160" y="104">sequence</text><path d="M250 99H614" stroke="var(--accent)" stroke-width="2" stroke-opacity=".35"/><circle cx="614" cy="99" r="7" fill="var(--accent)"/><text class="s" x="602" y="103" text-anchor="end" style="font-weight:700;fill:var(--ink)">2018</text>
+<text class="h" x="20" y="134" style="font-size:13.5px">MobileNetV3</text><text class="s" x="160" y="134">vision</text><path d="M250 129H629" stroke="var(--mint)" stroke-width="2" stroke-opacity=".35"/><circle cx="629" cy="129" r="7" fill="var(--mint)"/><text class="s" x="617" y="133" text-anchor="end" style="font-weight:700;fill:var(--ink)">2019</text>
+<text class="h" x="20" y="164" style="font-size:13.5px">EfficientNet</text><text class="s" x="160" y="164">vision</text><path d="M250 159H629" stroke="var(--muted)" stroke-width="2" stroke-opacity=".35"/><circle cx="629" cy="159" r="7" fill="var(--muted)"/><text class="s" x="617" y="163" text-anchor="end" style="font-weight:700;fill:var(--ink)">2019</text>
+<text class="h" x="20" y="194" style="font-size:13.5px">Vision Transformer</text><text class="s" x="160" y="194">vision</text><path d="M250 189H645" stroke="#c9ccd8" stroke-width="2" stroke-opacity=".35"/><circle cx="645" cy="189" r="7" fill="#c9ccd8"/><text class="s" x="633" y="193" text-anchor="end" style="font-weight:700;fill:var(--ink)">2020</text>
+<text class="h" x="20" y="224" style="font-size:13.5px">Mamba</text><text class="s" x="160" y="224">sequence</text><path d="M250 219H693" stroke="#c9ccd8" stroke-width="2" stroke-opacity=".35"/><circle cx="693" cy="219" r="7" fill="#c9ccd8"/><text class="s" x="681" y="223" text-anchor="end" style="font-weight:700;fill:var(--ink)">2023</text>
+<text class="h" x="20" y="254" style="font-size:13.5px">MobileNetV4</text><text class="s" x="160" y="254">vision</text><path d="M250 249H708" stroke="var(--accent)" stroke-width="2" stroke-opacity=".35"/><circle cx="708" cy="249" r="7" fill="var(--accent)"/><text class="s" x="696" y="253" text-anchor="end" style="font-weight:700;fill:var(--ink)">2024</text>
+<text class="h" x="20" y="284" style="font-size:13.5px">Mamba-2</text><text class="s" x="160" y="284">sequence</text><path d="M250 279H708" stroke="#c9ccd8" stroke-width="2" stroke-opacity=".35"/><circle cx="708" cy="279" r="7" fill="#c9ccd8"/><text class="s" x="696" y="283" text-anchor="end" style="font-weight:700;fill:var(--ink)">2024</text>
+<circle cx="26" cy="344" r="6" fill="var(--mint)"/><text class="s" x="38" y="348">in use today</text>
+<circle cx="196" cy="344" r="6" fill="var(--accent)"/><text class="s" x="208" y="348">being benchmarked</text>
+<circle cx="366" cy="344" r="6" fill="var(--muted)"/><text class="s" x="378" y="348">older baseline</text>
+<circle cx="536" cy="344" r="6" fill="#c9ccd8"/><text class="s" x="548" y="348">not tried yet</text>
+</svg>

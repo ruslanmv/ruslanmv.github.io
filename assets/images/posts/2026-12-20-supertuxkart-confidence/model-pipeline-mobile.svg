@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 848" role="img" aria-label="A game frame is resized to 224 by 126 pixels, scaled to 0 to 1, passed through MobileNetV3, which gives two scores: kart close or clear. Training labels came from the game&#x27;s own record of where the karts are.">
+<title>How the SuperTuxKart model answers one question per frame</title>
+<style>
+  :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel:#f6f7fb; --panel2:#eef0fa; --accent:#4f46e5; --mint:#059669; --mints:#d1fae5; }
+  @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d; --panel:#191b2b; --panel2:#1e2138; --accent:#8b8bf5; --mint:#34d399; --mints:#063d2c; } }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .h { font-size:14.5px; font-weight:650; fill:var(--ink); } .s { font-size:12px; fill:var(--muted); }
+  .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+  .box { fill:var(--panel); stroke:var(--border); stroke-width:1.25; } .hot { fill:var(--mints); stroke:var(--mint); stroke-width:1.5; }
+  .ln { stroke:var(--accent); stroke-width:2; fill:none; } .dash { stroke:var(--muted); stroke-width:1.6; fill:none; stroke-dasharray:5 5; }
+  .ah { fill:var(--accent); } .ahm { fill:var(--muted); }
+</style>
+<text class="tag" x="16" y="30">PLAYING: EVERY FRAME</text>
+<rect class="box" x="16" y="42" width="348" height="68" rx="12"/><text class="h" x="30" y="68">Game frame</text><text class="s" x="30" y="88">SuperTuxKart 1.5</text><text class="s" x="30" y="105">the game&#x27;s AI drives</text>
+<path class="ln" d="M190 110V125"/><path class="ah" d="M190 132l-5 -9h10z"/>
+<rect class="box" x="16" y="132" width="348" height="68" rx="12"/><text class="h" x="30" y="158">Resize</text><text class="s" x="30" y="178">224 × 126 RGB</text><text class="s" x="30" y="195">pixels ÷ 255</text>
+<path class="ln" d="M190 200V215"/><path class="ah" d="M190 222l-5 -9h10z"/>
+<rect class="hot" x="16" y="222" width="348" height="85" rx="12"/><text class="h" x="30" y="248">MobileNetV3</text><text class="s" x="30" y="268">small convolutional</text><text class="s" x="30" y="285">network, ~5 ms</text><text class="s" x="30" y="302">per frame on CPU</text>
+<path class="ln" d="M190 307V322"/><path class="ah" d="M190 329l-5 -9h10z"/>
+<rect class="box" x="16" y="329" width="348" height="68" rx="12"/><text class="h" x="30" y="355">Two scores</text><text class="s" x="30" y="375">softmax over</text><text class="s" x="30" y="392">close · clear</text>
+<path class="ln" d="M190 397V412"/><path class="ah" d="M190 419l-5 -9h10z"/>
+<rect class="box" x="16" y="419" width="348" height="68" rx="12"/><text class="h" x="30" y="445">The answer</text><text class="s" x="30" y="465">the higher score</text><text class="s" x="30" y="482">+ its confidence</text>
+<text class="tag" x="16" y="517">TRAINING: DONE ONCE, BEFORE THE TEST</text>
+<rect class="box" x="16" y="529" width="348" height="85" rx="12"/><text class="h" x="30" y="555">Labels from the game</text><text class="s" x="30" y="575">The game knows where every kart</text><text class="s" x="30" y="592">really is, so each frame gets</text><text class="s" x="30" y="609">&#x27;close&#x27; or &#x27;clear&#x27; automatically.</text>
+<path class="dash" d="M190 614V629"/><path class="ahm" d="M190 636l-5 -9h10z"/>
+<rect class="box" x="16" y="636" width="348" height="85" rx="12"/><text class="h" x="30" y="662">Train</text><text class="s" x="30" y="682">MobileNetV3 learns to predict</text><text class="s" x="30" y="699">the label from the picture alone</text><text class="s" x="30" y="716">(7 rivals on the track).</text>
+<path class="dash" d="M190 721V736"/><path class="ahm" d="M190 743l-5 -9h10z"/>
+<rect class="box" x="16" y="743" width="348" height="85" rx="12"/><text class="h" x="30" y="769">Test on new tracks</text><text class="s" x="30" y="789">72% right on six tracks</text><text class="s" x="30" y="806">it never saw; 0.90 macro F1</text><text class="s" x="30" y="823">on held-out pictures.</text>
+</svg>

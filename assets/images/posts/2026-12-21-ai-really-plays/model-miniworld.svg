@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776 380" role="img" aria-label="The first-person view is resized to 160 by 120, MobileNetV3 answers where the red box is: left, ahead, right or not visible; a fixed rule turns that into turn, walk or search, in a closed loop. Training used 1,350 frames labelled from the box&#x27;s true position.">
+<title>How the Miniworld player finds the red box</title>
+<style>
+  :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel:#f6f7fb; --panel2:#eef0fa; --accent:#4f46e5; --mint:#059669; --mints:#d1fae5; }
+  @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d; --panel:#191b2b; --panel2:#1e2138; --accent:#8b8bf5; --mint:#34d399; --mints:#063d2c; } }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .h { font-size:14.5px; font-weight:650; fill:var(--ink); } .s { font-size:12px; fill:var(--muted); }
+  .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+  .box { fill:var(--panel); stroke:var(--border); stroke-width:1.25; } .hot { fill:var(--mints); stroke:var(--mint); stroke-width:1.5; }
+  .ln { stroke:var(--accent); stroke-width:2; fill:none; } .dash { stroke:var(--muted); stroke-width:1.6; fill:none; stroke-dasharray:5 5; }
+  .ah { fill:var(--accent); } .ahm { fill:var(--muted); }
+</style>
+<text class="tag" x="20" y="28">PLAYING: EVERY FRAME</text>
+<rect class="box" x="24" y="44" width="128" height="118" rx="12"/><text class="h" x="38" y="70">Player&#x27;s view</text><text class="s" x="38" y="90">one 3D room</text><text class="s" x="38" y="107">with a red box</text>
+<rect class="box" x="174" y="44" width="128" height="118" rx="12"/><text class="h" x="188" y="70">Resize</text><text class="s" x="188" y="90">160 × 120 RGB</text><text class="s" x="188" y="107">pixels ÷ 255</text>
+<path class="ln" d="M152 103H167"/><path class="ah" d="M174 103l-9 -5v10z"/>
+<rect class="hot" x="324" y="44" width="128" height="118" rx="12"/><text class="h" x="338" y="70">MobileNetV3</text><text class="s" x="338" y="90">image classifier</text><text class="s" x="338" y="107">4 classes</text>
+<path class="ln" d="M302 103H317"/><path class="ah" d="M324 103l-9 -5v10z"/>
+<rect class="box" x="474" y="44" width="128" height="118" rx="12"/><text class="h" x="488" y="70">Where is the box?</text><text class="s" x="488" y="90">left · ahead ·</text><text class="s" x="488" y="107">right · not visible</text>
+<path class="ln" d="M452 103H467"/><path class="ah" d="M474 103l-9 -5v10z"/>
+<rect class="box" x="624" y="44" width="128" height="118" rx="12"/><text class="h" x="638" y="70">Move rule</text><text class="s" x="638" y="90">turn toward it,</text><text class="s" x="638" y="107">walk, or search</text>
+<path class="ln" d="M602 103H617"/><path class="ah" d="M624 103l-9 -5v10z"/>
+<path class="ln" d="M688 162V196H88V169"/><path class="ah" d="M88 162l-5 9h10z"/>
+<text class="s" x="388" y="190" text-anchor="middle">closed loop: every move changes the view the model sees next</text>
+<text class="tag" x="20" y="226">TRAINING: DONE ONCE, BEFORE THE TEST</text>
+<rect class="box" x="20" y="238" width="230" height="100" rx="12"/><text class="h" x="34" y="264">Labels from the world</text><text class="s" x="34" y="284">The simulator knows where the box</text><text class="s" x="34" y="301">is, so each frame is tagged:</text><text class="s" x="34" y="318">1,350 labelled frames.</text>
+<rect class="box" x="272" y="238" width="230" height="100" rx="12"/><text class="h" x="286" y="264">Train</text><text class="s" x="286" y="284">MobileNetV3, 6 epochs, batch 32,</text><text class="s" x="286" y="301">learning rate 0.001. Held-out</text><text class="s" x="286" y="318">macro F1 1.0 (majority: 0.13).</text>
+<path class="dash" d="M250 288H265"/><path class="ahm" d="M272 288l-9 -5v10z"/>
+<rect class="box" x="524" y="238" width="230" height="100" rx="12"/><text class="h" x="538" y="264">Test by really playing</text><text class="s" x="538" y="284">20 new rooms: reached the box</text><text class="s" x="538" y="301">20 of 20 in 34 steps on average;</text><text class="s" x="538" y="318">random moves 4 of 20.</text>
+<path class="dash" d="M502 288H517"/><path class="ahm" d="M524 288l-9 -5v10z"/>
+</svg>
