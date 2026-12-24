@@ -1,6 +1,7 @@
 ---
-title: "My SuperTuxKart AI was 100% confident and wrong"
-excerpt: "Pause the race at 1:27. The model says a rival is close, the game says clear, and both numbers on the screen need an explanation."
+title: "My SuperTuxKart AI Was 100% Sure — and Wrong"
+excerpt: "My kart detector looked at a race and said, with total confidence, that a rival was right in front. The game said the road was clear. Here's what that taught me about trusting an AI's confidence."
+description: "A small vision model watches SuperTuxKart and calls out nearby karts. On one frame it is 100% confident and wrong. What confidence really means, the three scores I could have put on the box, and how you can test the model on your own race."
 categories: [AI Gaming]
 tags: [game-ai, computer-vision, pytorch]
 ai_gaming: true
@@ -8,39 +9,76 @@ episode: 1
 game: SuperTuxKart
 finding: "At 1:27 the model calls out a nearby kart. The game disagrees. Pause and make your own call."
 header:
-  teaser: /assets/images/ai-gaming/kart.svg
+  image: /assets/images/posts/2026-12-20-supertuxkart-confidence/banner.jpg
+  teaser: /assets/images/posts/2026-12-20-supertuxkart-confidence/teaser.jpg
+  caption: "Real SuperTuxKart footage. The game's own driver steers; my model only watches."
+lab_teaser: /assets/images/ai-gaming/kart.svg
 chart_alt: "The kart detector scored 72% correct on six new tracks."
 demo_url: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/f4b0a238672e7004ec413094bb57b5cead0297f6/tutorials/autoteach-supertuxkart-karts/tutorial-16x9.mp4"
+poster: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/f4b0a238672e7004ec413094bb57b5cead0297f6/tutorials/autoteach-supertuxkart-karts/thumbnail.jpg"
 captions: /assets/ai-gaming/supertuxkart-en.vtt
 duration: "2:34"
+demo_label: SuperTuxKart
 ---
+
+The screen said **100% sure**. The model was wrong.
+
+I'd trained a small AI to watch SuperTuxKart and answer one simple question: is another kart close in front of me? Most of the time it did fine. Then, at 1:27 in the video below, it looked at the road, decided a rival was right there, and showed full confidence. The game's own distance check disagreed: the road was clear.
+
+That moment is the most useful thing the model ever did for me, so this post is about it. Here's the plan: what the model actually sees, why "100% sure" doesn't mean what it sounds like, the three numbers I could have put on the box, and how you can catch it out yourself.
+
+Model: [huggingface.co/ruslanmv/autoteach-supertuxkart-karts](https://huggingface.co/ruslanmv/autoteach-supertuxkart-karts) (free, runs on a normal PC)
+
+## Watch It First
 
 {% include ai-gaming-note.html %}
 
-*Real gameplay with AI-generated narration. The game's own driver steers. My model watches.*
+*Real gameplay with an AI-generated voice. The game's own driver steers. My model only watches and calls what it sees.*
 
-Pause at **1:27** and cover the prediction at the top. Would you call the road clear, or is another kart close ahead?
+Here's a little game to play with it. Pause at **1:27** and cover the prediction at the top. Would you call the road clear, or is a kart close ahead? Then keep watching until **1:37**, where there's a third kind of moment: a kart sitting in the gray zone where the game's rule deliberately gives no score at all.
 
-On this frame, the model's displayed confidence reaches 100% for “kart close.” The game's distance rule says “clear.” At **1:37** you can see an equally important third case. A kart is in the gray area where the rule deliberately gives no score.
+## What the Model Actually Sees
 
-## One picture, two possible answers
+Every frame gets shrunk to **224 × 126 pixels**, about the size of a postage stamp, and passed to a small MobileNetV3 network. It has exactly two answers available: "kart close" or "clear".
 
-I shrink each frame to 224 × 126 pixels and pass it to a small MobileNetV3 network. The network assigns scores to two answers. It has to favor one of them even when the image is ambiguous.
+That's the catch. Even when a picture is honestly ambiguous, a kart half hidden by a bend, say, the model still has to lean one way. It can't say "I don't know".
 
-A confidence display tells you how strongly the model favors its answer on that frame. To learn how much to trust it, you need many new examples with known answers.
+So what does the confidence number mean? It tells you how strongly the model prefers its answer **on that one frame**. It doesn't tell you how often answers like that turn out right. To know how far to trust it, you need lots of new pictures where you already know the answer.
 
-## Which score would you put on the box?
+## Which Number Would You Put on the Box?
 
-- **0.90 macro F1** on held-out pictures measures how well the classifier balances precision and recall across both classes. Always choosing the common answer scored 0.37.
-- **72% correct on six new tracks** is the number I would lead with. It asks how well the detector transfers to places it has never seen.
-- **968 of 1,564 scored frames** matched in this one-minute demonstration. Adjacent frames are so similar that one long mistake can show up dozens of times. This count describes the clip.
+I had three honest scores to choose from, and each one tells a different story:
 
-## Try a picture of your own
+**0.90 macro F1 on held-out pictures.** This measures how well the model balances both answers on pictures it didn't train on. For comparison, a lazy model that always gives the most common answer scores 0.37. Impressive, but these pictures still come from tracks the model knows.
 
-1. Open [BOT-MMORPG-AI](https://github.com/ruslanmv/BOT-MMORPG-AI/releases) and choose **ModelHub → Download models**.
-2. Select **SuperTuxKart** and download the kart detector.
-3. Choose **Try it** and give it a screenshot from your own race. Write down your guess before you look at the answer.
+**72% correct on six new tracks.** This is the one I'd lead with. It asks the question that actually matters: does the model still work in places it has never seen?
 
-Try one more frame from just around a bend. Does a partially visible kart change the prediction? If you can find two nearly identical frames that get opposite answers, you have a useful starting point for the next test.
+**968 of 1,564 scored frames in the demo.** This one describes the one-minute clip in the video. Neighbouring frames look almost identical, so one long mistake can count dozens of times. Useful for the clip, misleading as a headline.
 
-[Read the model card](https://huggingface.co/ruslanmv/autoteach-supertuxkart-karts) · [Explore the other experiments]({{ '/ai-gaming/' | relative_url }})
+The lesson I took away: a big confidence number on screen and a good score on paper are two different things, and neither replaces testing on new tracks.
+
+## How I Tested It
+
+- **New tracks for the real score.** The 72% comes from six tracks that weren't used in training.
+- **The game is the referee.** "Close" or "clear" comes from the game's own distance rule, not from me looking at pictures.
+- **Mistakes stay in.** The video keeps the wrong calls in, including the one at 1:27. Cutting them out would make the model look better than it is.
+
+## Limitations
+
+- **It only watches.** The game's driver steers. This model answers a question; it doesn't play.
+- **Two answers, no "not sure".** The model can't skip an ambiguous frame, so it will sometimes be confidently wrong.
+- **Small and fast on purpose.** Tiny pictures keep it quick on a normal PC, but fine detail gets lost.
+
+## Try It
+
+The best way to understand a model like this is to try to fool it.
+
+1. Download [BOT-MMORPG-AI](https://github.com/ruslanmv/BOT-MMORPG-AI/releases) and open **ModelHub → Download models**.
+2. Pick **SuperTuxKart** and download the kart detector.
+3. Choose **Try it** and give it a screenshot from your own race. Write down your guess before you look at its answer.
+
+Then try a frame from just around a bend. Does a half-visible kart change the answer? If you find two nearly identical frames that get opposite answers, you've found exactly the kind of case that makes the next version better.
+
+[Read the model card](https://huggingface.co/ruslanmv/autoteach-supertuxkart-karts) · [See all the experiments in the AI Gaming Lab]({{ '/ai-gaming/' | relative_url }})
+
+*Next in this series: [can a model that only sees the screen keep a plane level in FlightGear?]({{ '/blog/flightgear-level-flight' | relative_url }})*

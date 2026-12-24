@@ -26,7 +26,7 @@ layout: default
         <a class="agl-button" href="{{ lead.url | relative_url }}">Read the {{ lead.game | escape }} experiment <span aria-hidden="true">↗︎</span></a>
       </div>
       <figure>
-        <img src="{{ lead.header.teaser | relative_url }}" alt="{{ lead.chart_alt | escape }}" width="800" height="500" fetchpriority="high">
+        <img src="{{ lead.lab_teaser | default: lead.header.teaser | relative_url }}" alt="{{ lead.chart_alt | escape }}" width="800" height="500" fetchpriority="high">
         <figcaption><span>Experiment {{ lead.episode }}</span> {{ lead.title | escape }}</figcaption>
       </figure>
     </section>
@@ -60,7 +60,7 @@ layout: default
       <div class="agl-grid">
         {% for post in episodes %}
         <a class="agl-card" href="{{ post.url | relative_url }}">
-          <img src="{{ post.lab_chart | default: post.header.teaser | relative_url }}" loading="lazy" width="800" height="500" alt="">
+          <img src="{{ post.lab_chart | default: post.lab_teaser | default: post.header.teaser | relative_url }}" loading="lazy" width="800" height="500" alt="">
           <div class="agl-card-text">
             <span class="agl-kicker">{{ post.episode }} &nbsp; / &nbsp; {{ post.game | escape }}</span>
             <h3>{{ post.title | escape }}</h3>
