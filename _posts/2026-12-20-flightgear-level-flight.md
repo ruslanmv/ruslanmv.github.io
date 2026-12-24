@@ -35,11 +35,24 @@ Model: [huggingface.co/ruslanmv/autoteach-flightgear-play](https://huggingface.c
 
 *Real FlightGear footage with an AI-generated voice. Every aileron move comes from the model, except during the gusts that push the plane over.*
 
-## The Setup
+## How the Model Works
 
-The AI can recognise three things in a picture: **banking left**, **level**, or **banking right**. A simple rule turns that answer into aileron input: roll right if it's banking left, and the other way round. A second, separate rule holds the altitude steady, and every controller in the test gets that same height rule, so the comparison is only about rolling.
+The pilot is two small parts working together: a model that **sees** and a rule that **acts**.
 
-I was curious whether a picture alone would be enough. A real autopilot reads the plane's exact roll angle. This model only gets what you'd see on a screen.
+<figure>
+  <img src="/assets/images/posts/2026-12-20-flightgear-level-flight/model-pipeline.svg" alt="Playing: the screen is resized to 224 by 126, MobileNetV3 gives three scores, bank left, level or bank right, and a control rule turns the answer into aileron input; the plane moves and the next screen shows the result, about once a second. A height-hold rule moves the elevator. Training: 790 frames labelled from the simulator's true roll angle, 6 epochs, held-out macro F1 0.995; test by flying 9 one-minute flights at 3 new airports." style="width:100%">
+  <figcaption>A vision model that sees, a fixed rule that acts, and a closed loop between them and the simulator.</figcaption>
+</figure>
+
+**Seeing: a MobileNetV3 classifier.** It's the same small convolutional network I use in the other experiments. The screen is shrunk to **224 × 126 pixels** and the model answers one question: is the plane **banking left**, **level**, or **banking right**?
+
+**The labels come from the simulator.** FlightGear knows the plane's true roll angle at every moment, so each saved frame is tagged automatically: tilted left, roughly level, or tilted right. That gave **790 labelled frames**. Training was short: **6 epochs**, batch size **32**, learning rate **0.001**.
+
+**Acting: a fixed rule.** The model's answer becomes aileron input through a rule I wrote: banking left, roll right; banking right, roll left; level, hold. A separate height-hold rule keeps the altitude steady, and every pilot in the test gets that same rule, so the comparison is only about rolling. This split between *perception* (learned) and *control* (rules) is common in robotics, because each half can be tested on its own.
+
+**A closed loop.** Every correction changes what the plane does, which changes the next picture the model sees. The AI makes a decision about once a second.
+
+Here's the lesson that surprised me most. On held-out pictures, the classifier scored **0.995 macro F1**, almost perfect (always guessing the most common answer scores 0.23). But a near-perfect score on still pictures doesn't mean near-perfect flying. In the air, small errors and delays add up from one decision to the next. That's why the only score I trust is the one from **really flying**.
 
 ## A Windy Minute
 

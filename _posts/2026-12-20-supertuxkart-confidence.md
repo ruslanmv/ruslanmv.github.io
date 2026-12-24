@@ -37,19 +37,28 @@ Model: [huggingface.co/ruslanmv/autoteach-supertuxkart-karts](https://huggingfac
 
 Here's a little game to play with it. Pause at **1:27** and cover the prediction at the top. Would you call the road clear, or is a kart close ahead? Then keep watching until **1:37**, where there's a third kind of moment: a kart sitting in the gray zone where the game's rule deliberately gives no score at all.
 
-## What the Model Actually Sees
+## How the Model Works
 
-Every frame gets shrunk to **224 × 126 pixels**, about the size of a postage stamp, and passed to a small MobileNetV3 network. It has exactly two answers available: "kart close" or "clear".
+If you're into modelling, this is the part for you. The whole system fits in one picture:
 
-That's the catch. Even when a picture is honestly ambiguous, a kart half hidden by a bend, say, the model still has to lean one way. It can't say "I don't know".
+<figure>
+  <img src="/assets/images/posts/2026-12-20-supertuxkart-confidence/model-pipeline.svg" alt="Playing: a game frame is resized to 224 by 126 RGB pixels and scaled to 0 to 1, MobileNetV3 turns it into two scores, kart close or clear, and the higher score is the answer with its confidence. Training: the game's record of where every kart is labels each frame, MobileNetV3 learns from the picture alone, and the test uses six new tracks." style="width:100%">
+  <figcaption>One question per frame. The labels come from the game itself, so nobody had to tag pictures by hand.</figcaption>
+</figure>
 
-So what does the confidence number mean? It tells you how strongly the model prefers its answer **on that one frame**. It doesn't tell you how often answers like that turn out right. To know how far to trust it, you need lots of new pictures where you already know the answer.
+**It's a classifier, not a detector.** A detector (think YOLO) draws a box around every kart. This model does something much simpler: it looks at the whole frame and picks one of two labels, *kart close* or *clear*. Simple models are easier to test honestly, and they're fast.
+
+**The network is MobileNetV3.** It's a convolutional neural network designed by Google for phones. Instead of full convolutions it uses cheaper *depthwise separable* ones, which is why it runs in about **5 ms per frame on a normal CPU**. Before the frame goes in, it's shrunk to **224 × 126 pixels** and every pixel value is divided by 255, so the numbers sit between 0 and 1.
+
+**The labels are free.** This is my favourite trick in the whole project. SuperTuxKart knows exactly where every kart is, so a small script reads the game's state and writes the right answer next to each frame. The game's own AI drives with 7 rivals on the track, and the dataset builds itself. Nobody sat there tagging screenshots.
+
+**Why "100% sure" can be wrong.** The last layer is a *softmax*: it turns the network's raw outputs into scores that always add up to 100%. With two answers and no "I don't know" option, the model has to put its weight somewhere, even when the picture is honestly ambiguous, like a kart half hidden by a bend. So the confidence tells you how strongly it prefers its answer **on that frame**, not how often answers like that turn out right. Measuring that second thing is a field of its own, called *calibration*, and it needs lots of new pictures with known answers.
 
 ## Which Number Would You Put on the Box?
 
 I had three honest scores to choose from, and each one tells a different story:
 
-**0.90 macro F1 on held-out pictures.** This measures how well the model balances both answers on pictures it didn't train on. For comparison, a lazy model that always gives the most common answer scores 0.37. Impressive, but these pictures still come from tracks the model knows.
+**0.90 macro F1 on held-out pictures.** F1 combines precision (when it says "close", is it right?) and recall (does it catch the close karts?). *Macro* F1 averages that over both answers, so the rare answer counts as much as the common one. For comparison, a lazy model that always gives the most common answer scores 0.37. Impressive, but these pictures still come from tracks the model knows.
 
 **72% correct on six new tracks.** This is the one I'd lead with. It asks the question that actually matters: does the model still work in places it has never seen?
 

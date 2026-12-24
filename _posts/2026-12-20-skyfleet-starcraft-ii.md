@@ -32,9 +32,20 @@ Code: [the Skyfleet strategy on GitHub](https://github.com/ruslanmv/BOT-MMORPG-A
 
 ## Meet Skyfleet
 
-Skyfleet is a Python program that plays Protoss through StarCraft II's official AI interface. There's no machine learning here: I wrote its rules by hand. It builds an economy, trains a few Stalkers to hold off early attacks, then sends out a fleet of flying Void Rays.
+Skyfleet is a Python program that plays Protoss through StarCraft II's official AI interface, using the open-source `python-sc2` library. Most of the time, its plan is enough. The interesting decision comes when the last enemy target disappears from view.
 
-Most of the time that's enough. The interesting decision comes when the last enemy target disappears from view.
+## How Skyfleet Works
+
+Unlike the other experiments in this lab, there's **no neural network** here, and no training. Skyfleet is a *scripted agent*: rules I wrote by hand.
+
+<figure>
+  <img src="/assets/images/posts/2026-12-20-skyfleet-starcraft-ii/bot-loop.svg" alt="Skyfleet's decision loop: read the game through the StarCraft II AI API, grow the economy, defend with a few Stalkers, build flying Void Rays; when the fleet is ready it attacks; if a target is in sight it fights, otherwise the fleet splits and sweeps the base locations, the map edges and the corners." style="width:100%">
+  <figcaption>The bot runs this loop over and over during a game. The green box is the rule that changed after the practice miss.</figcaption>
+</figure>
+
+The game's AI interface hands the program a snapshot of what it can see (its units, buildings, resources and any visible enemies) and accepts commands back, such as "build this" or "attack there". Skyfleet's rules work through a simple plan: grow the economy, keep a few Stalkers at home against early attacks, build up a fleet of flying Void Rays, and attack when the fleet is ready.
+
+Why bother with hand-written bots in an AI lab? Because they're the **baselines** that learned agents have to beat. A scripted bot is predictable, easy to debug, and gives you an honest bar to clear. It's also a great way to discover what the hard parts of a game actually are, which is exactly what happened next.
 
 ## The Blind Spot
 

@@ -43,6 +43,22 @@ To be upfront: it doesn't choose the speed. Gas and brake come from a simple spe
 
 How did it learn? A teacher driver went first. The teacher cheats a little, because it reads the track layout directly, so I don't ship it. A small model then watched the teacher and learned to steer from the picture alone.
 
+### How the Driver Works
+
+<figure>
+  <img src="/assets/images/posts/2026-12-21-ai-really-plays/model-carracing.svg" alt="Playing: the top-down picture is resized to 96 by 84, MobileNetV3 picks one of five steering classes, and the car steers while a fixed speed rule handles gas and brake, 50 times a second in a closed loop. Training: a teacher that reads the track labels 13,040 frames with its steering, 6 epochs, held-out macro F1 0.80; test by driving 10 new tracks." style="width:100%">
+  <figcaption>A student learns from a teacher that can see more than it can. Only the student, which uses pixels alone, is shipped.</figcaption>
+</figure>
+
+This is **imitation learning**, also called *behaviour cloning*: instead of rewarding the AI for good driving, you show it a good driver and ask it to copy. The teacher here has an unfair advantage, because it reads the track layout directly. That's fine for teaching, but you can't ship it, since a real player only has the screen. So a **student** learns to copy the teacher's steering from the picture alone. People call this setup a *privileged teacher*.
+
+A few modelling choices worth knowing:
+
+- **Steering as classes.** Rather than predicting an exact steering angle, the student picks one of **five** classes: hard left, left, straight, right or hard right. Classification is easier to train and to check than regression.
+- **Tiny input.** The picture is shrunk to **96 × 84 pixels**. That's plenty for a top-down track and keeps the model fast enough for **50 decisions a second**.
+- **The data.** **13,040 labelled frames**, 6 epochs of training. On held-out driving, the student matched the teacher's choice with **0.80 macro F1**; always guessing the most common class scores 0.09.
+- **The catch with copying.** A copier only ever sees situations the teacher got into. Once the student drifts off the teacher's line, it's somewhere it was never shown. That's why I test by **really driving**, in a closed loop, rather than by scoring still frames.
+
 ### The Final Test: 10 New Tracks, 20 Seconds Each
 
 | Driver | Track covered | On grass |
@@ -69,6 +85,15 @@ It's still slower than its teacher, and in 20 seconds nobody finishes a lap.
 
 Before every move, the model answers one question: where's the red box? **Left, ahead, right, or not visible.** A fixed rule, written before any test, turns that answer into a move: turn toward the box, walk when it's ahead, and turn to search when it's out of sight. Another hybrid: "where is it?" is learned, the moves aren't.
 
+### How the Explorer Works
+
+<figure>
+  <img src="/assets/images/posts/2026-12-21-ai-really-plays/model-miniworld.svg" alt="Playing: the first-person view is resized to 160 by 120, MobileNetV3 says where the red box is, left, ahead, right or not visible, and a move rule turns toward it, walks, or searches, in a closed loop. Training: 1,350 frames labelled from the box's true position, 6 epochs, held-out macro F1 1.0; test in 20 new rooms." style="width:100%">
+  <figcaption>The model answers "where is the box?"; a fixed rule decides how to move.</figcaption>
+</figure>
+
+Same family of model, different question. The view is shrunk to **160 × 120 pixels**, and the simulator knows where the box really is, so **1,350 frames** were labelled automatically. On held-out pictures, the model scored a perfect **1.0 macro F1**, which tells you this is an easy perception task in a simple room. The interesting part is whether that turns into good *behaviour* when it has to move.
+
 | Player | Reached the box | Average steps |
 |---|---:|---:|
 | **Our AI** | **20 / 20** | **34** |
@@ -76,6 +101,59 @@ Before every move, the model answers one question: where's the red box? **Left, 
 | Always forward | 1 / 20 | 171 |
 
 The pass rule asked for at least 40 points better than the best simple player and at least 70% of the rooms. **It passed**, in a fraction of the steps.
+
+## How Old Is This Technology?
+
+Here's something people are often surprised by. The network inside both players, **MobileNetV3**, was published in **2019**. In AI years that's ancient. So why am I still using it at the end of 2026?
+
+<figure>
+  <img src="/assets/images/posts/2026-12-21-ai-really-plays/tech-timeline.svg" alt="Publication years: LSTM 1997, causal TCN 2018, MobileNetV3 2019 (in use), EfficientNet 2019, Vision Transformer 2020, Mamba 2023, MobileNetV4 2024 (being benchmarked), Mamba-2 2024." style="width:100%">
+  <figcaption>The ideas behind today's players, and the ones I'm testing next. Years are when the research papers came out.</figcaption>
+</figure>
+
+Because for an AI that plays **alongside** a game, on the same computer, the year a paper came out matters much less than four boring things: **low CPU use**, **low memory**, **predictable speed**, and accuracy that holds up on new levels. MobileNetV3 was designed for phones, and it's still very good at exactly that. It's mature technology, not outdated technology.
+
+Newer isn't automatically better here. Vision Transformers and sequence models like Mamba are brilliant, but they shine with big data and strong hardware. On a laptop CPU, deciding many times a second next to a running game, the cost can outweigh the gain. That's a guess until it's measured, so measuring it is the next step.
+
+## What I'm Testing Next
+
+Today's players see **one frame at a time**. They have no memory: a car drifting left looks the same as a car turning left on purpose. The obvious fix is to give the model a short memory of the last few frames.
+
+There are two classic ways to do that. An **LSTM** (from 1997) reads frames one after another and carries a hidden state forward. A **causal temporal convolutional network**, or TCN (its modern form is from 2018), looks back over a fixed window of recent frames using convolutions, and "causal" means it never peeks at the future. TCNs are often simpler and faster to run.
+
+So the next benchmark, on CarRacing, puts four players head to head. They're trained from scratch on the same **34,391 pictures**, then judged by **driving 20 new tracks**:
+
+| Player | Picture network | Memory |
+|---|---|---|
+| A (today's design) | MobileNetV3-Small | none: one frame |
+| B | MobileNetV3-Small | causal TCN (looks back 15 frames) |
+| C | MobileNetV3-Small | LSTM |
+| D | MobileNetV4-Conv-Small (2024) | causal TCN |
+
+I wrote the rules before training anything, the same way I do for every test here. Memory only "wins" if it covers at least **5 points** more of the track than the one-frame player. MobileNetV4 only replaces MobileNetV3 if it gains at least **3 points** without being more than 20% slower. Otherwise the simpler, faster model stays. The results go up whatever they are; they're not in yet.
+
+One small engineering win is already measured. A memory model doesn't need to re-read every old frame each time. It can keep the features it already computed and only process the newest frame. In a quick CPU probe (two threads, random weights, synthetic frames, so a speed test only, not a gameplay result), reusing those cached features cut the median time per decision from **210.49 ms** to **44.19 ms**, with identical outputs.
+
+<figure>
+  <img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-cache-latency.svg" alt="Median time per decision on a CPU with two threads: 210.49 ms when every frame is re-read, 44.19 ms when cached features are reused." style="width:100%">
+  <figcaption>Reusing features cut the median time per decision by 79%. Random weights and synthetic frames: a speed test, not a gameplay result.</figcaption>
+</figure>
+
+Memory is the other quiet constraint. Game frames are big once they're turned into numbers: a single float32 batch of 480 × 270 colour frames grows in a straight line with batch size, and the whole 9,000-frame recording would need **13.04 GiB** in one piece. So the training code converts frames in small batches instead of all at once.
+
+<figure>
+  <img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-batch-memory.svg" alt="Memory for one float32 batch of 480 by 270 RGB frames: 11.9 MiB for 8 frames, 23.7 for 16, 47.5 for 32 and 94.9 for 64." style="width:100%">
+  <figcaption>Memory for one batch of frames, before any other part of the program. Small batches keep training possible on an ordinary PC.</figcaption>
+</figure>
+
+## Where This Fits
+
+BOT-MMORPG-AI is older than these two players. It started in 2021 as a bot that learned from recorded gameplay, went quiet for two years, and came back this year as a desktop app with the AutoTeach pipeline that trained every model in this lab.
+
+<figure>
+  <img src="/assets/images/posts/2026-12-21-ai-really-plays/chart-project-history.svg" alt="Commits per year, merges included: 37 in 2021 (first commits), 106 in 2022 (training notebooks), none in 2023 and 2024, 13 in 2025 (launcher), 170 in 2026 (AutoTeach and the 1.0 app)." style="width:100%">
+  <figcaption>Commits per year in BOT-MMORPG-AI's history, merges included. Commit counts measure activity, not quality: the tests above do that.</figcaption>
+</figure>
 
 ## Why You Can Trust the Footage
 
