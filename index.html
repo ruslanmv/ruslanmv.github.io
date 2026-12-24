@@ -178,10 +178,6 @@ feature_row2:
     </a>
   </div>
 </section>
-{% assign lab_feature = site.posts | where: "ai_gaming", true | sort: "episode" | last %}
-{% if lab_feature %}
-<p class="rmv-lab-link"><a href="{{ '/ai-gaming/' | relative_url }}"><strong>AI Gaming Lab</strong></a> &nbsp; / &nbsp; <a href="{{ lab_feature.url | relative_url }}">{{ lab_feature.title | escape }} →</a></p>
-{% endif %}
 {% endif %}
 
 {% include home-highlights.html %}
