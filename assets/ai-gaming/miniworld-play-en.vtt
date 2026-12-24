@@ -1,0 +1,128 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.197
+Can AI Find the Red Box?
+
+2
+00:00:02.447 --> 00:00:07.282
+This is our AI really walking through a
+room it never saw, looking for
+
+3
+00:00:07.282 --> 00:00:12.047
+the red box. Every turn and every step
+comes from the model's answer.
+
+4
+00:00:13.000 --> 00:00:15.347
+Miniworld. Can AI Play This?
+
+5
+00:00:15.597 --> 00:00:20.589
+In about two minutes: how it plays, what
+it chose, and the honest final test.
+
+6
+00:00:22.000 --> 00:00:23.685
+Here is how it plays.
+
+7
+00:00:23.935 --> 00:00:30.762
+Before every move it looks at its own
+small 160 by 120 picture of the room.
+
+8
+00:00:31.012 --> 00:00:34.811
+It answers one question: where is the red
+box? Left,
+
+9
+00:00:34.811 --> 00:00:38.756
+ahead, right, or not visible, with its own
+confidence.
+
+10
+00:00:39.006 --> 00:00:44.340
+A fixed rule, written before any test,
+turns that answer into a move: left
+
+11
+00:00:44.340 --> 00:00:49.673
+or right turns, ahead walks forward, and
+not visible turns left to search.
+
+12
+00:00:51.000 --> 00:00:52.856
+Watch the panel at the top.
+
+13
+00:00:53.106 --> 00:00:55.973
+On the left, the move it made. On the
+right,
+
+14
+00:00:55.973 --> 00:00:59.101
+where it thinks the box is, and how sure
+it was.
+
+15
+00:00:59.351 --> 00:01:02.849
+Here it reaches its first box, 9 seconds
+in.
+
+16
+00:01:04.000 --> 00:01:05.707
+Now the final test.
+
+17
+00:01:05.957 --> 00:01:11.808
+The pass rule was written before the test:
+the AI's success at least the better
+
+18
+00:01:11.808 --> 00:01:17.882
+of random and forward plus 40 percent and
+at least 70 percent over 20 final rooms.
+
+19
+00:01:18.132 --> 00:01:23.721
+In 20 new rooms, our AI reached the red
+box in 100% of them.
+
+20
+00:01:23.971 --> 00:01:29.859
+For comparison: random moves 20%, always
+walking forward 5%.
+
+21
+00:01:30.109 --> 00:01:31.347
+Verdict: pass.
+
+22
+00:01:33.000 --> 00:01:34.728
+What this does not show:
+
+23
+00:01:34.978 --> 00:01:39.991
+The model only answers where the box is.
+The moves come from a fixed rule.
+
+24
+00:01:40.241 --> 00:01:44.743
+And this is a simple test room: one box,
+nothing else in the way.
+
+25
+00:01:46.000 --> 00:01:49.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+26
+00:01:49.677 --> 00:01:53.275
+source, and the links are in the
+description.
+
+27
+00:01:53.525 --> 00:01:54.975
+Thanks for watching.

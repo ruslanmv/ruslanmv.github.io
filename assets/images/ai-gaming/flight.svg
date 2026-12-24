@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+  <title id="t">FlightGear · time within ten degrees of level</title>
+  <desc id="d">The classical controller scored 62.1%, the vision model 57.0% and hands-off 5.6%.</desc>
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#453677"/><stop offset=".46" stop-color="#fe9273"/><stop offset="1" stop-color="#ffdba4"/>
+    </linearGradient>
+  </defs>
+  <path fill="#131830" d="M0 0h800v500H0z"/>
+  <path fill="url(#sunset)" d="M0 0h800v290H0z"/>
+  <circle cx="600" cy="190" r="108" fill="#ffe5ae"/>
+  <path fill="#9f506c" d="M0 126l125 56 94-22 150 61 134-35 42 13 145-66 110 50v120H0z"/>
+  <path fill="#502f62" d="M0 184l126 35 159-30 184 55 74-23 42 8 215-51v120H0z"/>
+  <path fill="#131830" d="M0 201l126 66 124-37 195 36 84-12 77 17 194-64v100H0z"/>
+  <g transform="translate(396 144)" stroke="white" fill="none" stroke-width="5">
+    <path d="M-290 0h198m184 0h198M-48-32h96m-77-30h58M-48 32h96m-77 30h58" opacity=".7"/>
+    <path d="M-136 0h77l29 18L0 0l30 18L59 0h77" stroke="#fff9cd" stroke-width="11" stroke-linejoin="round"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="26" fill="#fff" font-weight="600">
+    <text x="46" y="306" font-size="19" letter-spacing="4" fill="#ffbe9d">TIME WITHIN 10° OF LEVEL</text>
+    <text x="46" y="353">Classical</text><text x="46" y="405">Vision AI</text><text x="46" y="457">Hands off</text>
+    <path stroke="#35405b" stroke-width="21" d="M220 344h416m-416 52h416m-416 52h416"/>
+    <path stroke="#ffba99" stroke-width="21" d="M220 344h258.34m-258.34 104h23.3"/>
+    <path stroke="#70f8d3" stroke-width="21" d="M220 396h237.12"/>
+    <text x="663" y="353">62.1%</text><text x="663" y="405" fill="#70f8d3">57.0%</text><text x="663" y="457">5.6%</text>
+  </g>
+</svg>
