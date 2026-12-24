@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="288pt" viewBox="0 0 720 288" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T11:40:11.923199</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 288 
+L 720 288 
+L 720 0 
+L 0 0 
+L 0 288 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.2 234.3 
+L 687.893438 234.3 
+L 687.893438 16.2 
+L 16.2 16.2 
+L 16.2 234.3 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="72.174453" y="249.196484" transform="rotate(-0 72.174453 249.196484)">2021</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="184.123359" y="249.196484" transform="rotate(-0 184.123359 249.196484)">2022</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="296.072266" y="249.196484" transform="rotate(-0 296.072266 249.196484)">2023</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="408.021172" y="249.196484" transform="rotate(-0 408.021172 249.196484)">2024</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="519.970078" y="249.196484" transform="rotate(-0 519.970078 249.196484)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="631.918984" y="249.196484" transform="rotate(-0 631.918984 249.196484)">2026</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 15px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #6b7178" x="352.046719" y="268.197656" transform="rotate(-0 352.046719 268.197656)">Commits per year, merges included</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_7">
+    <path d="M 16.2 226.811588 
+L 687.893438 226.811588 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #e6e9ec; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 72.174453 226.811588 
+L 72.174453 192.177682 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #4f46e5; stroke-width: 4"/>
+    <path d="M 184.123359 226.811588 
+L 184.123359 127.590129 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #4f46e5; stroke-width: 4"/>
+    <path d="M 296.072266 226.811588 
+L 296.072266 226.811588 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #4f46e5; stroke-width: 4"/>
+    <path d="M 408.021172 226.811588 
+L 408.021172 226.811588 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #4f46e5; stroke-width: 4"/>
+    <path d="M 519.970078 226.811588 
+L 519.970078 214.642918 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #4f46e5; stroke-width: 4"/>
+    <path d="M 631.918984 226.811588 
+L 631.918984 67.682833 
+" clip-path="url(#pf75241e217)" style="fill: none; stroke: #4f46e5; stroke-width: 4"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mdaf4facf2f" d="M 0 6.123724 
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127 
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0 
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127 
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724 
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127 
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0 
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127 
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724 
+z
+" style="stroke: #4f46e5"/>
+    </defs>
+    <g clip-path="url(#pf75241e217)">
+     <use xlink:href="#mdaf4facf2f" x="72.174453" y="192.177682" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#mdaf4facf2f" x="184.123359" y="127.590129" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#mdaf4facf2f" x="296.072266" y="226.811588" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#mdaf4facf2f" x="408.021172" y="226.811588" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#mdaf4facf2f" x="519.970078" y="214.642918" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#mdaf4facf2f" x="631.918984" y="67.682833" style="fill: #4f46e5; stroke: #4f46e5"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #2b2f33" x="72.174453" y="182.817167" transform="rotate(-0 72.174453 182.817167)">37</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #047a5c" x="72.174453" y="159.100987" transform="rotate(-0 72.174453 159.100987)">First commits</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #2b2f33" x="184.123359" y="118.229614" transform="rotate(-0 184.123359 118.229614)">106</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #047a5c" x="184.123359" y="94.513434" transform="rotate(-0 184.123359 94.513434)">Training notebooks</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #2b2f33" x="296.072266" y="217.451073" transform="rotate(-0 296.072266 217.451073)">0</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #2b2f33" x="408.021172" y="217.451073" transform="rotate(-0 408.021172 217.451073)">0</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #2b2f33" x="519.970078" y="205.282403" transform="rotate(-0 519.970078 205.282403)">13</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #047a5c" x="519.970078" y="181.566224" transform="rotate(-0 519.970078 181.566224)">Launcher</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #2b2f33" x="631.918984" y="58.322318" transform="rotate(-0 631.918984 58.322318)">170</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'Raleway', 'DejaVu Sans'; text-anchor: middle; fill: #047a5c" x="631.918984" y="34.606138" transform="rotate(-0 631.918984 34.606138)">AutoTeach, 1.0 app</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf75241e217">
+   <rect x="16.2" y="16.2" width="671.693438" height="218.1"/>
+  </clipPath>
+ </defs>
+</svg>

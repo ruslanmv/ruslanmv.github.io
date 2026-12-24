@@ -1,0 +1,13 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "env": {
+    "GIT_AUTHOR_NAME": "Ruslan Magana Vsevolodovna",
+    "GIT_AUTHOR_EMAIL": "contact@ruslanmv.com",
+    "GIT_COMMITTER_NAME": "Ruslan Magana Vsevolodovna",
+    "GIT_COMMITTER_EMAIL": "contact@ruslanmv.com"
+  }
+}

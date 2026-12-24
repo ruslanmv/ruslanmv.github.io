@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 658" role="img" aria-label="Skyfleet&#x27;s decision loop, top to bottom: read the game, grow the economy, defend with Stalkers, build Void Rays, attack when ready; fight a visible target, otherwise sweep base locations, edges and corners.">
+<title>How Skyfleet decides, many times a second</title>
+<style>
+  :root, svg { --ink:#16182b; --muted:#6b7280; --border:#e3e5ee; --panel:#f6f7fb; --panel2:#eef0fa; --accent:#4f46e5; --mint:#059669; --mints:#d1fae5; }
+  @media (prefers-color-scheme: dark) { :root, svg { --ink:#e9eaf3; --muted:#a0a4b8; --border:#33364d; --panel:#191b2b; --panel2:#1e2138; --accent:#8b8bf5; --mint:#34d399; --mints:#063d2c; } }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .h { font-size:14.5px; font-weight:650; fill:var(--ink); } .s { font-size:12px; fill:var(--muted); }
+  .tag { font-size:11px; font-weight:700; fill:var(--accent); letter-spacing:.09em; }
+  .box { fill:var(--panel); stroke:var(--border); stroke-width:1.25; } .hot { fill:var(--mints); stroke:var(--mint); stroke-width:1.5; }
+  .ln { stroke:var(--accent); stroke-width:2; fill:none; } .dash { stroke:var(--muted); stroke-width:1.6; fill:none; stroke-dasharray:5 5; }
+  .ah { fill:var(--accent); } .ahm { fill:var(--muted); }
+</style>
+<text class="tag" x="16" y="30">A HAND-WRITTEN BOT: RULES, NO TRAINING</text>
+<rect class="box" x="16" y="42" width="348" height="51" rx="12"/><text class="h" x="30" y="68">Read the game</text><text class="s" x="30" y="88">StarCraft II AI API (python-sc2)</text>
+<path class="ln" d="M190 93V108"/><path class="ah" d="M190 115l-5 -9h10z"/>
+<rect class="box" x="16" y="115" width="348" height="51" rx="12"/><text class="h" x="30" y="141">Economy</text><text class="s" x="30" y="161">grow the base and income</text>
+<path class="ln" d="M190 166V181"/><path class="ah" d="M190 188l-5 -9h10z"/>
+<rect class="box" x="16" y="188" width="348" height="51" rx="12"/><text class="h" x="30" y="214">Defend</text><text class="s" x="30" y="234">a few Stalkers for early attacks</text>
+<path class="ln" d="M190 239V254"/><path class="ah" d="M190 261l-5 -9h10z"/>
+<rect class="box" x="16" y="261" width="348" height="51" rx="12"/><text class="h" x="30" y="287">Build the fleet</text><text class="s" x="30" y="307">flying Void Rays</text>
+<path class="ln" d="M190 312V327"/><path class="ah" d="M190 334l-5 -9h10z"/>
+<rect class="box" x="16" y="334" width="348" height="51" rx="12"/><text class="h" x="30" y="360">Fleet ready?</text><text class="s" x="30" y="380">then attack</text>
+<path class="ln" d="M190 385V400"/><path class="ah" d="M190 407l-5 -9h10z"/>
+<rect class="box" x="16" y="407" width="348" height="51" rx="12"/><text class="h" x="30" y="433">Target in sight?</text><text class="s" x="30" y="453">yes: fight it · no: search</text>
+<path class="ln" d="M190 458V473"/><path class="ah" d="M190 480l-5 -9h10z"/>
+<rect class="hot" x="16" y="480" width="348" height="136" rx="12"/><text class="h" x="30" y="506">Search sweep (the fix)</text><text class="s" x="30" y="526">the fleet splits up and checks:</text><text class="s" x="30" y="543">1. the base locations</text><text class="s" x="30" y="560">2. the map edges</text><text class="s" x="30" y="577">3. the corners</text><text class="s" x="30" y="594">so a hidden building can&#x27;t run out</text><text class="s" x="30" y="611">the clock.</text>
+<text class="s" x="190" y="638" text-anchor="middle">↻ then back to the top, over and over</text>
+</svg>

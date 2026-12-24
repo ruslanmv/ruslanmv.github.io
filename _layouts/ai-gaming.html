@@ -1,142 +1,111 @@
 ---
 layout: default
 ---
-{% assign episodes = site.posts | where: "ai_gaming", true | sort: "episode" | reverse %}
-{% assign lead = episodes | first %}
+{% comment %}
+  AI Gaming Lab. Mobile-first and in the site's own look (white page, Raleway/Montserrat, mint accent).
+  Order: intro + section links, featured video, write-ups (newest first), videos by kind (newest first),
+  how we test, open questions, try it. Data lives in _pages/ai-gaming.md; write-ups are posts with ai_gaming: true.
+{% endcomment %}
+{% assign posts = site.posts | where: "ai_gaming", true %}
 <link rel="stylesheet" href="{{ '/assets/css/ai-gaming.css' | relative_url }}">
 <main class="agl" id="main">
-  <div class="agl-wrap">
-    <header class="agl-top">
-      <h1><span aria-hidden="true">✦</span> {{ page.title }}</h1>
-      <nav aria-label="AI Gaming Lab">
-        {% if page.spotlight %}<a href="#spotlight">New</a>{% endif %}
-        <a href="#experiments">Experiments</a>
-        <a href="#watch">Watch</a>
-        <a href="#method">How we test</a>
-        <a href="#next">Up next</a>
-        <a href="#learn">Try it</a>
-      </nav>
-    </header>
-    {% if lead %}
-    <section class="agl-hero" aria-labelledby="agl-question">
-      <div>
-        <p class="agl-kicker">BOT-MMORPG-AI &nbsp; / &nbsp; Field notes</p>
-        <h2 id="agl-question">What happens when AI plays <em>your favorite games?</em></h2>
-        <p class="agl-copy">{{ lead.excerpt | escape }}</p>
-        <a class="agl-button" href="{{ lead.url | relative_url }}">Read the {{ lead.game | escape }} experiment <span aria-hidden="true">↗︎</span></a>
-      </div>
-      <figure>
-        <img src="{{ lead.header.teaser | relative_url }}" alt="{{ lead.chart_alt | escape }}" width="800" height="500" fetchpriority="high">
-        <figcaption><span>Experiment {{ lead.episode }}</span> {{ lead.title | escape }}</figcaption>
-      </figure>
-    </section>
-    {% endif %}
+  <header class="agl-intro">
+    <p class="agl-kicker">BOT-MMORPG-AI · Field notes</p>
+    <h1>{{ page.title }}</h1>
+    <p class="agl-lead">{{ page.lead }}</p>
+    <nav class="agl-nav" aria-label="On this page">
+      {% if page.spotlight %}<a href="#featured">Featured</a>{% endif %}
+      <a href="#writeups">Write-ups</a>
+      {% for group in page.video_groups %}<a href="#{{ group.id }}">{{ group.label }}</a>{% endfor %}
+      <a href="#method">How we test</a>
+      <a href="#next">Up next</a>
+    </nav>
+  </header>
 
-    {% assign sp = page.spotlight %}
-    {% if sp %}
-    <section class="agl-spot" id="spotlight" aria-labelledby="agl-spot-title">
-      <div class="agl-spot-player">
-        <video controls preload="none" playsinline poster="{{ sp.poster | relative_url }}" aria-label="{{ sp.game | escape }}: {{ sp.title | escape }}">
-          <source src="{{ page.video_base }}{{ sp.folder }}/tutorial-16x9.mp4" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="{{ sp.captions | relative_url }}" default>
-        </video>
-      </div>
-      <div class="agl-spot-text">
-        <p class="agl-kicker">{{ sp.kicker | escape }} &nbsp; / &nbsp; {{ sp.game | escape }}</p>
-        <h2 id="agl-spot-title">{{ sp.title | escape }}</h2>
-        <p>{{ sp.text | escape }}</p>
-        <dl class="agl-facts">
-          {% for f in sp.facts %}<div><dt>{{ f.value | escape }}</dt><dd>{{ f.label | escape }}</dd></div>{% endfor %}
-        </dl>
-        <a class="agl-button" href="{{ sp.post | relative_url }}">Read the full story <span aria-hidden="true">→</span></a>
-        {% if sp.more %}<a class="agl-more agl-spot-more" href="{{ sp.more }}">Get the bot ↗︎</a>{% endif %}
-      </div>
-    </section>
-    {% endif %}
+  {% assign sp = page.spotlight %}
+  {% if sp %}
+  <section class="agl-featured" id="featured" aria-labelledby="agl-featured-title">
+    <div class="agl-player">
+      <video controls preload="none" playsinline poster="{{ sp.poster | relative_url }}" aria-label="{{ sp.game | escape }}: {{ sp.title | escape }}">
+        <source src="{{ page.video_base }}{{ sp.folder }}/tutorial-16x9.mp4" type="video/mp4">
+        <track kind="captions" label="English" srclang="en" src="{{ sp.captions | relative_url }}" default>
+      </video>
+    </div>
+    <div class="agl-featured-text">
+      <p class="agl-kicker">{{ sp.kicker | escape }} · {{ sp.game | escape }}</p>
+      <h2 id="agl-featured-title">{{ sp.title | escape }}</h2>
+      <p>{{ sp.text | escape }}</p>
+      <dl class="agl-facts">
+        {% for f in sp.facts %}<div><dt>{{ f.value | escape }}</dt><dd>{{ f.label | escape }}</dd></div>{% endfor %}
+      </dl>
+      <p class="agl-links"><a class="agl-button" href="{{ sp.post | relative_url }}">Read the story</a>{% if sp.more %}<a href="{{ sp.more }}">Get the bot</a>{% endif %}</p>
+    </div>
+  </section>
+  {% endif %}
 
-    <section id="experiments" aria-labelledby="agl-results">
-      <p class="agl-kicker">The results</p>
-      <h2 id="agl-results">Inside the experiments</h2>
-      <div class="agl-grid">
-        {% for post in episodes %}
-        <a class="agl-card" href="{{ post.url | relative_url }}">
-          <img src="{{ post.lab_chart | default: post.header.teaser | relative_url }}" loading="lazy" width="800" height="500" alt="">
-          <div class="agl-card-text">
-            <span class="agl-kicker">{{ post.episode }} &nbsp; / &nbsp; {{ post.game | escape }}</span>
-            <h3>{{ post.title | escape }}</h3>
-            <p>{{ post.finding | escape }}</p>
-            <span class="agl-action">{% if post.youtube_id or post.demo_url %}Watch and read{% else %}See the test{% endif %} →</span>
-          </div>
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-
-
-    <section class="agl-watch" id="watch" aria-labelledby="agl-videos">
-      <p class="agl-kicker">Watch the AI</p>
-      <h2 id="agl-videos">Every video, honestly tested</h2>
-      <p class="agl-lede">Real gameplay with an AI-generated voice. Each card shows the result of the final test, not the best moment of the clip. The full list lives in the <a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">BOT-MMORPG-AI Game Library ↗︎</a>.</p>
-      {% for group in page.video_groups %}
-      <div class="agl-group" id="watch-{{ group.id }}">
-        <h3>{{ group.label | escape }}</h3>
-        <p>{{ group.note | escape }}</p>
-        <ul class="agl-videos">
-          {% for video in group.videos %}
-          {% if video.post %}{% assign video_href = video.post | relative_url %}{% else %}{% assign video_href = page.video_base | append: video.folder | append: '/tutorial-16x9.mp4' %}{% endif %}
-          {% if video.thumb %}{% assign video_thumb = video.thumb | relative_url %}{% else %}{% assign video_thumb = page.video_base | append: video.folder | append: '/thumbnail.jpg' %}{% endif %}
-          <li class="agl-video">
-            <a href="{{ video_href }}">
-              <img src="{{ video_thumb }}" loading="lazy" width="640" height="360" alt="">
-              <span class="agl-kicker">{{ video.game | escape }} &nbsp; / &nbsp; {{ video.duration }}</span>
-              <strong>{{ video.title | escape }}</strong>
-              <span class="agl-result">{{ video.result | escape }}</span>
-            </a>
-            {% if video.more %}<a class="agl-more" href="{{ video.more }}">Model card and test ↗︎</a>{% endif %}
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
+  <section id="writeups" aria-labelledby="agl-writeups">
+    <h2 id="agl-writeups">Write-ups</h2>
+    <p class="agl-sub">The longer stories behind the experiments, newest first.</p>
+    <div class="agl-posts">
+      {% for post in posts %}
+      <a class="agl-post" href="{{ post.url | relative_url }}">
+        <img src="{{ post.header.teaser | relative_url }}" loading="lazy" width="1100" height="480" alt="">
+        <div>
+          <p class="agl-meta">{{ post.game | escape }} · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
+          <h3>{{ post.title | escape }}</h3>
+          <p>{{ post.finding | escape }}</p>
+          <span class="agl-go">Read →</span>
+        </div>
+      </a>
       {% endfor %}
-    </section>
+    </div>
+  </section>
 
-    <section class="agl-method" id="method" aria-labelledby="agl-how">
-      <p class="agl-kicker">The method</p>
-      <h2 id="agl-how">How we test</h2>
-      <ol>
-        {% for item in page.method %}
-        <li><strong>{{ item.rule | escape }}</strong>{{ item.text | escape }}</li>
-        {% endfor %}
-      </ol>
-    </section>
+  {% for group in page.video_groups %}
+  {% assign videos = group.videos | sort: "date" | reverse %}
+  <section class="agl-group" id="{{ group.id }}" aria-labelledby="agl-{{ group.id }}">
+    <h2 id="agl-{{ group.id }}">{{ group.label | escape }}</h2>
+    <p class="agl-sub">{{ group.note | escape }}</p>
+    <ul class="agl-videos">
+      {% for video in videos %}
+      {% if video.post %}{% assign href = video.post | relative_url %}{% else %}{% assign href = page.video_base | append: video.folder | append: '/tutorial-16x9.mp4' %}{% endif %}
+      {% if video.thumb %}{% assign thumb = video.thumb | relative_url %}{% else %}{% assign thumb = page.video_base | append: video.folder | append: '/thumbnail.jpg' %}{% endif %}
+      <li class="agl-video">
+        <a class="agl-video-main" href="{{ href }}">
+          <span class="agl-thumb"><img src="{{ thumb }}" loading="lazy" width="640" height="360" alt=""><span class="agl-dur">{{ video.duration }}</span></span>
+          <span class="agl-meta">{{ video.game | escape }} · <time datetime="{{ video.date }}">{{ video.date | date: "%b %-d" }}</time></span>
+          <strong>{{ video.title | escape }}</strong>
+          <span class="agl-result">{{ video.result | escape }}</span>
+        </a>
+        {% if video.more %}<a class="agl-card-link" href="{{ video.more }}">Model card and test</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 
-    <section class="agl-next" id="next" aria-labelledby="agl-roadmap">
-      <div>
-        <p class="agl-kicker">Up next</p>
-        <h2 id="agl-roadmap">Open questions</h2>
-        <p>These are ideas for future tests, not promises. No dates are set, and some may never get a video.</p>
-      </div>
+  <section class="agl-method" id="method" aria-labelledby="agl-how">
+    <h2 id="agl-how">How we test</h2>
+    <ol>
+      {% for item in page.method %}<li><strong>{{ item.rule | escape }}.</strong> {{ item.text | escape }}</li>{% endfor %}
+    </ol>
+    <p class="agl-sub">Every video is real gameplay with an AI-generated voice. The full list is in the <a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">BOT-MMORPG-AI Game Library</a>.</p>
+  </section>
+
+  <section class="agl-next" id="next" aria-labelledby="agl-roadmap">
+    <h2 id="agl-roadmap">Up next</h2>
+    <p class="agl-sub">Ideas for future tests, not promises. No dates are set, and some may never get a video.</p>
+    <details>
+      <summary>See the {{ page.questions | size }} open questions</summary>
       <ul>
-        {% for item in page.questions %}
-        <li><strong>{{ item.game | escape }}</strong>{{ item.question | escape }}</li>
-        {% endfor %}
+        {% for item in page.questions %}<li><strong>{{ item.game | escape }}</strong> {{ item.question | escape }}</li>{% endfor %}
       </ul>
-    </section>
+    </details>
+  </section>
 
-    <section class="agl-learn" id="learn" aria-labelledby="agl-start">
-      <div>
-        <p class="agl-kicker">Try it yourself</p>
-        <h2 id="agl-start">Start with one lap.</h2>
-        <p>Watch the SuperTuxKart model make a call, then try it on a track you know. You decide when a rival looks close enough to count.</p>
-        <a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get BOT-MMORPG-AI <span aria-hidden="true">↗︎</span></a>
-      </div>
-      <nav aria-label="Learning resources">
-        <a href="https://huggingface.co/ruslanmv/autoteach-supertuxkart-karts">SuperTuxKart model card ↗︎</a>
-        <a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">BOT-MMORPG-AI Game Library ↗︎</a>
-        <a href="{{ '/blog/How-to-use-OpenCV-with-Games' | relative_url }}">Reading game frames with OpenCV →</a>
-        <a href="{{ '/blog/Reinforcement-Learning-with-Games-and-Neural-Networks' | relative_url }}">Reinforcement learning with Atari →</a>
-        <a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Explore the source code ↗︎</a>
-      </nav>
-    </section>
-  </div>
+  <section class="agl-try" id="try" aria-labelledby="agl-start">
+    <h2 id="agl-start">Try it yourself</h2>
+    <p>Download BOT-MMORPG-AI, pick a model, and test it on a race of your own. You'll find out quickly where it's right, and where it's confidently wrong.</p>
+    <p class="agl-links"><a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get BOT-MMORPG-AI</a><a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Source code</a><a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">Game Library</a></p>
+  </section>
 </main>
