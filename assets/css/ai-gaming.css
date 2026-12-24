@@ -71,10 +71,6 @@
 .agl-result { color: var(--text); font-size: 15px; line-height: 1.45; }
 .agl-card-link { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; text-decoration: none; }
 
-/* The pointer to the official catalogue */
-.agl-all { padding: 24px 20px; border-radius: 12px; border: 1px solid var(--line); }
-.agl-all > p:not(.agl-links) { margin-top: 6px; max-width: 62ch; }
-
 /* How we test, open questions, try it */
 .agl-method ol { list-style: none; counter-reset: rule; display: grid; gap: 10px; margin-bottom: 16px !important; }
 .agl-method li { counter-increment: rule; position: relative; padding: 12px 14px 12px 48px; border-radius: 10px; background: var(--soft); font-size: 16px; }
