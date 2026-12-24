@@ -180,6 +180,7 @@ featured:
 
 # ---- Compact index (right sidebar) ----
 index_items:
+  - { title: "BOT-MMORPG-AI", url: "/ai-gaming/" }
   - { title: "Agent-Matrix", url: "https://agent-matrix.github.io" }
   - { title: "MatrixHub", url: "https://www.matrixhub.io" }
   - { title: "OllaBridge", url: "https://ollabridge.com" }

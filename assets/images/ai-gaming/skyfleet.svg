@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Skyfleet won all 48 test matches</title>
+  <desc id="d">Each illuminated tick represents a win. The left half represents Medium, the right half Hard.</desc>
+  <defs>
+    <radialGradient id="sky" cx="25%" cy="89%" r="94%">
+      <stop stop-color="#557bb1"/><stop offset=".46" stop-color="#153577"/><stop offset="1" stop-color="#0b1130"/>
+    </radialGradient>
+    <radialGradient id="rim" cx="50%" cy="50%">
+      <stop offset=".84" stop-color="#070d24"/><stop offset=".97" stop-color="#283678"/><stop offset="1" stop-color="#b9feff"/>
+    </radialGradient>
+    <pattern id="stars" width="184" height="123" patternUnits="userSpaceOnUse">
+      <path d="M12 9h2m56 44h3m81 58h2M42 96h1m55-76h1m38 52h1m23-55h2" stroke="#bfdcff" stroke-width="2" opacity=".58"/>
+    </pattern>
+    <path id="tick" d="M0 -187V-154" stroke-width="13" transform="rotate(3.75)"/>
+    <g id="quarter">
+      <use xlink:href="#tick"/><use xlink:href="#tick" transform="rotate(7.5)"/>
+      <use xlink:href="#tick" transform="rotate(15)"/><use xlink:href="#tick" transform="rotate(22.5)"/>
+      <use xlink:href="#tick" transform="rotate(30)"/><use xlink:href="#tick" transform="rotate(37.5)"/>
+      <use xlink:href="#tick" transform="rotate(45)"/><use xlink:href="#tick" transform="rotate(52.5)"/>
+      <use xlink:href="#tick" transform="rotate(60)"/><use xlink:href="#tick" transform="rotate(67.5)"/>
+      <use xlink:href="#tick" transform="rotate(75)"/><use xlink:href="#tick" transform="rotate(82.5)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v500H0z"/>
+  <path fill="url(#stars)" d="M0 0h800v500H0z"/>
+  <circle cx="620" cy="1470" r="1070" fill="url(#rim)"/>
+  <g transform="translate(400 233)" fill="none">
+    <g stroke="#91beff" opacity=".4">
+      <ellipse rx="493" ry="80" transform="rotate(-21)"/>
+      <circle r="207" stroke-dasharray="2 9" stroke-width="3"/><circle r="145"/>
+      <path d="M-400 0H400M0 -230V232" stroke-dasharray="7 7"/>
+    </g>
+    <circle r="142" fill="#0b1736"/>
+    <use xlink:href="#quarter" stroke="#bfa9ff"/>
+    <use xlink:href="#quarter" stroke="#bfa9ff" transform="rotate(90)"/>
+    <use xlink:href="#quarter" stroke="#6bffdf" transform="rotate(180)"/>
+    <use xlink:href="#quarter" stroke="#6bffdf" transform="rotate(270)"/>
+    <circle cx="281" cy="-25" r="6" fill="#f3faff"/>
+    <circle cx="-256" cy="17" r="5" fill="#f3faff"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700">
+    <text x="400" y="254" font-size="94" letter-spacing="-6">48/48</text>
+    <text x="400" y="299" font-size="19" letter-spacing="5">MATCHES WON</text>
+    <path fill="#0b1736" d="M0 437h800v63H0z"/><text x="240" y="472" font-size="24" fill="#6bffdf">Medium · 24/24</text>
+    <text x="560" y="472" font-size="24" fill="#bfa9ff">Hard · 24/24</text>
+  </g>
+</svg>

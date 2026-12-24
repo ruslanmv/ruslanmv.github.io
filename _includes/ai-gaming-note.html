@@ -1,0 +1,12 @@
+<p><a href="{{ '/ai-gaming/' | relative_url }}">← AI Gaming Lab</a> &nbsp; / &nbsp; Experiment {{ page.episode }} · {{ page.game | escape }}</p>
+{% if page.youtube_id %}
+  {% include video id=page.youtube_id provider="youtube" %}
+{% elsif page.demo_url %}
+  <video controls preload="none" playsinline width="100%" poster="{{ page.poster | default: page.header.teaser | relative_url }}" aria-label="{{ page.demo_label | default: page.game | escape }} tutorial">
+    <source src="{{ page.demo_url | escape }}" type="video/mp4">
+    {% if page.captions %}<track kind="captions" label="English" srclang="en" src="{{ page.captions | relative_url }}" default>{% endif %}
+  </video>
+  <p><a href="{{ page.demo_url | escape }}">Open the tutorial video ({{ page.duration }})</a></p>
+{% else %}
+  <img src="{{ page.header.teaser | relative_url }}" width="800" alt="{{ page.chart_alt | escape }}">
+{% endif %}

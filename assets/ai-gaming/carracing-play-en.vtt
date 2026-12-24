@@ -1,0 +1,147 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.797
+Can AI Learn to Drive From Pixels?
+(CarRacing)
+
+2
+00:00:04.047 --> 00:00:07.797
+This is our AI really driving, on a track
+it never
+
+3
+00:00:07.797 --> 00:00:11.621
+saw. Every steering move is the model's
+own choice.
+
+4
+00:00:13.000 --> 00:00:15.496
+CarRacing. Can AI Play This?
+
+5
+00:00:15.746 --> 00:00:19.036
+In about two minutes: how it plays, how it
+does
+
+6
+00:00:19.036 --> 00:00:22.466
+against a simple rule, and the honest
+final test.
+
+7
+00:00:24.000 --> 00:00:25.685
+Here is how it plays.
+
+8
+00:00:25.935 --> 00:00:31.717
+Fifty times a second it looks at a small
+96 by 84 picture of the game.
+
+9
+00:00:31.967 --> 00:00:36.361
+It picks one of 5 steering moves, with its
+own confidence for each.
+
+10
+00:00:36.611 --> 00:00:39.815
+The speed is not learned: a simple rule
+holds
+
+11
+00:00:39.815 --> 00:00:43.161
+it, the same rule for every driver in the
+test.
+
+12
+00:00:45.000 --> 00:00:46.856
+Watch the panel at the top.
+
+13
+00:00:47.106 --> 00:00:49.373
+On the left, what it pressed. On the
+
+14
+00:00:49.373 --> 00:00:52.269
+right, the choice it made and how sure it
+was.
+
+15
+00:00:52.519 --> 00:00:56.081
+Here comes a sharp bend, 7 seconds into
+the run.
+
+16
+00:00:57.000 --> 00:01:01.693
+Same new track, two drivers: our AI, and
+always steering straight.
+
+17
+00:01:01.943 --> 00:01:05.799
+The rule leaves the road. Our AI covers
+
+18
+00:01:05.799 --> 00:01:10.050
+62% of this track; its test average is
+58%.
+
+19
+00:01:11.000 --> 00:01:12.707
+Now the final test.
+
+20
+00:01:12.957 --> 00:01:16.720
+The pass rule was written before the test:
+average
+
+21
+00:01:16.720 --> 00:01:20.784
+track covered at least straight plus 25
+percent and at
+
+22
+00:01:20.784 --> 00:01:25.074
+least 40 percent, average grass share at
+most 25 percent.
+
+23
+00:01:25.324 --> 00:01:30.700
+On 10 new tracks, our AI covered 58% of
+the track on average.
+
+24
+00:01:30.950 --> 00:01:36.539
+For comparison: always steering straight
+8%, random steering 5%.
+
+25
+00:01:36.789 --> 00:01:38.027
+Verdict: pass.
+
+26
+00:01:39.000 --> 00:01:40.728
+What this does not show:
+
+27
+00:01:40.978 --> 00:01:45.309
+Only the steering is learned. The speed
+comes from a simple rule.
+
+28
+00:01:45.559 --> 00:01:51.297
+The teacher, which reads the game's map
+data, still covers more: 79%.
+
+29
+00:01:53.000 --> 00:01:56.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+30
+00:01:56.677 --> 00:02:00.275
+source, and the links are in the
+description.
+
+31
+00:02:00.525 --> 00:02:01.975
+Thanks for watching.

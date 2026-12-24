@@ -25,6 +25,8 @@ main:
         url: /ecosystem/
       - title: "Labs"
         url: /labs/
+      - title: "AI Gaming Lab"
+        url: /ai-gaming/
       - title: "Alive System"
         url: /alive-system/
       - title: "Rankings"
@@ -99,6 +101,9 @@ burger:
     indent: true
   - title: "Labs"
     url: /labs/
+    indent: true
+  - title: "AI Gaming Lab"
+    url: /ai-gaming/
     indent: true
   - title: "Alive System"
     url: /alive-system/
