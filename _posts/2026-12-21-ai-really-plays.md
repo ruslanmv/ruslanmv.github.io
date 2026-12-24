@@ -175,7 +175,7 @@ The voice in both videos is AI-generated, and the videos say so.
 
 Pause the CarRacing video just before a bend. Would you steer now, or wait? Then watch what the model chose. In Miniworld, say "left, ahead, right or not visible" out loud before the panel shows its answer. It's harder than it looks.
 
-[CarRacing model card and test](https://huggingface.co/ruslanmv/autoteach-carracing-play) · [Miniworld model card and test](https://huggingface.co/ruslanmv/autoteach-miniworld-play) · [More videos in the BOT-MMORPG-AI Game Library](https://ruslanmv.com/BOT-MMORPG-AI/games.html) · [See all the experiments in the AI Gaming Lab]({{ '/ai-gaming/' | relative_url }})
+[CarRacing model card and test](https://huggingface.co/ruslanmv/autoteach-carracing-play) · [Miniworld model card and test](https://huggingface.co/ruslanmv/autoteach-miniworld-play) · [All games and videos in BOT-MMORPG-AI](https://ruslanmv.com/BOT-MMORPG-AI/premium.html) · [See all the experiments in the AI Gaming Lab]({{ '/ai-gaming/' | relative_url }})
 
 Credits: CarRacing-v3 from Gymnasium (Farama Foundation, MIT licence). Miniworld by the Farama Foundation (Apache-2.0).
 

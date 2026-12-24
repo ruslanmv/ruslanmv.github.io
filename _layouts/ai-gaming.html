@@ -16,7 +16,7 @@ layout: default
     <nav class="agl-nav" aria-label="On this page">
       {% if page.spotlight %}<a href="#featured">Featured</a>{% endif %}
       <a href="#writeups">Write-ups</a>
-      {% for group in page.video_groups %}<a href="#{{ group.id }}">{{ group.label }}</a>{% endfor %}
+      <a href="#games">All games</a>
       <a href="#method">How we test</a>
       <a href="#next">Up next</a>
     </nav>
@@ -61,35 +61,18 @@ layout: default
     </div>
   </section>
 
-  {% for group in page.video_groups %}
-  {% assign videos = group.videos | sort: "date" | reverse %}
-  <section class="agl-group" id="{{ group.id }}" aria-labelledby="agl-{{ group.id }}">
-    <h2 id="agl-{{ group.id }}">{{ group.label | escape }}</h2>
-    <p class="agl-sub">{{ group.note | escape }}</p>
-    <ul class="agl-videos">
-      {% for video in videos %}
-      {% if video.post %}{% assign href = video.post | relative_url %}{% else %}{% assign href = page.video_base | append: video.folder | append: '/tutorial-16x9.mp4' %}{% endif %}
-      {% if video.thumb %}{% assign thumb = video.thumb | relative_url %}{% else %}{% assign thumb = page.video_base | append: video.folder | append: '/thumbnail.jpg' %}{% endif %}
-      <li class="agl-video">
-        <a class="agl-video-main" href="{{ href }}">
-          <span class="agl-thumb"><img src="{{ thumb }}" loading="lazy" width="640" height="360" alt=""><span class="agl-dur">{{ video.duration }}</span></span>
-          <span class="agl-meta">{{ video.game | escape }} · <time datetime="{{ video.date }}">{{ video.date | date: "%b %-d" }}</time></span>
-          <strong>{{ video.title | escape }}</strong>
-          <span class="agl-result">{{ video.result | escape }}</span>
-        </a>
-        {% if video.more %}<a class="agl-card-link" href="{{ video.more }}">Model card and test</a>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+  <section class="agl-all" id="games" aria-labelledby="agl-games">
+    <h2 id="agl-games">Every game, model and video</h2>
+    <p>This lab keeps only a few stories. The full list of games, the models you can download and every tutorial video live on the official BOT-MMORPG-AI page.</p>
+    <p class="agl-links"><a class="agl-button" href="https://ruslanmv.com/BOT-MMORPG-AI/premium.html">See all games in BOT-MMORPG-AI</a></p>
   </section>
-  {% endfor %}
 
   <section class="agl-method" id="method" aria-labelledby="agl-how">
     <h2 id="agl-how">How we test</h2>
     <ol>
       {% for item in page.method %}<li><strong>{{ item.rule | escape }}.</strong> {{ item.text | escape }}</li>{% endfor %}
     </ol>
-    <p class="agl-sub">Every video is real gameplay with an AI-generated voice. The full list is in the <a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">BOT-MMORPG-AI Game Library</a>.</p>
+    <p class="agl-sub">Every video is real gameplay with an AI-generated voice.</p>
   </section>
 
   <section class="agl-next" id="next" aria-labelledby="agl-roadmap">
@@ -106,6 +89,6 @@ layout: default
   <section class="agl-try" id="try" aria-labelledby="agl-start">
     <h2 id="agl-start">Try it yourself</h2>
     <p>Download BOT-MMORPG-AI, pick a model, and test it on a race of your own. You'll find out quickly where it's right, and where it's confidently wrong.</p>
-    <p class="agl-links"><a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get BOT-MMORPG-AI</a><a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Source code</a><a href="https://ruslanmv.com/BOT-MMORPG-AI/games.html">Game Library</a></p>
+    <p class="agl-links"><a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get BOT-MMORPG-AI</a><a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Source code</a><a href="https://ruslanmv.com/BOT-MMORPG-AI/premium.html">All games</a></p>
   </section>
 </main>
