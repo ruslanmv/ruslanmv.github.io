@@ -8,7 +8,7 @@ description: "Watch our StarCraft II bot beat the Very Hard AI in the real game,
 excerpt: "Game experiments with real results, source code and models you can try."
 # Every video below is already public in the BOT-MMORPG-AI video dataset, pinned to one commit.
 # Results are quoted from each video's tutorial.json and model card. Add new ones the same way.
-video_base: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/94bcd5d82fb463404643be56ef258f9b3ab4e805/tutorials/"
+video_base: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/575ef419d0a421036f89c1236c2cef9499f0ac96/tutorials/"
 spotlight:
   kicker: "New · Filmed in the real game"
   game: StarCraft II
@@ -29,8 +29,14 @@ spotlight:
 video_groups:
   - id: plays
     label: "The AI plays"
-    note: "It sees the game and makes the moves itself, tested on tracks and rooms it never saw."
+    note: "It sees the game and makes the moves itself, tested on tracks, rooms and airports it never saw."
     videos:
+      - game: FlightGear
+        folder: autoteach-flightgear-play
+        title: "Can AI Learn to Fly a Plane?"
+        result: "Flies through gusts on its own: wings level 57% of the time in 9 test flights. Hands off: 6%."
+        duration: "2:16"
+        more: https://huggingface.co/ruslanmv/autoteach-flightgear-play
       - game: SuperTuxKart
         folder: autoteach-supertuxkart-play
         title: "Can AI Drive a Lap It Never Saw?"
@@ -94,6 +100,24 @@ video_groups:
         result: "Won 24 of 24 against Medium and 24 of 24 against Hard. A harder round failed: Very Hard 19 of 24."
         duration: "2:21"
         more: https://huggingface.co/ruslanmv/autoteach-starcraft2-bot
+      - game: StarCraft II
+        folder: bot-starcraft2-terran
+        title: "Can My AI Beat StarCraft's Very Hard Terran?"
+        result: "A real win against Very Hard Terran, cut to its fights. Very Hard record: 19 of 24, in a round that failed."
+        duration: "2:21"
+        more: https://huggingface.co/ruslanmv/autoteach-starcraft2-bot
+      - game: StarCraft II
+        folder: bot-starcraft2-zerg
+        title: "Can My AI Beat StarCraft's Very Hard Zerg?"
+        result: "A real win against Very Hard Zerg, cut to its fights. Very Hard record: 19 of 24, in a round that failed."
+        duration: "2:21"
+        more: https://huggingface.co/ruslanmv/autoteach-starcraft2-bot
+      - game: 0 A.D.
+        folder: bot-0ad
+        title: "Can AI Play 0 A.D.?"
+        result: "Won 2 of 10 short fights against a scripted enemy: a narrow pass. On average it still loses slightly more soldiers than it kills."
+        duration: "1:34"
+        more: https://huggingface.co/ruslanmv/autoteach-0ad-bot
       - game: Battlesnake
         folder: bot-battlesnake
         title: "Can My AI Beat the Safe Bot at Battlesnake?"
@@ -144,7 +168,7 @@ questions:
   - game: SuperTuxKart
     question: Does seeing the previous frame help when a kart disappears around a bend?
   - game: FlightGear, the AI flying
-    question: Can the flying test be filmed in sharp, smooth video and still pass?
+    question: Can the pilot keep the wings level as often as an autopilot that reads the true roll (62%)?
   - game: StarCraft II
     question: Can a bot that learned only by watching our fleet win games on its own?
   - game: MetaDrive
