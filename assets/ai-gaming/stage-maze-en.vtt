@@ -1,0 +1,204 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.091
+Two AIs in the same maze.
+
+2
+00:00:02.341 --> 00:00:06.479
+The one on top is stuck at a wall. The
+other one is drawing a map.
+
+3
+00:00:08.000 --> 00:00:11.669
+Why do game AIs get lost? Can AI Play
+This?
+
+4
+00:00:11.919 --> 00:00:15.781
+One AI learned a road. The other one draws
+a map.
+
+5
+00:00:17.000 --> 00:00:21.053
+This is the old method. We showed it one
+road, eight times.
+
+6
+00:00:21.303 --> 00:00:24.482
+And it learned it well. Nine seconds, and
+it's there.
+
+7
+00:00:26.000 --> 00:00:29.669
+Now both AIs start in a maze that they
+have never seen.
+
+8
+00:00:29.919 --> 00:00:33.546
+At first, the old one is even faster. But
+after seven
+
+9
+00:00:33.546 --> 00:00:37.173
+places, it's stuck. Nothing here looks
+like its road.
+
+10
+00:00:37.423 --> 00:00:40.900
+The new one looks in every direction, and
+starts to draw.
+
+11
+00:00:42.000 --> 00:00:43.984
+Why does the old one get lost?
+
+12
+00:00:44.234 --> 00:00:48.629
+It only knows what it sees now, and what
+it saw half a second ago.
+
+13
+00:00:48.879 --> 00:00:52.143
+It has no map. So it can't know where it
+has been.
+
+14
+00:00:52.393 --> 00:00:56.339
+And you can't tell it where to go. It only
+repeats its road.
+
+15
+00:00:58.000 --> 00:01:00.676
+The new one remembers. White dots are
+
+16
+00:01:00.676 --> 00:01:03.931
+places it knows. Orange means: not tried
+yet.
+
+17
+00:01:04.181 --> 00:01:06.838
+Here, it has no new way in front of it. So
+
+18
+00:01:06.838 --> 00:01:09.621
+it walks back to one that it skipped
+before.
+
+19
+00:01:11.000 --> 00:01:14.413
+After two minutes, it gets a picture. Find
+this place.
+
+20
+00:01:14.663 --> 00:01:17.145
+It has been there before. So it plans the
+
+21
+00:01:17.145 --> 00:01:19.869
+way on its own map, and walks straight
+there.
+
+22
+00:01:20.119 --> 00:01:22.316
+No guessing, and no wrong turn.
+
+23
+00:01:22.566 --> 00:01:26.193
+Eighteen seconds. And the old one is still
+at its wall.
+
+24
+00:01:28.000 --> 00:01:33.504
+So far, this was practice. Now a harder
+test: we close a way that it knows.
+
+25
+00:01:33.754 --> 00:01:39.045
+It plans the short way. But that way is
+gone. See the red mark on its map.
+
+26
+00:01:40.000 --> 00:01:44.053
+It doesn't get stuck. It looks for new
+ways, and its map grows.
+
+27
+00:01:44.303 --> 00:01:47.653
+Fifty seconds later, it knows a long way
+round.
+
+28
+00:01:47.903 --> 00:01:52.276
+And it finds the place, eighty-three
+seconds after it got the picture.
+
+29
+00:01:52.526 --> 00:01:55.598
+It had no help. It only saw the pictures.
+
+30
+00:01:57.000 --> 00:02:01.971
+Then the final test. Twenty new mazes, and
+rules that we wrote before.
+
+31
+00:02:02.221 --> 00:02:05.613
+The old method found the place in zero of
+twenty.
+
+32
+00:02:05.863 --> 00:02:09.020
+The explorer without its map: six of
+twenty.
+
+33
+00:02:09.270 --> 00:02:14.113
+And with its map: nineteen of twenty. It
+needed fifteen, so it passed.
+
+34
+00:02:14.363 --> 00:02:17.291
+With a way closed, it was ten of ten. But
+in
+
+35
+00:02:17.291 --> 00:02:20.485
+one of those, it never came near the
+closed way.
+
+36
+00:02:22.000 --> 00:02:25.200
+And one maze, it missed. It ran out of
+time.
+
+37
+00:02:25.450 --> 00:02:28.361
+We filmed that maze again. This time it
+got
+
+38
+00:02:28.361 --> 00:02:32.085
+there, with seven seconds left. So it's
+still too slow.
+
+39
+00:02:32.335 --> 00:02:37.796
+And these are flat mazes in one game.
+Hills and open land are the next step.
+
+40
+00:02:39.000 --> 00:02:43.009
+You can teach your own gaming AI too. Bot,
+M.
+
+41
+00:02:43.009 --> 00:02:47.107
+M. O. R. P. G., A. I. is free and open
+source.
+
+42
+00:02:47.357 --> 00:02:50.535
+The links are in the description. Thanks
+for watching.

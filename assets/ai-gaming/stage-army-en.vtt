@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.197
+Can AI Pick the Right Army?
+
+2
+00:00:02.447 --> 00:00:07.377
+This is a demonstration game. Our AI only
+picked the army: the
+
+3
+00:00:07.377 --> 00:00:12.943
+Rebels, its counter to the Undead. The
+game's own AI plays both sides.
+
+4
+00:00:14.000 --> 00:00:16.987
+Battle for Wesnoth. Can AI Play This?
+
+5
+00:00:17.237 --> 00:00:22.079
+In about two minutes: the challenge, the
+honest result, and the game itself.
+
+6
+00:00:23.000 --> 00:00:28.760
+Before each game, our AI picks one of six
+armies, knowing the opponent's army.
+
+7
+00:00:29.010 --> 00:00:34.173
+The game's own AI then plays both sides.
+Our AI only chooses.
+
+8
+00:00:34.423 --> 00:00:39.009
+It learned its picks from 720 games on 12
+training maps.
+
+9
+00:00:39.259 --> 00:00:45.681
+The final test: 360 games on 6 new maps,
+scored win 1, draw one half.
+
+10
+00:00:47.000 --> 00:00:48.493
+So, how did it do?
+
+11
+00:00:48.743 --> 00:00:52.434
+On six new maps, our picks scored 61%.
+
+12
+00:00:52.684 --> 00:01:00.151
+Always picking the strongest army, the
+Undead, scored 58%, and a random pick 50%.
+
+13
+00:01:00.401 --> 00:01:03.067
+That is a pass, but only a narrow one.
+
+14
+00:01:04.000 --> 00:01:05.195
+Back to the game.
+
+15
+00:01:05.445 --> 00:01:13.039
+Turn 5: 3 attacks. The Rebels lose 1, the
+Undead lose 0. Armies now: 5 against 8.
+
+16
+00:01:13.289 --> 00:01:19.177
+This is a demonstration game on a test
+map, not one of the 360 test games.
+
+17
+00:01:19.427 --> 00:01:24.949
+Why the Rebels? In training they were the
+best army against the
+
+18
+00:01:24.949 --> 00:01:30.734
+Undead, but only just: 24 wins, 2 draws
+and 22 losses in 48 games.
+
+19
+00:01:30.984 --> 00:01:38.387
+Turn 6: 3 attacks. The Rebels lose 1, the
+Undead lose 1. Armies now: 5 against 7.
+
+20
+00:01:38.637 --> 00:01:44.823
+Wesnoth is turn based: one side moves all
+its units, then the other side answers.
+
+21
+00:01:45.073 --> 00:01:52.668
+Turn 10: 3 attacks. The Rebels lose 0, the
+Undead lose 1. Armies now: 3 against 9.
+
+22
+00:01:52.918 --> 00:02:00.619
+Turn 13: 4 attacks. The Rebels lose 1, the
+Undead lose 0. Armies now: 2 against 12.
+
+23
+00:02:00.869 --> 00:02:08.827
+Turn 14: 4 attacks. The Rebels lose 0, the
+Undead lose 1. Armies now: 2 against 12.
+
+24
+00:02:09.077 --> 00:02:16.863
+Turn 15: 4 attacks. The Rebels lose 0, the
+Undead lose 1. Armies now: 2 against 12.
+
+25
+00:02:17.113 --> 00:02:21.860
+Turn 16: 3 attacks. The Rebels lose 1, the
+Undead lose
+
+26
+00:02:21.860 --> 00:02:26.607
+0. The last Rebel unit falls. The Undead
+win this one.
+
+27
+00:02:26.857 --> 00:02:31.556
+On the six test maps, this exact matchup
+went 13 wins, 3
+
+28
+00:02:31.556 --> 00:02:36.926
+draws and 8 losses. So a loss like this
+one was always possible.
+
+29
+00:02:37.176 --> 00:02:41.924
+This time the counter-pick lost. The
+Rebels lost 12 units,
+
+30
+00:02:41.924 --> 00:02:46.590
+the Undead only 4, and the game ended on
+turn 16. A score
+
+31
+00:02:46.590 --> 00:02:51.256
+of 61 percent means our picks still lose
+plenty of games.
+
+32
+00:02:55.000 --> 00:02:56.728
+What this does not show:
+
+33
+00:02:56.978 --> 00:03:02.525
+Our AI does not move a single unit. The
+game's AI plays both sides.
+
+34
+00:03:02.775 --> 00:03:08.300
+The gain is small, and each counter-pick
+was judged on only 24 test games.
+
+35
+00:03:10.000 --> 00:03:13.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+36
+00:03:13.677 --> 00:03:17.275
+source, and the links are in the
+description.
+
+37
+00:03:17.525 --> 00:03:18.975
+Thanks for watching.

@@ -7,8 +7,8 @@ sitemap: true
 description: "Watch small AIs play StarCraft II, fly a plane, race karts and win football matches, with sound, right on the page. Every result honestly tested on levels they had never seen."
 excerpt: "Game experiments with real results, source code and models you can try."
 lead: "I build small AIs that watch and play real games, then test them on levels they've never seen. Pick a game and watch."
-# The page plays these videos in place, with sound, when a game is clicked (owner, 2026-12-29). At most 10, the most
-# impressive first; the full list is the Game Library. Videos: public BOT-MMORPG-AI video dataset, pinned to one commit.
+# The page plays these videos in place, with sound, when a game is clicked (owner, 2026-12-29), the most
+# impressive first. The tiles are a slider: 10 per page, two pages (owner, 2026-12-30); the full list is the Game Library. Videos: public BOT-MMORPG-AI video dataset, pinned to one commit.
 # Every score and limit is quoted from the model card or the Game Library entry. Pictures: assets/images/ai-gaming/stage/<id>.jpg
 # (1280 px) and <id>-s.jpg (480 px), without text. Captions: assets/ai-gaming/stage-<id>-en.vtt (must be on this site).
 video_base: "https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/2c9314dafc9085631eaa03af98ec3b9a1ffd8e7f/tutorials/"
@@ -81,6 +81,19 @@ featured:
       - { label: "Just driving straight", value: "19%", percent: 19 }
     catch: "It reached the finish line on only 3 of the 6 new tracks."
     model: supertuxkart-play
+  - id: trees
+    kind: plays
+    game: "Luanti"
+    title: "Can AI Chop Its First Tree?"
+    folder: autoteach-luanti-wood
+    length: "2:23"
+    score: "18 of 20 new worlds"
+    what: "Dropped into a new block world with empty hands, it finds a tree, walks to it and chops wood."
+    bars:
+      - { label: "My AI, worlds with 4 or more logs", value: "18 of 20", percent: 90 }
+      - { label: "Just walking and punching", value: "1 of 20", percent: 5 }
+    catch: "It got lost in a desert once and fell into a ravine once. It sees the trees by itself, but its plan is a rule I wrote."
+    model: luanti-wood
   - id: aliens
     kind: bots
     game: "Zero-K"
@@ -107,18 +120,6 @@ featured:
     catch: "It flies the wings, not the whole plane, and stays a little below a real autopilot (62%)."
     model: flightgear-play
     story: /blog/flightgear-level-flight
-  - id: shooter
-    kind: plays
-    game: "Luanti shooter"
-    title: "Can AI Tell Friend From Enemy?"
-    folder: autoteach-luanti-shooter
-    length: "2:40"
-    score: "11 of 20 games"
-    what: "Both teams look alike. Only the sleeves differ, and it must never shoot a friend."
-    bars:
-      - { label: "Games with an enemy down", value: "11 of 20", percent: 55 }
-      - { label: "Random player", value: "0 of 20", percent: 0 }
-    catch: "It needed 14, so it did not pass. But it never hit a friend, not even once."
   - id: arena
     kind: watches
     game: "Xonotic"
@@ -144,6 +145,135 @@ featured:
       - { label: "Standing still", value: "0 of 10", percent: 0 }
     catch: "Still a beginner: on average it loses a few more soldiers than it beats."
     model: 0ad-bot
+  # Page 2 of the slider
+  - id: comeback
+    kind: bots
+    game: "Football"
+    title: "Can AI Win a Football Match From 2-1 Down?"
+    folder: autoteach-gfootball-bot
+    length: "2:14"
+    score: "20 of 20 won on easy"
+    what: "My hand-written player runs at the goal and shoots. In this match it falls behind, then wins 6 to 2."
+    bars:
+      - { label: "Won on easy", value: "20 of 20", percent: 100 }
+      - { label: "Won on medium", value: "12 of 20", percent: 60 }
+    catch: "It is a set of rules I wrote, not a neural network, and I never tested it on hard."
+    model: gfootball-bot
+  - id: waves
+    kind: bots
+    game: "Mindustry"
+    title: "Can AI Hold Off 20 Waves?"
+    folder: bot-mindustry
+    length: "2:50"
+    score: "Wave 15.8 on average"
+    what: "A new enemy wave comes every minute. My bot digs copper, lays belts and builds turrets to stop it."
+    bars:
+      - { label: "My bot, wave reached", value: "15.8", percent: 79 }
+      - { label: "Random building", value: "5.7", percent: 29 }
+    catch: "Its base still fell on 4 of the 5 test maps."
+    model: mindustry-bot
+  - id: ahead
+    kind: watches
+    game: "SuperTuxKart"
+    title: "Can AI See the Kart Ahead?"
+    folder: autoteach-supertuxkart-karts
+    length: "2:34"
+    score: "72% right"
+    what: "It watches the race and calls out when another kart is close ahead."
+    bars:
+      - { label: "My AI, on 6 new tracks", value: "72%", percent: 72 }
+      - { label: "Always saying clear", value: "53%", percent: 53 }
+    catch: "It can be 100% sure and still wrong. The video opens with exactly that."
+    model: supertuxkart-karts
+    story: /blog/supertuxkart-confidence
+  - id: buses
+    kind: bots
+    game: "OpenTTD"
+    title: "Can AI Build a Profitable Bus Line?"
+    folder: bot-openttd
+    length: "3:17"
+    score: "9 of 10 maps"
+    what: "My bot picks two towns, builds the road and runs the buses. Three game years later, I count the money."
+    bars:
+      - { label: "Richer than doing nothing", value: "9 of 10", percent: 90 }
+      - { label: "Picking two random towns", value: "5 of 10", percent: 50 }
+    catch: "On one map a long, hilly road ate all the cash."
+    model: openttd-bot
+  - id: space
+    kind: plays
+    game: "Naev"
+    title: "Can AI Win 40 Space Duels in a Row?"
+    folder: bot-naev
+    length: "2:02"
+    score: "40 of 40 duels won"
+    what: "Two identical ships, one against one. My pilot practised for an hour first."
+    bars:
+      - { label: "With practice", value: "40 of 40", percent: 100 }
+      - { label: "Without practice", value: "33 of 40", percent: 83 }
+    catch: "One ship, one weapon, one rival. Against two enemies at once, the first version won 0 of 16."
+  - id: maze
+    kind: plays
+    game: "Luanti maze"
+    title: "Why Do Game AIs Get Lost?"
+    folder: autoteach-luanti-maze
+    length: "2:52"
+    score: "19 of 20 mazes"
+    what: "It walks through mazes it has never seen, draws its own map and finds a place again from one picture."
+    bars:
+      - { label: "With its own map", value: "19 of 20", percent: 95 }
+      - { label: "Without the map", value: "6 of 20", percent: 30 }
+    catch: "Only flat mazes in this one game. Hills, open land and other games were not tested."
+  - id: army
+    kind: bots
+    game: "Battle for Wesnoth"
+    title: "Can AI Pick the Right Army?"
+    folder: bot-wesnoth
+    length: "3:20"
+    score: "61% on 6 new maps"
+    what: "It sees the enemy army and picks the best answer. Then the game's own AI plays the battle."
+    bars:
+      - { label: "My picks, average result", value: "61%", percent: 61 }
+      - { label: "Always the strongest army", value: "58%", percent: 58 }
+      - { label: "A random army", value: "50%", percent: 50 }
+    catch: "A narrow pass. And in the battle you see here, its army loses."
+    model: wesnoth-picker
+  - id: bank
+    kind: watches
+    game: "FlightGear"
+    title: "Can AI Tell How a Plane Is Banking?"
+    folder: autoteach-flightgear-bank
+    length: "2:20"
+    score: "92% right"
+    what: "It looks at the plane from behind and says: banking left, level or banking right."
+    bars:
+      - { label: "My AI, at new airports", value: "92%", percent: 92 }
+      - { label: "Always the same answer", value: "42%", percent: 42 }
+    catch: "Gentle turns are the hard part."
+    model: flightgear-bank
+  - id: look
+    kind: watches
+    game: "Luanti"
+    title: "Why Was This Luanti AI 100% Sure and Wrong?"
+    folder: autoteach-luanti-look
+    length: "2:38"
+    score: "53% right"
+    what: "It names what you are looking at in a block world: sky, water, stone, a tree."
+    bars:
+      - { label: "My AI, in new worlds", value: "53%", percent: 53 }
+    catch: "Sky and water are easy. Trees and sand it mostly misses, even when it says it is sure."
+    model: luanti-look
+  - id: shooter
+    kind: plays
+    game: "Luanti shooter"
+    title: "Can AI Tell Friend From Enemy?"
+    folder: autoteach-luanti-shooter
+    length: "2:40"
+    score: "11 of 20 games"
+    what: "Both teams look alike. Only the sleeves differ, and it must never shoot a friend."
+    bars:
+      - { label: "Games with an enemy down", value: "11 of 20", percent: 55 }
+      - { label: "Random player", value: "0 of 20", percent: 0 }
+    catch: "It needed 14, so it did not pass. But it never hit a friend, not even once."
 filters:
   - { id: all, label: "All", one: "" }
   - { id: plays, label: "The AI plays", one: "The AI plays" }
