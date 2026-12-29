@@ -2,141 +2,115 @@
 layout: default
 ---
 {% comment %}
-  AI Gaming Lab (Option B, owner-approved 2026-12-24). Mobile-first, in the site's own look (white page,
-  Raleway/Montserrat, mint accent) inside the site's own header and footer.
-  Order: intro + section links, featured video, start here (players / model builders), my featured experiments
-  (at most 10, each opens its page in the Game Library), the way to the full Game Library, how we test, try it.
-  Data lives in _pages/ai-gaming.md (one source for every score). The full catalogue is the BOT-MMORPG-AI
-  Game Library; this page only features a few experiments.
+  AI Gaming Lab (redesign accepted by the owner, 2026-12-29). One player at the top; a click on any of the ten games plays
+  its video right here, with sound. Nothing on a game card leaves the page. The full list of games is the Game Library:
+  one button at the end. Data: _pages/ai-gaming.md. Without JavaScript the cards are plain links to the videos.
 {% endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/ai-gaming.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% assign games = page.featured | slice: 0, 10 %}{% assign g = games[0] %}
 <main class="agl" id="main">
-  <header class="agl-intro">
-    <p class="agl-kicker">BOT-MMORPG-AI · Field notes</p>
+  <section class="agl-stage"><div class="agl-in">
     <h1>{{ page.title }}</h1>
     <p class="agl-lead">{{ page.lead }}</p>
-    <nav class="agl-nav" aria-label="On this page">
-      {% if page.spotlight %}<a href="#featured">Latest</a>{% endif %}
-      <a href="#start">Start here</a>
-      <a href="#experiments">Featured</a>
-      <a href="#method">How we test</a>
-    </nav>
-  </header>
-
-  {% assign sp = page.spotlight %}
-  {% if sp %}
-  <section class="agl-featured" id="featured" aria-labelledby="agl-featured-title">
-    <div class="agl-player">
-      <video controls preload="none" playsinline poster="{{ sp.poster | relative_url }}" aria-label="{{ sp.game | escape }}: {{ sp.title | escape }}">
-        <source src="{{ page.video_base }}{{ sp.folder }}/tutorial-16x9.mp4" type="video/mp4">
-        <track kind="captions" label="English" srclang="en" src="{{ sp.captions | relative_url }}" default>
-      </video>
-    </div>
-    <div class="agl-featured-text">
-      <p class="agl-kicker">{{ sp.kicker | escape }} · {{ sp.game | escape }}</p>
-      <h2 id="agl-featured-title">{{ sp.title | escape }}</h2>
-      <p>{{ sp.text | escape }}</p>
-      <dl class="agl-facts">
-        {% for f in sp.facts %}<div><dt>{{ f.value | escape }}</dt><dd>{{ f.label | escape }}</dd></div>{% endfor %}
-      </dl>
-      <p class="agl-links"><a class="agl-button" href="{{ sp.post | relative_url }}">Read the story</a>{% if sp.more %}<a href="{{ sp.more }}">Get the bot</a>{% endif %}</p>
-    </div>
-  </section>
-  {% endif %}
-
-  <section class="agl-start" id="start" aria-labelledby="agl-start-title">
-    <h2 id="agl-start-title">Start here</h2>
-    <div class="agl-switch" role="group" aria-label="Choose a view">
-      <button type="button" data-view="play" aria-pressed="true">I play games</button>
-      <button type="button" data-view="build" aria-pressed="false">I build models</button>
-    </div>
-    <div class="agl-view" data-panel="play">
-      <p>Pick a free game, download a ready-made AI or teach your own on your PC, then press Play. It runs offline, Stop always works, and no graphics card is needed. <a href="{{ page.library }}#how">How to play, step by step</a></p>
-    </div>
-    <div class="agl-view" data-panel="build">
-      {% for item in page.engineer %}
-      <details{% if forloop.first %} open{% endif %}>
-        <summary>{{ item.title | escape }}</summary>
-        <p>{{ item.text | escape }}</p>
-      </details>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="agl-exp" id="experiments" aria-labelledby="agl-exp-title">
-    <div class="agl-exp-head">
-      <div>
-        <h2 id="agl-exp-title">My featured experiments</h2>
-        <p class="agl-sub">A hand-picked selection, not the full list. Every score is on levels the model never trained on.</p>
+    <div class="agl-show" id="show">
+      <div class="agl-screen">
+        <video id="agl-video" playsinline preload="none" poster="{{ '/assets/images/ai-gaming/stage/' | append: g.id | append: '.jpg' | relative_url }}" aria-label="{{ g.title | escape }}">
+          <source src="{{ page.video_base }}{{ g.folder }}/tutorial-16x9.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="{{ '/assets/ai-gaming/stage-' | append: g.id | append: '-en.vtt' | relative_url }}">
+        </video>
+        <button class="agl-play" id="agl-play" type="button"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor" aria-hidden="true"><path d="M2 1.5v21L21 12z"/></svg><b>Play · {{ g.length }}</b></span></button>
       </div>
-      <div class="agl-chips" role="group" aria-label="Filter featured experiments">
-        {% for f in page.filters %}<button type="button" data-filter="{{ f.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ f.label | escape }}</button>{% endfor %}
-      </div>
+      {% for e in games %}{% assign f = page.filters | where: "id", e.kind | first %}
+      <div class="agl-about" data-about="{{ e.id }}"{% unless forloop.first %} hidden{% endunless %}>
+        <p class="agl-kind">{{ f.one }} · {{ e.game | escape }}</p>
+        <h2>{{ e.title | escape }}</h2>
+        <p class="agl-what">{{ e.what | escape }}</p>
+        <dl class="agl-bars">
+          {% for b in e.bars %}<div{% if forloop.first %} class="agl-me"{% endif %}><dt>{{ b.label | escape }}<b>{{ b.value | escape }}</b></dt><dd><i style="width:{{ b.percent }}%"></i></dd></div>{% endfor %}
+        </dl>
+        <p class="agl-catch"><b>The catch:</b> {{ e.catch | escape }}</p>
+        {% if e.story or e.model %}<p class="agl-go">{% if e.story %}<a href="{{ e.story | relative_url }}">Read the story</a>{% endif %}{% if e.model %}<a href="{{ page.model_base }}{{ e.model }}">{% if e.kind == 'bots' %}Get this bot{% else %}Get this AI{% endif %}</a>{% endif %}</p>{% endif %}
+      </div>{% endfor %}
     </div>
-    <ul class="agl-grid">
-      {% for e in page.featured limit: 10 %}
-      <li class="agl-card{% if forloop.index == 1 or forloop.index == 6 %} agl-wide{% endif %}" data-kind="{{ e.kind }}">
-        <a href="{{ page.library }}#game={{ e.store }}">
-          <img src="{{ e.cover | relative_url }}" loading="lazy" decoding="async" width="640" height="360" alt="{{ e.game | escape }} gameplay">
-          <span class="agl-card-body">
-            <span class="agl-meta">{{ e.label | escape }} · {{ e.game | escape }}</span>
-            <strong>{{ e.title | escape }}</strong>
-            <span class="agl-score"><b>{{ e.score | escape }}</b> {{ e.what | escape }}</span>
-            <span class="agl-base">Baseline: {{ e.baseline | escape }}</span>
-          </span>
-        </a>
-      </li>
+
+    <div class="agl-pick" id="experiments"><h2>Pick a game</h2>
+      <div class="agl-tabs" role="group" aria-label="Filter games">{% for f in page.filters %}<button type="button" data-filter="{{ f.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ f.label | escape }}</button>{% endfor %}</div>
+    </div>
+    <ul class="agl-tiles">
+      {% for e in games %}<li data-kind="{{ e.kind }}"><a class="agl-tile" role="button" href="{{ page.video_base }}{{ e.folder }}/tutorial-16x9.mp4" data-id="{{ e.id }}" data-game="{{ e.game | escape }}" data-length="{{ e.length }}" data-poster="{{ '/assets/images/ai-gaming/stage/' | append: e.id | append: '.jpg' | relative_url }}" data-captions="{{ '/assets/ai-gaming/stage-' | append: e.id | append: '-en.vtt' | relative_url }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <span class="agl-thumb"><img src="{{ '/assets/images/ai-gaming/stage/' | append: e.id | append: '-s.jpg' | relative_url }}" width="480" height="270" loading="lazy" decoding="async" alt=""><em>{{ e.length }}</em></span>
+        <strong>{{ e.title | escape }}</strong><small>{{ e.game | escape }} · {{ e.score | escape }}</small></a></li>
       {% endfor %}
     </ul>
-    <div class="agl-more">
-      <div>
-        <h3>Want more? {{ page.library_games }} games and counting</h3>
-        <p>These are my featured picks. Every game, model and video, new ones included, lives in the official BOT-MMORPG-AI Game Library.</p>
-      </div>
-      <a class="agl-button" href="{{ page.library }}#library">See all {{ page.library_games }} games</a>
-      <nav class="agl-pages" aria-label="Game Library pages">
-        <span>Game Library pages:</span>
-        {% for n in (1..page.library_pages) %}<a href="{{ page.library }}#library-page={{ n }}" aria-label="Game Library page {{ n }}">{{ n }}</a>{% endfor %}
-        <a href="{{ page.library }}#library-page=2">Next ›</a>
-      </nav>
-    </div>
-  </section>
+    <p class="agl-moreline"><a href="{{ page.library }}">More videos in the Game Library</a></p>
+  </div></section>
 
-  <section class="agl-method" id="method" aria-labelledby="agl-how">
-    <h2 id="agl-how">How we test</h2>
-    <ol>
-      {% for item in page.method %}<li><strong>{{ item.rule | escape }}.</strong> {{ item.text | escape }}</li>{% endfor %}
-    </ol>
-  </section>
+  <section class="agl-band" id="method"><div class="agl-in">
+    <h2>How I test</h2>
+    <p class="agl-sub">A good video is easy to fake. A fair test isn't, so every score on this page follows the same four rules.</p>
+    <ul class="agl-rules">{% for item in page.method %}<li><h3>{{ item.rule | escape }}</h3><p>{{ item.text | escape }}</p></li>{% endfor %}</ul>
+  </div></section>
 
-  <section class="agl-try" id="try" aria-labelledby="agl-try-title">
-    <div>
-      <h2 id="agl-try-title">Try it yourself</h2>
-      <p>Download BOT-MMORPG-AI, pick a model, and test it on a level of your own. You'll find out quickly where it's right, and where it's confidently wrong.</p>
-    </div>
-    <p class="agl-links"><a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get BOT-MMORPG-AI</a><a href="https://github.com/ruslanmv/BOT-MMORPG-AI">Source code</a></p>
-  </section>
+  <section class="agl-band agl-tint" id="stories"><div class="agl-in">
+    <h2>The stories behind the tests</h2>
+    <div class="agl-posts">{% for s in page.stories %}<a href="{{ s.url | relative_url }}"><img src="{{ '/assets/images/ai-gaming/stage/story-' | append: s.image | append: '.jpg' | relative_url }}" width="640" height="269" loading="lazy" decoding="async" alt=""><h3>{{ s.title | escape }}</h3><p>{{ s.text | escape }}</p></a>{% endfor %}</div>
+  </div></section>
+
+  <section class="agl-band" id="try"><div class="agl-in agl-two">
+    <div><h2>Teach your own</h2>
+      <ol class="agl-steps">{% for s in page.steps %}<li><b>{{ s.name | escape }}</b> {{ s.text | escape }}</li>{% endfor %}</ol>
+      <a class="agl-button" href="https://github.com/ruslanmv/BOT-MMORPG-AI/releases">Get the free app</a></div>
+    <div><h2>For model builders</h2>
+      {% for item in page.engineer %}<details{% if forloop.first %} open{% endif %}><summary>{{ item.title | escape }}</summary><p>{{ item.text | escape }}</p></details>{% endfor %}</div>
+  </div></section>
+
+  <section class="agl-band agl-door"><div class="agl-in">
+    <div><h2>Want more videos?</h2><p>These are my favourites. The Game Library has the full list: every game, model and video, new ones included.</p></div>
+    <a class="agl-button" href="{{ page.library }}">Open the Game Library</a>
+  </div></section>
 </main>
 <script>
-/* Start here switch and the featured filter. Without JavaScript both views and all cards simply show. */
 (function () {
-  var lab = document.querySelector('.agl');
-  if (!lab) return;
-  var views = lab.querySelectorAll('.agl-switch button'), panels = lab.querySelectorAll('.agl-view');
-  function show(v) {
-    views.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
-    panels.forEach(function (p) { p.hidden = p.dataset.panel !== v; });
+  var lab = document.querySelector('.agl'), video = document.getElementById('agl-video'), play = document.getElementById('agl-play');
+  if (!lab || !video) return;
+  var tiles = [].slice.call(lab.querySelectorAll('.agl-tile')), current = 0;
+  function start() {                       /* always called from a click, so browsers allow the sound */
+    video.muted = false; if (!video.volume) video.volume = 1;
+    video.controls = true; play.hidden = true;
+    var p = video.play(); if (p) p.catch(function (e) { if (e.name !== 'AbortError') { play.hidden = false; video.controls = false; } });
   }
-  views.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
-  show('play');
-  var chips = lab.querySelectorAll('.agl-chips button'), cards = lab.querySelectorAll('.agl-card'), grid = lab.querySelector('.agl-grid');
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.dataset.filter;
-      chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
-      cards.forEach(function (card) { card.hidden = f !== 'all' && card.dataset.kind !== f; });
-      grid.classList.toggle('agl-filtered', f !== 'all');  /* wide cards only in the full layout */
-    });
+  function pick(n) {
+    var t = tiles[current = n], source = document.createElement('source'), track = document.createElement('track');
+    video.pause(); video.controls = false; video.innerHTML = '';
+    source.src = t.href; source.type = 'video/mp4';
+    track.kind = 'captions'; track.srclang = 'en'; track.label = 'English'; track.src = t.dataset.captions;
+    video.appendChild(source); video.appendChild(track);
+    video.poster = t.dataset.poster; video.setAttribute('aria-label', t.querySelector('strong').textContent); video.load();
+    play.hidden = false; play.querySelector('b').textContent = 'Play · ' + t.dataset.length;
+    tiles.forEach(function (o, i) { o.setAttribute('aria-pressed', String(i === n)); });
+    lab.querySelectorAll('.agl-about').forEach(function (a) { a.hidden = a.dataset.about !== t.dataset.id; });
+  }
+  play.addEventListener('click', start);
+  video.addEventListener('play', function () { play.hidden = true; video.controls = true; });
+  video.addEventListener('ended', function () {
+    if (document.fullscreenElement) return;
+    pick((current + 1) % tiles.length); play.querySelector('b').textContent = 'Next: ' + tiles[current].dataset.game;
   });
+  tiles.forEach(function (t, n) {
+    t.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); pick(n); start();
+      document.getElementById('show').scrollIntoView({ block: 'start' });
+      history.replaceState(null, '', '#' + t.dataset.id);
+    });
+    t.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); t.click(); } });
+  });
+  var tabs = lab.querySelectorAll('.agl-tabs button');
+  tabs.forEach(function (b) { b.addEventListener('click', function () {
+    tabs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    tiles.forEach(function (t) { var k = t.parentNode; k.hidden = b.dataset.filter !== 'all' && k.dataset.kind !== b.dataset.filter; });
+  }); });
+  function fromAddress() { tiles.forEach(function (t, n) { if ('#' + t.dataset.id === location.hash && n !== current) pick(n); }); }
+  window.addEventListener('hashchange', fromAddress); fromAddress();
 })();
 </script>

@@ -1,0 +1,160 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.155
+Can AI Learn to Fly a Plane?
+
+2
+00:00:02.405 --> 00:00:06.604
+This is our AI really flying the plane.
+Except during the
+
+3
+00:00:06.604 --> 00:00:11.023
+gusts, every aileron move you see is the
+model's own choice.
+
+4
+00:00:12.000 --> 00:00:14.283
+FlightGear. Can AI Play This?
+
+5
+00:00:14.533 --> 00:00:19.525
+In about two minutes: how it plays, what
+it chose, and the honest final test.
+
+6
+00:00:21.000 --> 00:00:22.685
+Here is how it plays.
+
+7
+00:00:22.935 --> 00:00:26.761
+About 3 times a second in this flight, it
+
+8
+00:00:26.761 --> 00:00:31.426
+looks at a small 224 by 126 picture of the
+screen.
+
+9
+00:00:31.676 --> 00:00:34.727
+It picks one of 3 aileron moves: bank
+left,
+
+10
+00:00:34.727 --> 00:00:37.991
+level, or bank right, with its own
+confidence.
+
+11
+00:00:38.241 --> 00:00:42.248
+Only the ailerons are learned. A simple
+height hold works
+
+12
+00:00:42.248 --> 00:00:46.044
+the elevator, and every eight seconds a
+gust takes the
+
+13
+00:00:46.044 --> 00:00:50.614
+controls for two seconds, so the AI has to
+level the wings again.
+
+14
+00:00:52.000 --> 00:00:53.856
+Watch the panel at the top.
+
+15
+00:00:54.106 --> 00:00:56.765
+On the left, the aileron it sent. On the
+
+16
+00:00:56.765 --> 00:00:59.823
+right, the choice it made and how sure it
+was.
+
+17
+00:01:00.073 --> 00:01:03.871
+Watch it work hardest here, 18 seconds
+into the flight.
+
+18
+00:01:04.121 --> 00:01:08.697
+FlightGear runs in real time, so every
+flight is a little
+
+19
+00:01:08.697 --> 00:01:13.273
+different. This one kept the wings level
+62% of the time.
+
+20
+00:01:15.000 --> 00:01:16.707
+Now the final test.
+
+21
+00:01:16.957 --> 00:01:21.190
+The pass rule was written before the test:
+the AI scores
+
+22
+00:01:21.190 --> 00:01:25.725
+at least 25 points above hands off, and at
+least 50 percent.
+
+23
+00:01:25.975 --> 00:01:32.716
+Over 9 test flights, our AI kept the wings
+level 57% of the time on average.
+
+24
+00:01:32.966 --> 00:01:36.809
+For comparison: hands off 6%, a classic
+
+25
+00:01:36.809 --> 00:01:41.243
+autopilot that reads the true roll angle
+62%.
+
+26
+00:01:41.493 --> 00:01:42.731
+Verdict: pass.
+
+27
+00:01:44.000 --> 00:01:45.728
+What this does not show:
+
+28
+00:01:45.978 --> 00:01:50.735
+Only the ailerons are learned. The
+elevator is a simple height hold.
+
+29
+00:01:50.985 --> 00:01:57.172
+A classic autopilot that reads the true
+roll angle still does better: 62%.
+
+30
+00:01:57.422 --> 00:02:00.962
+And it is not perfect: in this flight the
+wings
+
+31
+00:02:00.962 --> 00:02:04.953
+were more than 10 degrees off level for
+21.9 seconds.
+
+32
+00:02:06.000 --> 00:02:09.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+33
+00:02:09.677 --> 00:02:13.275
+source, and the links are in the
+description.
+
+34
+00:02:13.525 --> 00:02:14.975
+Thanks for watching.

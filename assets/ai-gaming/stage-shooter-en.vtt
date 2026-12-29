@@ -1,0 +1,187 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.416
+Same face. Same clothes. One is a friend,
+and one shoots back.
+
+2
+00:00:04.666 --> 00:00:07.887
+This AI has a split second to tell them
+apart.
+
+3
+00:00:09.000 --> 00:00:11.432
+Luanti. Can AI Play This?
+
+4
+00:00:11.682 --> 00:00:15.245
+One small AI, three friends, and three
+enemies.
+
+5
+00:00:17.000 --> 00:00:20.691
+This is Block Assault, a free shooter made
+with Luanti.
+
+6
+00:00:20.941 --> 00:00:24.165
+Both teams look the same. Only the sleeves
+are
+
+7
+00:00:24.165 --> 00:00:27.319
+different: blue is a friend, red is an
+enemy.
+
+8
+00:00:27.569 --> 00:00:31.089
+I hid the names, so the AI really has to
+look.
+
+9
+00:00:31.339 --> 00:00:36.182
+It gets no map and no cheats. Just the
+picture, a keyboard and a mouse.
+
+10
+00:00:38.000 --> 00:00:40.475
+First, it finds the people in the picture.
+
+11
+00:00:40.725 --> 00:00:46.143
+Then it takes a closer look at the
+sleeves. Blue box, friend. Red box, enemy.
+
+12
+00:00:46.393 --> 00:00:49.807
+It learned that from about eight and a
+half thousand pictures.
+
+13
+00:00:51.000 --> 00:00:54.093
+What to do next is a plan I wrote by hand.
+
+14
+00:00:54.343 --> 00:00:59.613
+Stay with the team, aim, and shoot. And if
+a friend is in the way, hold your fire.
+
+15
+00:00:59.863 --> 00:01:04.151
+It also draws a map in its head, so it can
+find the fight again.
+
+16
+00:01:06.000 --> 00:01:07.664
+Now watch this round.
+
+17
+00:01:07.914 --> 00:01:12.501
+Its friends go down, one after the other.
+But the AI keeps going.
+
+18
+00:01:12.751 --> 00:01:15.887
+Three enemies in five seconds. Blue wins.
+
+19
+00:01:17.000 --> 00:01:19.475
+So, are the sleeves really that important?
+
+20
+00:01:19.725 --> 00:01:23.012
+I made a twin that thinks everybody is an
+enemy.
+
+21
+00:01:23.012 --> 00:01:26.231
+It needs three seconds to shoot its whole
+team.
+
+22
+00:01:26.481 --> 00:01:31.473
+In twenty test games, the twin shot down
+one hundred and eighteen friends.
+
+23
+00:01:31.723 --> 00:01:34.006
+Our AI? Not a single one.
+
+24
+00:01:35.000 --> 00:01:39.651
+Then came the real test: twenty games, on
+two maps it had never seen.
+
+25
+00:01:39.901 --> 00:01:44.509
+My rule was simple. Shoot down an enemy in
+at least fourteen of them.
+
+26
+00:01:44.759 --> 00:01:48.172
+It managed eleven. So, no, it did not
+pass.
+
+27
+00:01:48.422 --> 00:01:52.497
+The twin got fourteen, but only by
+shooting at everybody.
+
+28
+00:01:54.000 --> 00:01:57.904
+What went wrong? It sees well, but it gets
+lost on big maps.
+
+29
+00:01:58.154 --> 00:02:00.970
+Here the fight has already started, and
+the
+
+30
+00:02:00.970 --> 00:02:03.786
+AI is still on the wrong side of the
+water.
+
+31
+00:02:05.000 --> 00:02:09.949
+And we are already trying new methods, in
+another free shooter called Xonotic.
+
+32
+00:02:10.199 --> 00:02:14.679
+The AI gets a short memory, so it can
+follow how people move.
+
+33
+00:02:14.929 --> 00:02:17.635
+Before it shoots, it has to see the enemy
+
+34
+00:02:17.635 --> 00:02:21.265
+clearly, two times in a row, with no
+friend in the way.
+
+35
+00:02:21.515 --> 00:02:24.712
+This is still an early prototype. When it
+has
+
+36
+00:02:24.712 --> 00:02:28.619
+played its test, I'll show you the result,
+good or bad.
+
+37
+00:02:30.000 --> 00:02:33.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+38
+00:02:33.677 --> 00:02:37.275
+source, and the links are in the
+description.
+
+39
+00:02:37.525 --> 00:02:38.975
+Thanks for watching.

@@ -1,0 +1,159 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.245
+This AI beat the game's own drivers on
+almost every track.
+
+2
+00:00:04.495 --> 00:00:06.159
+And then came this road.
+
+3
+00:00:08.000 --> 00:00:09.920
+TORCS. Can AI Play This?
+
+4
+00:00:10.170 --> 00:00:15.098
+An AI racing driver, twenty-seven tracks,
+and one very bad lap.
+
+5
+00:00:16.000 --> 00:00:22.101
+This is TORCS, a free racing game. Nobody
+steers this car. A small AI does.
+
+6
+00:00:22.351 --> 00:00:28.474
+It decides how fast to go, and which line
+to take. Fixed code then turns the wheel.
+
+7
+00:00:28.724 --> 00:00:31.255
+It doesn't look at the picture. It gets
+the
+
+8
+00:00:31.255 --> 00:00:33.844
+speed of the car, and the shape of the
+road.
+
+9
+00:00:35.000 --> 00:00:40.952
+On the left, the AI before practice. On
+the right, the same AI after practice.
+
+10
+00:00:41.202 --> 00:00:45.682
+It practised on hundreds of tracks. This
+track was not one of them.
+
+11
+00:00:45.932 --> 00:00:49.409
+Look at the gap. The corners make it
+bigger and bigger.
+
+12
+00:00:51.000 --> 00:00:55.416
+After three laps, it is 27 seconds faster
+than before.
+
+13
+00:00:55.666 --> 00:00:59.293
+And it also beats all four drivers that
+come with the game.
+
+14
+00:01:01.000 --> 00:01:05.693
+But then came this road. Narrow, high in
+the mountains, and full of bumps.
+
+15
+00:01:05.943 --> 00:01:08.930
+The AI starts well. Two seconds ahead.
+
+16
+00:01:09.180 --> 00:01:11.975
+Then it loses the road, and hits the
+barrier.
+
+17
+00:01:13.000 --> 00:01:17.224
+And in the same lap, it happens again.
+Here it is in slow motion.
+
+18
+00:01:17.474 --> 00:01:20.951
+Too fast over the bump, sideways, and into
+the wall.
+
+19
+00:01:22.000 --> 00:01:24.283
+So the first lap was a disaster.
+
+20
+00:01:24.533 --> 00:01:28.394
+But the AI remembers where it crashed, and
+slows down there.
+
+21
+00:01:28.644 --> 00:01:32.889
+The next two laps were about 5 seconds
+faster than before practice.
+
+22
+00:01:33.139 --> 00:01:36.446
+It almost caught up. It missed by 9
+seconds.
+
+23
+00:01:38.000 --> 00:01:40.197
+We wrote the rules before the practice.
+
+24
+00:01:40.447 --> 00:01:43.327
+Finish all 27 races. Yes.
+
+25
+00:01:43.577 --> 00:01:48.612
+Beat three of the four game drivers on
+most tracks. Yes, on 26.
+
+26
+00:01:48.862 --> 00:01:56.179
+Be faster than before on every track. 26
+of 27. So the honest result is: failed.
+
+27
+00:01:58.000 --> 00:02:00.976
+Why? Most of its practice tracks were made
+by a
+
+28
+00:02:00.976 --> 00:02:03.888
+computer, and none of those is like this
+road.
+
+29
+00:02:04.138 --> 00:02:09.087
+So the lesson is simple. Practice on every
+kind of road you want to drive.
+
+30
+00:02:09.337 --> 00:02:11.961
+And we don't change the rule after the
+test.
+
+31
+00:02:13.000 --> 00:02:16.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+32
+00:02:16.677 --> 00:02:20.275
+source, and the links are in the
+description.
+
+33
+00:02:20.525 --> 00:02:21.975
+Thanks for watching.

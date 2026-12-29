@@ -1,0 +1,151 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.411
+Can AI Drive a Lap It Never Saw?
+
+2
+00:00:02.661 --> 00:00:07.002
+This is our AI really driving
+SuperTuxKart, on a track it
+
+3
+00:00:07.002 --> 00:00:11.343
+never saw. Every steering move is the
+model's own choice.
+
+4
+00:00:11.593 --> 00:00:15.867
+Our first two driving AIs failed this
+test. This third one,
+
+5
+00:00:15.867 --> 00:00:20.575
+with a small map and practice at fixing
+its own mistakes, passed.
+
+6
+00:00:22.000 --> 00:00:24.880
+SuperTuxKart. Can AI Play This?
+
+7
+00:00:25.130 --> 00:00:30.122
+In about two minutes: how it plays, what
+it chose, and the honest final test.
+
+8
+00:00:32.000 --> 00:00:33.685
+Here is how it plays.
+
+9
+00:00:33.935 --> 00:00:37.264
+Ten times a second it looks at the last
+four game
+
+10
+00:00:37.264 --> 00:00:40.933
+pictures and a small map, like the game's
+own minimap.
+
+11
+00:00:41.183 --> 00:00:45.577
+It picks one of 7 steering moves, from
+hard left to hard right.
+
+12
+00:00:45.827 --> 00:00:49.031
+The speed is not learned: a simple rule
+holds
+
+13
+00:00:49.031 --> 00:00:52.377
+it, the same rule for every driver in the
+test.
+
+14
+00:00:54.000 --> 00:00:55.856
+Watch the panel at the top.
+
+15
+00:00:56.106 --> 00:00:58.373
+On the left, what it pressed. On the
+
+16
+00:00:58.373 --> 00:01:01.269
+right, the choice it made and how sure it
+was.
+
+17
+00:01:01.519 --> 00:01:04.953
+Here comes a sharp turn, 37 seconds in.
+
+18
+00:01:06.000 --> 00:01:07.707
+Now the final test.
+
+19
+00:01:07.957 --> 00:01:13.072
+The pass rule was written before the test:
+the AI finishes at least 3
+
+20
+00:01:13.072 --> 00:01:18.410
+of 6 laps and its average progress is at
+least straight plus 25 percent.
+
+21
+00:01:18.660 --> 00:01:24.164
+On 6 new tracks, our AI covered 67% of a
+lap on average.
+
+22
+00:01:24.414 --> 00:01:27.187
+It finished 3 of the 6 laps; always
+steering
+
+23
+00:01:27.187 --> 00:01:29.897
+straight and random steering finished
+none.
+
+24
+00:01:30.147 --> 00:01:36.525
+For comparison: always steering straight
+19%, random steering 17%.
+
+25
+00:01:36.775 --> 00:01:38.013
+Verdict: pass.
+
+26
+00:01:39.000 --> 00:01:40.728
+What this does not show:
+
+27
+00:01:40.978 --> 00:01:45.309
+Only the steering is learned. The speed
+comes from a simple rule.
+
+28
+00:01:45.559 --> 00:01:50.316
+The teacher, which reads the game's map
+data, still does better: 80%.
+
+29
+00:01:50.566 --> 00:01:54.961
+It finished only 3 of the 6 new tracks: on
+the others it got stuck.
+
+30
+00:01:56.000 --> 00:01:59.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+31
+00:01:59.677 --> 00:02:03.275
+source, and the links are in the
+description.
+
+32
+00:02:03.525 --> 00:02:04.975
+Thanks for watching.
