@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <main class="rmv-research" id="main">
   <nav class="rr-crumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/labs/#scientific-research' | relative_url }}">Labs</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.research_name | escape }}</span></nav>
   <header class="rr-hero">
