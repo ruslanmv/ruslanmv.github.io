@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.248
+Here is a small AI watching Xonotic, on a
+level it never trained on.
+
+2
+00:00:05.498 --> 00:00:09.978
+At the top: what it sees, how sure it is,
+and whether the game agrees.
+
+3
+00:00:10.228 --> 00:00:15.028
+Watch closely. Sometimes it is completely
+sure, and completely wrong.
+
+4
+00:00:16.000 --> 00:00:18.304
+Xonotic: which arena is this?.
+
+5
+00:00:18.554 --> 00:00:21.678
+In about two minutes: what it sees, how
+good it
+
+6
+00:00:21.678 --> 00:00:24.869
+really is, and how to try it yourself, for
+free.
+
+7
+00:00:26.000 --> 00:00:30.864
+It is a picture classifier. The model only
+watches and classifies.
+
+8
+00:00:31.114 --> 00:00:33.913
+Each game picture is shrunk to one hundred
+
+9
+00:00:33.913 --> 00:00:37.045
+and ninety-two by one hundred and eight
+pixels.
+
+10
+00:00:37.295 --> 00:00:40.367
+A small MobileNetV3 network looks at it.
+
+11
+00:00:40.617 --> 00:00:45.008
+And it gives one answer: stormkeep,
+solarium, glowplant,
+
+12
+00:00:45.008 --> 00:00:49.555
+afterslime, or catharsis. The scores
+always add up to one.
+
+13
+00:00:51.000 --> 00:00:52.472
+So, how good is it?
+
+14
+00:00:52.722 --> 00:00:58.822
+On held-out test pictures it scores zero
+point six four macro F1, on a scale
+
+15
+00:00:58.822 --> 00:01:05.565
+from zero to one. Always guessing the most
+common answer scores zero point one four.
+
+16
+00:01:05.815 --> 00:01:13.671
+The model card's fresh test, on levels it
+never saw, says:
+
+17
+00:01:13.671 --> 00:01:22.881
+316/494 right (64%) on 5 new matches,
+macro-F1 0.63 (guessing 0.07).
+
+18
+00:01:23.131 --> 00:01:29.169
+Macro F1 is not accuracy, and it is not
+the confidence you see on screen.
+
+19
+00:01:31.000 --> 00:01:34.840
+Here it is right. It says catharsis, and
+the game agrees.
+
+20
+00:01:35.090 --> 00:01:40.594
+Here it is ninety-six percent sure it sees
+stormkeep, but the game says catharsis.
+
+21
+00:01:40.844 --> 00:01:45.260
+Confidence is how sure the model is, not
+how often it is right.
+
+22
+00:01:47.000 --> 00:01:48.195
+Back to the game.
+
+23
+00:01:48.445 --> 00:01:53.711
+In this one-minute recording it matched
+the game on one thousand two hundred and
+
+24
+00:01:53.711 --> 00:01:59.175
+thirty-seven of one thousand eight hundred
+scored frames, about sixty-nine percent.
+
+25
+00:01:59.425 --> 00:02:03.217
+Thirty frames a second are almost the same
+picture, so
+
+26
+00:02:03.217 --> 00:02:07.361
+that is not a test score. The fair score
+is the fresh test.
+
+27
+00:02:09.000 --> 00:02:15.592
+To try it, open BOT-MMORPG-AI, go to
+ModelHub, and choose Download models.
+
+28
+00:02:15.842 --> 00:02:18.061
+Pick Xonotic, and press Download.
+
+29
+00:02:18.311 --> 00:02:22.279
+Then press Try it, and give it a
+screenshot it has never seen.
+
+30
+00:02:22.529 --> 00:02:27.073
+It answers in a moment, and everything
+runs on your own computer.
+
+31
+00:02:28.000 --> 00:02:34.037
+BOT-MMORPG-AI is free and open source, and
+the links are in the description.
+
+32
+00:02:34.287 --> 00:02:35.738
+Thanks for watching.

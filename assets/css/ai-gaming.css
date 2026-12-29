@@ -1,120 +1,68 @@
-/* AI Gaming Lab (Option B): mobile first, in the site's own look (white page, Raleway text,
-   Montserrat headings, mint accent), inside the site's own header and footer. */
-.agl {
-  --ink: #2b2f33;        /* headings */
-  --text: #494e52;       /* the site's body text colour */
-  --muted: #5f656b;
-  --line: #e6e9ec;
-  --soft: #f7f9fa;
-  --mint: #06d6a0;       /* the site's link colour, used for accents and the button */
-  --mint-ink: #047a5c;   /* darker mint for small text links (readable contrast on white) */
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 8px 18px 64px;
-  color: var(--text);
-  font-family: Raleway, -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+/* AI Gaming Lab: a dark stage that continues the site's top bar, then the site's own white page, mint accent.
+   Everything is under .agl, so no other page changes. */
+#main.agl { max-width:none; width:100%; margin:0; padding:0; animation:none; }
+.agl { --ink:#24292c; --text:#494e52; --line:#e3e7e9; --mint:#06d6a0; --deep:#04785b; --dark:#1a1a1a; --panel:#26292b;
+  color:var(--text); font:17px/1.6 Raleway,-apple-system,"Segoe UI",sans-serif; font-feature-settings:"lnum"; overflow-x:clip; }
+.agl *, .agl *::before { box-sizing:border-box; min-width:0; }
+.agl :is(h1,h2,h3,p,ul,ol,li,dl,dt,dd) { margin:0; padding:0; font-size:inherit; line-height:inherit; }
+.agl :is(ul,ol) { list-style:none; }
+.agl :is(h1,h2,h3) { font-family:Montserrat,-apple-system,"Segoe UI",sans-serif; font-weight:600; line-height:1.15; color:var(--ink); text-wrap:balance; }
+.agl a { color:var(--deep); } .agl :is(img,video) { display:block; max-width:100%; }
+.agl button { font:inherit; color:inherit; cursor:pointer; }
+.agl :focus-visible { outline:3px solid var(--mint); outline-offset:3px; border-radius:4px; }
+.agl [hidden] { display:none !important; }
+.agl-in { max-width:1240px; margin:auto; padding-inline:max(16px,3vw); }
+
+/* The stage */
+.agl-stage { background:var(--dark); color:#cfd5d8; padding-block:26px 48px; }
+.agl .agl-stage :is(h1,h2) { color:#fff; } .agl .agl-stage h1 { font-size:clamp(32px,4.4vw,46px); }
+.agl .agl-lead { margin-top:8px; font-size:19px; max-width:56ch; }
+.agl-show { display:grid; margin-top:24px; background:var(--panel); border-radius:14px; overflow:hidden; scroll-margin-top:12px; }
+.agl-screen { position:relative; aspect-ratio:16/9; background:#000; }
+.agl-screen video { width:100%; height:100%; object-fit:cover; } .agl-screen video[controls] { object-fit:contain; }
+.agl-play { position:absolute; inset:0; border:0; padding:0; background:none; display:grid; place-items:center; }
+.agl-play span { display:flex; align-items:center; gap:12px; min-height:60px; padding:0 26px 0 20px; border-radius:99px; background:var(--mint); color:#04352a; font-size:19px; box-shadow:0 6px 24px #0008; }
+.agl-play:hover span { background:#2ce6b6; }
+.agl-about { padding:22px; display:flex; flex-direction:column; gap:14px; }
+.agl .agl-about h2 { font-size:clamp(23px,2.3vw,29px); } .agl .agl-what { font-size:16px; }
+.agl .agl-kind { color:#5ee9c5; font-weight:600; font-size:15px; }
+.agl-bars { display:grid; gap:10px; }
+.agl .agl-bars dt { display:flex; justify-content:space-between; gap:12px; font-size:15px; font-weight:400; } .agl-bars dt b { color:#fff; font:700 17px Montserrat,sans-serif; white-space:nowrap; }
+.agl .agl-bars dd { height:9px; margin-top:4px; border-radius:9px; background:#3c4144; overflow:hidden; } .agl-bars i { display:block; height:100%; border-radius:9px; background:#8b9499; } .agl-bars .agl-me i { background:var(--mint); }
+.agl .agl-catch { font-size:15px; border-top:1px solid #41474a; padding-top:12px; } .agl-catch b { color:#fff; }
+.agl-go { display:flex; flex-wrap:wrap; gap:4px 22px; } .agl .agl-go a { color:#5ee9c5; font-weight:600; min-height:44px; display:inline-flex; align-items:center; }
+.agl-pick { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin:34px 0 14px; } .agl .agl-pick h2 { font-size:24px; }
+.agl-tabs { display:flex; flex-wrap:wrap; gap:6px; } .agl .agl-tabs button { min-height:44px; padding:0 15px; border:1px solid #4a5053; border-radius:99px; background:none; color:#dfe4e6; font-weight:600; font-size:15px; } .agl .agl-tabs [aria-pressed=true] { background:#fff; color:var(--ink); border-color:#fff; }
+.agl-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; }
+.agl .agl-tile { display:block; color:inherit; text-decoration:none; }
+.agl-thumb { display:block; position:relative; border-radius:9px; overflow:hidden; outline:3px solid transparent; transition:outline-color .15s; }
+.agl-thumb img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.agl-tile:hover .agl-thumb { outline-color:#9aa3a7; } .agl-tile[aria-pressed=true] .agl-thumb { outline-color:var(--mint); }
+.agl-thumb em { position:absolute; right:6px; bottom:6px; padding:1px 7px; border-radius:5px; background:#000c; color:#fff; font-style:normal; font-size:13px; font-weight:600; line-height:1.5; }
+.agl-tile strong { display:block; margin-top:9px; color:#fff; font:600 15px/1.3 Montserrat,sans-serif; }
+.agl-tile small { display:block; margin-top:3px; font-size:14px; line-height:1.35; color:#b4bcc0; } .agl-tile[aria-pressed=true] small { color:#5ee9c5; }
+.agl .agl-moreline { margin-top:26px; text-align:center; } .agl .agl-moreline a { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border:1px solid #6b7276; border-radius:9px; color:#fff; font-weight:600; text-decoration:none; } .agl .agl-moreline a:hover { border-color:var(--mint); }
+
+/* The page */
+.agl-band { padding-block:clamp(40px,5vw,68px); } .agl .agl-band h2 { font-size:clamp(26px,3vw,34px); }
+.agl .agl-sub { margin-top:8px; max-width:60ch; } .agl-tint { background:#f1f5f4; }
+.agl-rules, .agl-posts { display:grid; gap:24px; margin-top:26px !important; }
+.agl .agl-rules li { border-top:2px solid var(--ink); padding-top:14px; } .agl .agl-rules h3 { font-size:19px; margin-bottom:5px; }
+.agl .agl-posts a { color:inherit; text-decoration:none; } .agl-posts img { width:100%; height:auto; aspect-ratio:100/42; object-fit:cover; border-radius:9px; }
+.agl .agl-posts h3 { font-size:18px; margin-top:12px; line-height:1.3; } .agl .agl-posts a:hover h3 { color:var(--deep); text-decoration:underline; } .agl .agl-posts p { font-size:15px; margin-top:5px; }
+.agl-two { display:grid; gap:36px 56px; } .agl .agl-steps { display:grid; gap:12px; margin:18px 0 22px; } .agl-steps b { color:var(--ink); }
+.agl details { border-bottom:1px solid var(--line); padding:4px 0; } .agl h2 + details { margin-top:14px; }
+.agl summary { min-height:44px; display:flex; align-items:center; gap:10px; cursor:pointer; font:600 17px Montserrat,sans-serif; color:var(--ink); } .agl summary::before { content:"+"; font-size:22px; color:var(--deep); width:16px; } .agl [open] > summary::before { content:"\2013"; }
+.agl details p { padding:0 0 14px 26px; font-size:16px; }
+.agl .agl-button { display:inline-flex; align-items:center; min-height:52px; padding:0 24px; border-radius:9px; background:var(--mint); color:#04352a; font-weight:700; text-decoration:none; } .agl .agl-button:hover { background:#2ce6b6; }
+.agl-door { background:var(--dark); color:#cfd5d8; } .agl-door .agl-in { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:22px; } .agl .agl-door h2 { color:#fff; } .agl .agl-door p { margin-top:8px; max-width:56ch; }
+.layout--ai-gaming .page__footer { margin-top:0; }
+
+@media (max-width:899px) { .agl-show { margin-inline:calc(-1*max(16px,3vw)); border-radius:0; } }
+@media (min-width:640px) { .agl-rules, .agl-posts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:900px) {
+  .agl-show { grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); } .agl-about { padding:22px 28px; justify-content:center; }
+  .agl-screen { aspect-ratio:auto; } .agl-screen::before { content:""; display:block; padding-top:56.25%; } .agl-screen video { position:absolute; inset:0; }
+  .agl-tiles { grid-template-columns:repeat(5,minmax(0,1fr)); } .agl-rules, .agl-posts { grid-template-columns:repeat(4,minmax(0,1fr)); } .agl-two { grid-template-columns:1fr 1fr; }
 }
-.agl :is(h1, h2, h3, p, ul, ol, li, dl, dd) { margin: 0; padding: 0; }
-.agl :is(h1, h2, h3) { color: var(--ink); font-family: Montserrat, -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", sans-serif; line-height: 1.2; letter-spacing: -.01em; }
-.agl h1 { font-size: clamp(32px, 7vw, 46px); margin: 6px 0 12px; }
-.agl h2 { font-size: clamp(24px, 4.5vw, 30px); margin-bottom: 6px; }
-.agl h3 { font-size: 18px; }
-.agl a { color: var(--mint-ink); }
-.agl :is(a, button, summary):focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
-.agl section { margin-top: 48px; scroll-margin-top: 16px; }
-.agl-kicker, .agl-meta { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mint-ink); }
-.agl-sub { color: var(--muted); font-size: 16px; }
-.agl-lead { font-size: clamp(18px, 2.6vw, 21px); max-width: 60ch; }
-
-/* Section links: one row that scrolls sideways on a phone; every link is a 44px touch target. */
-.agl-nav { display: flex; gap: 8px; overflow-x: auto; margin: 22px -18px 0; padding: 4px 18px 8px; scrollbar-width: none; }
-.agl-nav::-webkit-scrollbar { display: none; }
-.agl-nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; background: #fff; }
-.agl-nav a:hover { border-color: var(--mint); }
-
-/* Featured video: a dark panel, the one "game" moment on the page */
-.agl-featured { display: grid; margin-top: 32px; border-radius: 16px; overflow: hidden; background: #111827; color: #cbd5e1; }
-.agl-player { background: #000; }
-.agl-player video { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
-.agl-featured-text { padding: 22px 22px 24px; }
-.agl-featured .agl-kicker { color: #34e0b4; }
-.agl-featured h2 { color: #fff; margin-top: 6px; font-size: clamp(22px, 3.4vw, 26px); }
-.agl-featured-text > p { margin-top: 10px; }
-.agl-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px !important; }
-.agl-facts div { padding: 10px 12px; border-radius: 10px; background: #1f2937; }
-.agl-facts dt { color: #fff; font: 700 21px/1.1 Montserrat, sans-serif; }
-.agl-facts dd { margin-top: 4px !important; color: #cbd5e1; font-size: 13px; line-height: 1.35; }
-.agl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px !important; }
-.agl-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.agl-featured .agl-links a:not(.agl-button) { color: #6ee7c8; }
-.agl .agl-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; background: var(--mint); color: #05352a; font-weight: 700; text-decoration: none; }
-.agl .agl-button:hover { background: #05c08f; }
-
-/* Start here: players or model builders */
-.agl-switch { display: inline-flex; gap: 4px; margin: 10px 0 16px; padding: 4px; border-radius: 10px; background: #f0f2f4; }
-.agl-switch button, .agl-chips button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); }
-.agl-switch button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.agl-view[hidden] { display: none; }
-.agl-view > p { max-width: 70ch; }
-.agl-view details { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-top: 10px; }
-.agl-view details:first-child { margin-top: 0; }
-.agl-view summary { cursor: pointer; min-height: 28px; color: var(--ink); font: 600 17px/1.4 Montserrat, sans-serif; }
-.agl-view details p { margin-top: 8px; color: var(--text); font-size: 16px; }
-
-/* My featured experiments: 1 column on a phone, 2 on a tablet, 4 on a desktop with two wide cards */
-.agl-exp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
-.agl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.agl-chips button { border: 1px solid #dde1e5; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; }
-.agl-chips button[aria-pressed="true"] { border-color: var(--mint); background: var(--mint); color: #05352a; }
-.agl-grid { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px !important; }
-.agl-card[hidden] { display: none; }
-.agl-card a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
-.agl-card a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
-.agl-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); }
-.agl-card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
-.agl-card .agl-meta { font-size: 12px; }
-.agl-card strong { color: var(--ink); font: 600 17px/1.3 Montserrat, sans-serif; }
-.agl-score { margin-top: 6px; color: var(--muted); font-size: 14px; }
-.agl-score b { margin-right: 6px; color: #111; font: 700 26px/1 Montserrat, sans-serif; }
-.agl-base { color: var(--muted); font-size: 13px; }
-
-/* The way to the full Game Library */
-.agl-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 18px; margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; }
-.agl-more > div { flex: 1 1 300px; min-width: 0; }
-.agl-more p { margin-top: 4px; color: var(--muted); font-size: 16px; }
-.agl-pages { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.agl-pages span { margin-right: 4px; color: var(--muted); font-size: 14px; }
-.agl-pages a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid #dde1e5; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
-.agl-pages a:hover { border-color: var(--mint); }
-
-/* How we test: numbered rules */
-.agl-method ol { list-style: none; counter-reset: rule; display: grid; gap: 10px; margin-top: 14px !important; }
-.agl-method li { counter-increment: rule; position: relative; padding: 12px 14px 12px 50px; border-radius: 12px; background: var(--soft); font-size: 16px; }
-.agl-method li::before { content: counter(rule); position: absolute; left: 14px; top: 13px; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: #05352a; font: 700 13px/24px Montserrat, sans-serif; text-align: center; }
-.agl-method strong { color: var(--ink); }
-
-/* Try it yourself */
-.agl-try { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 24px; border-radius: 14px; background: var(--soft); }
-.agl-try > div { flex: 1 1 360px; }
-.agl-try p { margin-top: 6px; }
-.agl-try .agl-links { margin-top: 0 !important; }
-
-@media (min-width: 720px) {
-  .agl { padding: 16px 24px 80px; }
-  .agl-nav { margin: 22px 0 0; padding: 4px 0 8px; overflow: visible; flex-wrap: wrap; }
-  .agl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .agl-grid:not(.agl-filtered) .agl-wide { grid-column: span 2; }
-  .agl-method ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 960px) {
-  .agl-featured { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
-  .agl-featured-text { padding: 26px 28px; align-self: center; }
-  .agl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .agl-method ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .agl-card a { transition: none; }
-  .agl-card a:hover { transform: none; }
-}
+@media (prefers-reduced-motion:reduce) { .agl * { transition:none !important; } }

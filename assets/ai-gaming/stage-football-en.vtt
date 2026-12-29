@@ -1,0 +1,194 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+A neural network is playing football, in
+yellow. It was two nil up.
+
+2
+00:00:04.730 --> 00:00:08.954
+Now it's two all, and the match is almost
+over. Can it still win?
+
+3
+00:00:10.000 --> 00:00:13.456
+Google Research Football. Can AI Play
+This?
+
+4
+00:00:13.706 --> 00:00:17.845
+Nobody touches the controls. The network
+picks every move.
+
+5
+00:00:19.000 --> 00:00:21.820
+Ten times a second, the network gets a
+list of
+
+6
+00:00:21.820 --> 00:00:24.824
+numbers. Where are the players? Where's
+the ball?
+
+7
+00:00:25.074 --> 00:00:29.170
+Then it picks one of nineteen moves, like
+run, pass or shoot.
+
+8
+00:00:29.420 --> 00:00:33.943
+It controls the player near the ball. The
+game moves the other ten.
+
+9
+00:00:35.000 --> 00:00:37.240
+Before training, it knows nothing.
+
+10
+00:00:37.490 --> 00:00:41.778
+In this practice match, the other team had
+the ball most of the time.
+
+11
+00:00:42.028 --> 00:00:44.652
+It lost one nil. By an own goal.
+
+12
+00:00:46.000 --> 00:00:50.331
+So first, it copies a teacher. That's a
+player we wrote by hand.
+
+13
+00:00:50.581 --> 00:00:54.229
+It learned from a hundred and twenty of
+the teacher's matches.
+
+14
+00:00:54.479 --> 00:00:59.065
+But copying wasn't enough. Same practice
+match, and it lost three nil.
+
+15
+00:01:00.000 --> 00:01:04.203
+One small mistake, and it was somewhere
+the teacher had never been.
+
+16
+00:01:04.453 --> 00:01:08.591
+So now the network plays, and the teacher
+says what it would have done.
+
+17
+00:01:08.841 --> 00:01:12.617
+After four rounds of that, it won the same
+match two nil.
+
+18
+00:01:14.000 --> 00:01:16.688
+Here's what that did in ten practice
+matches.
+
+19
+00:01:16.938 --> 00:01:20.212
+After copying, it won two. After one round
+of
+
+20
+00:01:20.212 --> 00:01:23.487
+corrections, five. After three rounds,
+seven.
+
+21
+00:01:25.000 --> 00:01:28.797
+Now the real test. New matches, and the
+hard level.
+
+22
+00:01:29.047 --> 00:01:31.586
+It runs at the goal, and it's one nil.
+
+23
+00:01:33.000 --> 00:01:36.776
+After the break, it attacks again, and
+finds a way through.
+
+24
+00:01:37.026 --> 00:01:38.839
+Two nil. This looks easy.
+
+25
+00:01:40.000 --> 00:01:43.691
+But the other team doesn't give up, and
+now it's their turn.
+
+26
+00:01:43.941 --> 00:01:44.965
+Two to one.
+
+27
+00:01:47.000 --> 00:01:50.627
+Then, about ten minutes before the end,
+they do it again.
+
+28
+00:01:50.877 --> 00:01:51.858
+Two all.
+
+29
+00:01:53.000 --> 00:01:55.892
+The match is almost over. Both teams want
+
+30
+00:01:55.892 --> 00:01:58.995
+the winner. Yellow goes for one last
+attack.
+
+31
+00:01:59.245 --> 00:02:01.186
+And it scores! Three to two.
+
+32
+00:02:03.000 --> 00:02:07.629
+The network won. That was one of sixty
+test matches, each played once.
+
+33
+00:02:07.879 --> 00:02:10.546
+On easy, it won nineteen of twenty.
+
+34
+00:02:10.796 --> 00:02:12.481
+On medium, fourteen.
+
+35
+00:02:12.731 --> 00:02:14.417
+And on hard, ten.
+
+36
+00:02:16.000 --> 00:02:20.309
+It also lost some. This one ended three to
+two for the other team.
+
+37
+00:02:20.559 --> 00:02:23.973
+And it isn't better than its teacher. It's
+about as good.
+
+38
+00:02:24.223 --> 00:02:28.020
+It gets the positions as numbers. It
+doesn't look at the picture.
+
+39
+00:02:29.000 --> 00:02:32.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+40
+00:02:32.677 --> 00:02:36.275
+source, and the links are in the
+description.
+
+41
+00:02:36.525 --> 00:02:37.975
+Thanks for watching.
