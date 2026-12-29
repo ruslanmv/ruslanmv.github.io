@@ -1,8 +1,9 @@
-/* AI Gaming Lab: mobile first, in the site's own look (white page, Raleway text, Montserrat headings, mint accent). */
+/* AI Gaming Lab (Option B): mobile first, in the site's own look (white page, Raleway text,
+   Montserrat headings, mint accent), inside the site's own header and footer. */
 .agl {
   --ink: #2b2f33;        /* headings */
   --text: #494e52;       /* the site's body text colour */
-  --muted: #6b7178;
+  --muted: #5f656b;
   --line: #e6e9ec;
   --soft: #f7f9fa;
   --mint: #06d6a0;       /* the site's link colour, used for accents and the button */
@@ -15,17 +16,16 @@
   font-size: 17px;
   line-height: 1.6;
 }
-.agl :is(h1, h2, h3, p, ul, ol, li, dl, dd, figure) { margin: 0; padding: 0; }
+.agl :is(h1, h2, h3, p, ul, ol, li, dl, dd) { margin: 0; padding: 0; }
 .agl :is(h1, h2, h3) { color: var(--ink); font-family: Montserrat, -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", sans-serif; line-height: 1.2; letter-spacing: -.01em; }
 .agl h1 { font-size: clamp(32px, 7vw, 46px); margin: 6px 0 12px; }
 .agl h2 { font-size: clamp(24px, 4.5vw, 30px); margin-bottom: 6px; }
-.agl h3 { font-size: 19px; margin: 4px 0 6px; }
+.agl h3 { font-size: 18px; }
 .agl a { color: var(--mint-ink); }
-.agl a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+.agl :is(a, button, summary):focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
 .agl section { margin-top: 48px; scroll-margin-top: 16px; }
-.agl-kicker, .agl-meta { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
-.agl-kicker { text-transform: uppercase; color: var(--mint-ink); }
-.agl-sub { color: var(--muted); font-size: 16px; margin-bottom: 18px !important; }
+.agl-kicker, .agl-meta { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mint-ink); }
+.agl-sub { color: var(--muted); font-size: 16px; }
 .agl-lead { font-size: clamp(18px, 2.6vw, 21px); max-width: 60ch; }
 
 /* Section links: one row that scrolls sideways on a phone; every link is a 44px touch target. */
@@ -34,70 +34,87 @@
 .agl-nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; background: #fff; }
 .agl-nav a:hover { border-color: var(--mint); }
 
-/* Featured video */
-.agl-featured { display: grid; gap: 20px; margin-top: 32px; }
-.agl-player { border-radius: 12px; overflow: hidden; background: #000; }
-.agl-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-.agl-featured-text > p { margin-top: 8px; }
-.agl-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px !important; }
-.agl-facts div { padding: 12px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
-.agl-facts dt { color: var(--ink); font: 700 22px/1.1 Montserrat, sans-serif; }
-.agl-facts dd { margin-top: 4px !important; color: var(--muted); font-size: 13px; line-height: 1.35; }
-.agl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px !important; }
+/* Featured video: a dark panel, the one "game" moment on the page */
+.agl-featured { display: grid; margin-top: 32px; border-radius: 16px; overflow: hidden; background: #111827; color: #cbd5e1; }
+.agl-player { background: #000; }
+.agl-player video { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.agl-featured-text { padding: 22px 22px 24px; }
+.agl-featured .agl-kicker { color: #34e0b4; }
+.agl-featured h2 { color: #fff; margin-top: 6px; font-size: clamp(22px, 3.4vw, 26px); }
+.agl-featured-text > p { margin-top: 10px; }
+.agl-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px !important; }
+.agl-facts div { padding: 10px 12px; border-radius: 10px; background: #1f2937; }
+.agl-facts dt { color: #fff; font: 700 21px/1.1 Montserrat, sans-serif; }
+.agl-facts dd { margin-top: 4px !important; color: #cbd5e1; font-size: 13px; line-height: 1.35; }
+.agl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px !important; }
 .agl-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.agl .agl-button { padding: 0 20px; border-radius: 8px; background: var(--mint); color: #05352a; text-decoration: none; }
+.agl-featured .agl-links a:not(.agl-button) { color: #6ee7c8; }
+.agl .agl-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; background: var(--mint); color: #05352a; font-weight: 700; text-decoration: none; }
 .agl .agl-button:hover { background: #05c08f; }
 
-/* Write-ups: picture on top on a phone, picture on the left on a wide screen */
-.agl-posts { display: grid; gap: 16px; }
-.agl-post { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: inherit !important; text-decoration: none; background: #fff; }
-.agl-post:hover { border-color: var(--mint); }
-.agl-post img { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 300; object-fit: cover; object-position: center top; } /* the teaser's art sits in its top part */
-.agl-post > div { padding: 16px 18px 18px; }
-.agl-post p:not(.agl-meta) { font-size: 16px; }
-.agl-go { display: inline-block; margin-top: 10px; color: var(--mint-ink); font-weight: 700; font-size: 15px; }
+/* Start here: players or model builders */
+.agl-switch { display: inline-flex; gap: 4px; margin: 10px 0 16px; padding: 4px; border-radius: 10px; background: #f0f2f4; }
+.agl-switch button, .agl-chips button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); }
+.agl-switch button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.agl-view[hidden] { display: none; }
+.agl-view > p { max-width: 70ch; }
+.agl-view details { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-top: 10px; }
+.agl-view details:first-child { margin-top: 0; }
+.agl-view summary { cursor: pointer; min-height: 28px; color: var(--ink); font: 600 17px/1.4 Montserrat, sans-serif; }
+.agl-view details p { margin-top: 8px; color: var(--text); font-size: 16px; }
 
-/* Video cards */
-.agl-videos { list-style: none; display: grid; gap: 16px; }
-.agl-video { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
-.agl-video:hover { border-color: var(--mint); }
-.agl-video-main { display: flex; flex-direction: column; gap: 4px; flex: 1; padding-bottom: 14px; color: inherit !important; text-decoration: none; }
-.agl-thumb { position: relative; display: block; }
-.agl-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); }
-.agl-dur { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 4px; background: rgba(0, 0, 0, .78); color: #fff; font-size: 12px; font-weight: 700; }
-.agl-video .agl-meta { margin-top: 10px; }
-.agl-video-main > :not(.agl-thumb) { padding: 0 16px; }
-.agl-video strong { color: var(--ink); font-family: Montserrat, sans-serif; font-size: 17px; line-height: 1.3; }
-.agl-result { color: var(--text); font-size: 15px; line-height: 1.45; }
-.agl-card-link { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; text-decoration: none; }
+/* My featured experiments: 1 column on a phone, 2 on a tablet, 4 on a desktop with two wide cards */
+.agl-exp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.agl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.agl-chips button { border: 1px solid #dde1e5; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; }
+.agl-chips button[aria-pressed="true"] { border-color: var(--mint); background: var(--mint); color: #05352a; }
+.agl-grid { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px !important; }
+.agl-card[hidden] { display: none; }
+.agl-card a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.agl-card a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+.agl-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); }
+.agl-card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
+.agl-card .agl-meta { font-size: 12px; }
+.agl-card strong { color: var(--ink); font: 600 17px/1.3 Montserrat, sans-serif; }
+.agl-score { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.agl-score b { margin-right: 6px; color: #111; font: 700 26px/1 Montserrat, sans-serif; }
+.agl-base { color: var(--muted); font-size: 13px; }
 
-/* How we test, open questions, try it */
-.agl-method ol { list-style: none; counter-reset: rule; display: grid; gap: 10px; margin-bottom: 16px !important; }
-.agl-method li { counter-increment: rule; position: relative; padding: 12px 14px 12px 48px; border-radius: 10px; background: var(--soft); font-size: 16px; }
-.agl-method li::before { content: counter(rule); position: absolute; left: 14px; top: 11px; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: #05352a; font: 700 13px/24px Montserrat, sans-serif; text-align: center; }
+/* The way to the full Game Library */
+.agl-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 18px; margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; }
+.agl-more > div { flex: 1 1 300px; min-width: 0; }
+.agl-more p { margin-top: 4px; color: var(--muted); font-size: 16px; }
+.agl-pages { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.agl-pages span { margin-right: 4px; color: var(--muted); font-size: 14px; }
+.agl-pages a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid #dde1e5; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.agl-pages a:hover { border-color: var(--mint); }
+
+/* How we test: numbered rules */
+.agl-method ol { list-style: none; counter-reset: rule; display: grid; gap: 10px; margin-top: 14px !important; }
+.agl-method li { counter-increment: rule; position: relative; padding: 12px 14px 12px 50px; border-radius: 12px; background: var(--soft); font-size: 16px; }
+.agl-method li::before { content: counter(rule); position: absolute; left: 14px; top: 13px; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: #05352a; font: 700 13px/24px Montserrat, sans-serif; text-align: center; }
 .agl-method strong { color: var(--ink); }
-.agl-next details { border: 1px solid var(--line); border-radius: 12px; }
-.agl-next summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; font-weight: 700; color: var(--ink); }
-.agl-next ul { list-style: none; padding: 0 16px 8px; }
-.agl-next li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.agl-next li strong { display: block; color: var(--ink); font-size: 14px; }
-.agl-try { padding: 24px 20px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
-.agl-try > p:not(.agl-links) { margin-top: 6px; max-width: 62ch; }
 
-/* Wider screens */
-@media (min-width: 640px) {
-  .agl { padding: 16px 28px 80px; }
-  .agl-nav { margin: 24px 0 0; padding: 4px 0 8px; flex-wrap: wrap; overflow: visible; }
-  .agl-videos { grid-template-columns: repeat(2, 1fr); }
-  .agl-method ol { grid-template-columns: repeat(2, 1fr); }
+/* Try it yourself */
+.agl-try { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 24px; border-radius: 14px; background: var(--soft); }
+.agl-try > div { flex: 1 1 360px; }
+.agl-try p { margin-top: 6px; }
+.agl-try .agl-links { margin-top: 0 !important; }
+
+@media (min-width: 720px) {
+  .agl { padding: 16px 24px 80px; }
+  .agl-nav { margin: 22px 0 0; padding: 4px 0 8px; overflow: visible; flex-wrap: wrap; }
+  .agl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agl-grid:not(.agl-filtered) .agl-wide { grid-column: span 2; }
+  .agl-method ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 900px) {
-  .agl section { margin-top: 64px; }
-  .agl-featured { grid-template-columns: 1.4fr 1fr; align-items: center; gap: 32px; }
-  .agl-posts { grid-template-columns: repeat(2, 1fr); }
-  .agl-videos { grid-template-columns: repeat(3, 1fr); }
-  .agl-method ol { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 960px) {
+  .agl-featured { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  .agl-featured-text { padding: 26px 28px; align-self: center; }
+  .agl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .agl-method ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .agl-nav a, .agl-post, .agl-video, .agl .agl-button { transition: border-color .15s, background-color .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .agl-card a { transition: none; }
+  .agl-card a:hover { transform: none; }
 }
