@@ -7,7 +7,7 @@ layout: default
   one button at the end. Data: _pages/ai-gaming.md. Without JavaScript the cards are plain links to the videos.
 {% endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/ai-gaming.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% assign games = page.featured | slice: 0, 10 %}{% assign g = games[0] %}
+{% assign games = page.featured | slice: 0, 20 %}{% assign g = games[0] %}
 <main class="agl" id="main">
   <section class="agl-stage"><div class="agl-in">
     <h1>{{ page.title }}</h1>
@@ -36,12 +36,18 @@ layout: default
     <div class="agl-pick" id="experiments"><h2>Pick a game</h2>
       <div class="agl-tabs" role="group" aria-label="Filter games">{% for f in page.filters %}<button type="button" data-filter="{{ f.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ f.label | escape }}</button>{% endfor %}</div>
     </div>
-    <ul class="agl-tiles">
+    <div class="agl-slider">
+    <ul class="agl-tiles" id="agl-tiles">
       {% for e in games %}<li data-kind="{{ e.kind }}"><a class="agl-tile" role="button" href="{{ page.video_base }}{{ e.folder }}/tutorial-16x9.mp4" data-id="{{ e.id }}" data-game="{{ e.game | escape }}" data-length="{{ e.length }}" data-poster="{{ '/assets/images/ai-gaming/stage/' | append: e.id | append: '.jpg' | relative_url }}" data-captions="{{ '/assets/ai-gaming/stage-' | append: e.id | append: '-en.vtt' | relative_url }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
         <span class="agl-thumb"><img src="{{ '/assets/images/ai-gaming/stage/' | append: e.id | append: '-s.jpg' | relative_url }}" width="480" height="270" loading="lazy" decoding="async" alt=""><em>{{ e.length }}</em></span>
         <strong>{{ e.title | escape }}</strong><small>{{ e.game | escape }} · {{ e.score | escape }}</small></a></li>
       {% endfor %}
     </ul>
+    <div class="agl-pages" id="agl-pages" role="group" aria-label="More games" hidden>
+      <button type="button" class="agl-arrow agl-prev" aria-label="Previous games"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 2 11l9 9"/></svg></button>
+      <span class="agl-dots"></span><span class="agl-count" aria-live="polite"></span>
+      <button type="button" class="agl-arrow agl-next" aria-label="Next games"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 2 9 9-9 9"/></svg></button>
+    </div></div>
     <p class="agl-moreline"><a href="{{ page.library }}">More videos in the Game Library</a></p>
   </div></section>
 
@@ -73,7 +79,7 @@ layout: default
 (function () {
   var lab = document.querySelector('.agl'), video = document.getElementById('agl-video'), play = document.getElementById('agl-play');
   if (!lab || !video) return;
-  var tiles = [].slice.call(lab.querySelectorAll('.agl-tile')), current = 0;
+  var tiles = [].slice.call(lab.querySelectorAll('.agl-tile')), current = 0, PER = 10, page = 0, kind = 'all';
   function start() {                       /* always called from a click, so browsers allow the sound */
     video.muted = false; if (!video.volume) video.volume = 1;
     video.controls = true; play.hidden = true;
@@ -90,11 +96,47 @@ layout: default
     tiles.forEach(function (o, i) { o.setAttribute('aria-pressed', String(i === n)); });
     lab.querySelectorAll('.agl-about').forEach(function (a) { a.hidden = a.dataset.about !== t.dataset.id; });
   }
+  /* The slider: 10 games at a time, with arrows, dots, a swipe on phones, and the filters. */
+  var list = document.getElementById('agl-tiles'), nav = document.getElementById('agl-pages'), dots = nav.querySelector('.agl-dots'), count = nav.querySelector('.agl-count'), prev = nav.querySelector('.agl-prev'), next = nav.querySelector('.agl-next');
+  function chosen() { return tiles.filter(function (t) { return kind === 'all' || t.parentNode.dataset.kind === kind; }); }
+  function show(n, move) {
+    var set = chosen(), pages = Math.max(1, Math.ceil(set.length / PER)), from = page;
+    page = Math.max(0, Math.min(n, pages - 1));
+    tiles.forEach(function (t) { t.parentNode.hidden = true; });
+    set.slice(page * PER, page * PER + PER).forEach(function (t) { t.parentNode.hidden = false; });
+    nav.hidden = pages < 2; prev.disabled = page === 0; next.disabled = page === pages - 1;
+    count.textContent = 'Page ' + (page + 1) + ' of ' + pages;
+    dots.textContent = '';
+    for (var i = 0; i < pages; i++) (function (i) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Page ' + (i + 1));
+      if (i === page) d.setAttribute('aria-current', 'page');
+      d.addEventListener('click', function () { turn(i); }); dots.appendChild(d);
+    })(i);
+    list.classList.remove('agl-from-right', 'agl-from-left');
+    if (move && page !== from) { void list.offsetWidth; list.classList.add(page > from ? 'agl-from-right' : 'agl-from-left'); }
+  }
+  function turn(n) {
+    show(n, true);
+    var top = document.getElementById('experiments').getBoundingClientRect().top;
+    if (top < 0) window.scrollBy(0, top - 12);       /* phones: start the new page at its first game */
+  }
+  prev.addEventListener('click', function () { turn(page - 1); });
+  next.addEventListener('click', function () { turn(page + 1); });
+  var x0 = null, y0 = 0;
+  list.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  list.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) { if (dx < 0 ? !next.disabled : !prev.disabled) turn(page + (dx < 0 ? 1 : -1)); }
+  });
+  function reveal(n) {                               /* the slider follows the game in the player */
+    var at = chosen().indexOf(tiles[n]); if (at >= 0 && Math.floor(at / PER) !== page) show(Math.floor(at / PER), true);
+  }
   play.addEventListener('click', start);
   video.addEventListener('play', function () { play.hidden = true; video.controls = true; });
   video.addEventListener('ended', function () {
     if (document.fullscreenElement) return;
-    pick((current + 1) % tiles.length); play.querySelector('b').textContent = 'Next: ' + tiles[current].dataset.game;
+    pick((current + 1) % tiles.length); reveal(current); play.querySelector('b').textContent = 'Next: ' + tiles[current].dataset.game;
   });
   tiles.forEach(function (t, n) {
     t.addEventListener('click', function (e) {
@@ -108,9 +150,9 @@ layout: default
   var tabs = lab.querySelectorAll('.agl-tabs button');
   tabs.forEach(function (b) { b.addEventListener('click', function () {
     tabs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-    tiles.forEach(function (t) { var k = t.parentNode; k.hidden = b.dataset.filter !== 'all' && k.dataset.kind !== b.dataset.filter; });
+    kind = b.dataset.filter; show(0);
   }); });
-  function fromAddress() { tiles.forEach(function (t, n) { if ('#' + t.dataset.id === location.hash && n !== current) pick(n); }); }
-  window.addEventListener('hashchange', fromAddress); fromAddress();
+  function fromAddress() { tiles.forEach(function (t, n) { if ('#' + t.dataset.id === location.hash && n !== current) { pick(n); reveal(n); } }); }
+  show(0); window.addEventListener('hashchange', fromAddress); fromAddress();
 })();
 </script>

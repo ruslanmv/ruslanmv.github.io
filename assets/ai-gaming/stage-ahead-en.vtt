@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.675
+Here is a small AI watching SuperTuxKart,
+on a level it never trained on.
+
+2
+00:00:05.925 --> 00:00:10.405
+At the top: what it sees, how sure it is,
+and whether the game agrees.
+
+3
+00:00:10.655 --> 00:00:15.455
+Watch closely. Sometimes it is completely
+sure, and completely wrong.
+
+4
+00:00:17.000 --> 00:00:20.157
+SuperTuxKart: is a kart close ahead?.
+
+5
+00:00:20.407 --> 00:00:23.531
+In about two minutes: what it sees, how
+good it
+
+6
+00:00:23.531 --> 00:00:26.722
+really is, and how to try it yourself, for
+free.
+
+7
+00:00:28.000 --> 00:00:31.782
+It is a picture classifier. It does not
+play: the
+
+8
+00:00:31.782 --> 00:00:35.872
+game's own AI is driving, and the model
+only watches.
+
+9
+00:00:36.122 --> 00:00:39.169
+Each game picture is shrunk to two hundred
+and
+
+10
+00:00:39.169 --> 00:00:42.415
+twenty-four by one hundred and twenty-six
+pixels.
+
+11
+00:00:42.665 --> 00:00:45.737
+A small MobileNetV3 network looks at it.
+
+12
+00:00:45.987 --> 00:00:51.705
+And it gives one answer: kart close or
+clear. The scores always add up to one.
+
+13
+00:00:53.000 --> 00:00:54.472
+So, how good is it?
+
+14
+00:00:54.722 --> 00:00:58.827
+On held-out test pictures it scores zero
+point nine
+
+15
+00:00:58.827 --> 00:01:02.852
+zero macro F1, on a scale from zero to
+one. Always
+
+16
+00:01:02.852 --> 00:01:07.842
+guessing the most common answer scores
+zero point three seven.
+
+17
+00:01:08.092 --> 00:01:15.004
+The model card's fresh test, on levels it
+never saw, says: 72% on 6 new tracks.
+
+18
+00:01:15.254 --> 00:01:21.291
+Macro F1 is not accuracy, and it is not
+the confidence you see on screen.
+
+19
+00:01:23.000 --> 00:01:26.307
+Here it is right. It says clear, and the
+game agrees.
+
+20
+00:01:26.557 --> 00:01:31.506
+Here it is one hundred percent sure it
+sees kart close, but the game says clear.
+
+21
+00:01:31.756 --> 00:01:36.172
+Confidence is how sure the model is, not
+how often it is right.
+
+22
+00:01:36.422 --> 00:01:39.027
+And here the case is in between, so the
+
+23
+00:01:39.027 --> 00:01:42.033
+game's rule does not score this frame at
+all.
+
+24
+00:01:43.000 --> 00:01:44.259
+Back to the race.
+
+25
+00:01:44.509 --> 00:01:47.947
+In this one-minute recording it matched
+the game on
+
+26
+00:01:47.947 --> 00:01:51.251
+nine hundred and sixty-eight of one
+thousand five
+
+27
+00:01:51.251 --> 00:01:55.431
+hundred and sixty-four scored frames,
+about sixty-two percent.
+
+28
+00:01:55.681 --> 00:01:59.473
+Thirty frames a second are almost the same
+picture, so
+
+29
+00:01:59.473 --> 00:02:03.617
+that is not a test score. The fair score
+is the fresh test.
+
+30
+00:02:05.000 --> 00:02:11.592
+To try it, open BOT-MMORPG-AI, go to
+ModelHub, and choose Download models.
+
+31
+00:02:11.842 --> 00:02:14.551
+Pick SuperTuxKart, and press Download.
+
+32
+00:02:14.801 --> 00:02:18.769
+Then press Try it, and give it a
+screenshot it has never seen.
+
+33
+00:02:19.019 --> 00:02:23.563
+It answers in a moment, and everything
+runs on your own computer.
+
+34
+00:02:25.000 --> 00:02:31.037
+BOT-MMORPG-AI is free and open source, and
+the links are in the description.
+
+35
+00:02:31.287 --> 00:02:32.738
+Thanks for watching.

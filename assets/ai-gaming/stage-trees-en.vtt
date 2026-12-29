@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.688
+This AI has never seen this world.
+
+2
+00:00:02.938 --> 00:00:06.949
+It has empty hands, two minutes, and one
+job: get wood.
+
+3
+00:00:08.000 --> 00:00:10.432
+Luanti. Can AI Play This?
+
+4
+00:00:10.682 --> 00:00:14.074
+One small AI, and twenty brand-new worlds.
+
+5
+00:00:15.000 --> 00:00:20.909
+Luanti is a free block game. Every world
+is generated, so no two are the same.
+
+6
+00:00:21.159 --> 00:00:25.917
+But your first minute always is. Find a
+tree, punch it, grab the wood.
+
+7
+00:00:26.167 --> 00:00:29.068
+Four logs are enough for your first set of
+tools.
+
+8
+00:00:29.318 --> 00:00:34.929
+The AI gets no map and no cheats. Just the
+picture, a keyboard and a mouse.
+
+9
+00:00:36.000 --> 00:00:37.579
+First, it has to see.
+
+10
+00:00:37.829 --> 00:00:40.777
+It cuts the picture into small squares and
+
+11
+00:00:40.777 --> 00:00:44.357
+gives each one a name: wood, leaves,
+water, ground.
+
+12
+00:00:44.607 --> 00:00:47.423
+Then it guesses how far away the trees
+are.
+
+13
+00:00:47.673 --> 00:00:51.513
+It learned that from about four thousand
+pictures of other worlds.
+
+14
+00:00:53.000 --> 00:00:55.842
+The plan is simple, and I wrote it by
+hand.
+
+15
+00:00:55.842 --> 00:00:59.080
+Look around, walk to the closest tree, and
+punch.
+
+16
+00:00:59.330 --> 00:01:02.037
+It aims for the middle of a log and keeps
+
+17
+00:01:02.037 --> 00:01:04.877
+hitting until the wood lands in its
+pocket.
+
+18
+00:01:05.127 --> 00:01:09.308
+Then the next log. Then the next tree. No
+breaks, no complaints.
+
+19
+00:01:11.000 --> 00:01:13.453
+An early version wasn't that clever.
+
+20
+00:01:13.703 --> 00:01:19.037
+It spent its time punching a stone wall,
+with real wood standing right next to it.
+
+21
+00:01:19.287 --> 00:01:22.828
+So it got a new rule: if nothing cracks,
+walk away.
+
+22
+00:01:24.000 --> 00:01:27.883
+Then came the real test: twenty worlds it
+had never seen.
+
+23
+00:01:28.133 --> 00:01:32.143
+When a frame turns green, the AI has its
+four logs.
+
+24
+00:01:32.393 --> 00:01:37.300
+Most take less than half a minute. Some
+need longer. And two never get there.
+
+25
+00:01:37.550 --> 00:01:39.321
+Eighteen out of twenty.
+
+26
+00:01:41.000 --> 00:01:42.536
+So, is that any good?
+
+27
+00:01:42.786 --> 00:01:45.474
+The AI got its four logs in eighteen
+
+28
+00:01:45.474 --> 00:01:49.058
+worlds, and seventeen logs per world on
+average.
+
+29
+00:01:49.308 --> 00:01:54.044
+A simple player that just walks forward
+and punches managed it once.
+
+30
+00:01:54.294 --> 00:01:56.150
+Random keys? Never.
+
+31
+00:01:58.000 --> 00:01:59.621
+And the two it missed?
+
+32
+00:01:59.871 --> 00:02:03.053
+In one, it got lost in a desert. In the
+other,
+
+33
+00:02:03.053 --> 00:02:06.165
+it fell into a ravine and stayed in the
+dark.
+
+34
+00:02:06.415 --> 00:02:11.257
+It can't craft, build or fight. It chops
+trees. That's it, for now.
+
+35
+00:02:13.000 --> 00:02:16.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+36
+00:02:16.677 --> 00:02:20.275
+source, and the links are in the
+description.
+
+37
+00:02:20.525 --> 00:02:21.975
+Thanks for watching.

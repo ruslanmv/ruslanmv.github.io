@@ -1,0 +1,204 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.731
+Can AI Build a Profitable Bus Line?
+
+2
+00:00:02.981 --> 00:00:09.025
+This is a replay of a final-test map. Our
+AI runs this transport company by
+
+3
+00:00:09.025 --> 00:00:15.311
+itself, through the game's official AI
+interface: no mouse, no screen reading.
+
+4
+00:00:17.000 --> 00:00:19.965
+OpenTTD. Can AI Play This?
+
+5
+00:00:20.215 --> 00:00:25.058
+In about two minutes: the challenge, the
+honest result, and the game itself.
+
+6
+00:00:26.000 --> 00:00:29.278
+Our AI is a script that runs a transport
+
+7
+00:00:29.278 --> 00:00:33.211
+company through OpenTTD's official AI
+interface.
+
+8
+00:00:33.461 --> 00:00:39.285
+The goal: make money in three game years,
+with at most five buses between two towns.
+
+9
+00:00:39.535 --> 00:00:44.057
+The rules were written before the final
+test, and the script was frozen.
+
+10
+00:00:44.307 --> 00:00:47.785
+The final test: 10 new maps, each played
+once.
+
+11
+00:00:49.000 --> 00:00:50.493
+So, how did it do?
+
+12
+00:00:50.743 --> 00:00:56.119
+On 9 of the 10 new maps, our AI ended with
+more money than doing nothing.
+
+13
+00:00:56.369 --> 00:01:05.126
+On average it finished with 39,381 pounds
+after paying back the loan. A random
+
+14
+00:01:05.126 --> 00:01:14.332
+town pair finished at minus 4,716 pounds,
+and doing nothing at minus 6,709 pounds.
+
+15
+00:01:14.582 --> 00:01:16.075
+That is a clear pass.
+
+16
+00:01:17.000 --> 00:01:22.300
+Back to the game. It is January 1990. Our
+AI looks at all
+
+17
+00:01:22.300 --> 00:01:28.157
+the towns and picks two: Pleningway and
+Tenham, 68 tiles apart.
+
+18
+00:01:28.407 --> 00:01:32.464
+This is a replay of the same final-test
+map with the same
+
+19
+00:01:32.464 --> 00:01:36.663
+frozen script, and it builds the same
+route as in the test.
+
+20
+00:01:36.913 --> 00:01:43.121
+Its road planner lays 71 tiles of road,
+around water, houses and steep slopes.
+
+21
+00:01:43.371 --> 00:01:46.496
+Then two bus stops near the town centres,
+a
+
+22
+00:01:46.496 --> 00:01:49.985
+depot, and five buses: the most the rules
+allow.
+
+23
+00:01:50.235 --> 00:01:55.867
+Each one is a Foster Bus, the model the
+game offers in 1990.
+
+24
+00:01:56.117 --> 00:01:58.458
+The buses start carrying passengers
+
+25
+00:01:58.458 --> 00:02:01.535
+between the two towns. Every trip earns
+money.
+
+26
+00:02:01.785 --> 00:02:04.469
+We skip ahead with the game's own
+
+27
+00:02:04.469 --> 00:02:08.292
+fast-forward, and come back at the end of
+1992.
+
+28
+00:02:08.542 --> 00:02:13.946
+Three years later, the road and the buses
+are paid for. In
+
+29
+00:02:13.946 --> 00:02:19.443
+the test, this map ended with 63,555
+pounds after the loan.
+
+30
+00:02:19.693 --> 00:02:22.278
+That score is simple: the money in the
+
+31
+00:02:22.278 --> 00:02:25.475
+bank, minus the loan every company starts
+with.
+
+32
+00:02:25.725 --> 00:02:30.631
+On this replay the bank balance came
+within 1 percent of the test log.
+
+33
+00:02:30.881 --> 00:02:33.748
+While it was being built, on ten separate
+
+34
+00:02:33.748 --> 00:02:37.175
+design maps, it beat doing nothing on 10
+of them.
+
+35
+00:02:37.425 --> 00:02:41.814
+Not every map went this well. On one, a
+90-tile hilly road
+
+36
+00:02:41.814 --> 00:02:46.278
+ate the money, only 2 buses were bought,
+and it lost money.
+
+37
+00:02:52.000 --> 00:02:53.728
+What this does not show:
+
+38
+00:02:53.978 --> 00:02:56.442
+It is a hand-written planner, not a
+
+39
+00:02:56.442 --> 00:02:59.610
+learned model, and it has no rival
+companies.
+
+40
+00:02:59.860 --> 00:03:05.215
+Only buses, only three years, and one of
+the ten test maps lost money.
+
+41
+00:03:07.000 --> 00:03:10.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+42
+00:03:10.677 --> 00:03:14.275
+source, and the links are in the
+description.
+
+43
+00:03:14.525 --> 00:03:15.975
+Thanks for watching.

@@ -1,0 +1,164 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.523
+Our football AI plays in yellow. It goes
+two to one down.
+
+2
+00:00:04.773 --> 00:00:06.330
+Can it still win this?
+
+3
+00:00:08.000 --> 00:00:11.456
+Google Research Football. Can AI Play
+This?
+
+4
+00:00:11.706 --> 00:00:16.421
+This match is part of a real test, and
+nobody touches the controls.
+
+5
+00:00:18.000 --> 00:00:21.733
+This is a free football game, made for AI
+research.
+
+6
+00:00:21.983 --> 00:00:26.314
+Our AI controls one player at a time, the
+one near the ball.
+
+7
+00:00:26.564 --> 00:00:28.335
+The game moves the other ten.
+
+8
+00:00:30.000 --> 00:00:31.643
+It wasn't always good.
+
+9
+00:00:31.893 --> 00:00:37.397
+We tried five versions in practice, and
+the best one won nine of twenty matches.
+
+10
+00:00:37.647 --> 00:00:39.780
+One of them lost all twenty.
+
+11
+00:00:41.000 --> 00:00:43.155
+That was this one, version four.
+
+12
+00:00:43.405 --> 00:00:47.095
+In this match, the other team had the ball
+most of the time.
+
+13
+00:00:48.000 --> 00:00:51.072
+Version six looks ahead before every move.
+
+14
+00:00:51.322 --> 00:00:54.522
+It compares eight ways to run, and every
+pass.
+
+15
+00:00:54.772 --> 00:00:58.953
+And it's braver. It runs at the goal, and
+shoots from further out.
+
+16
+00:01:00.000 --> 00:01:02.987
+So, back to that match. Two to one down.
+
+17
+00:01:03.237 --> 00:01:07.653
+Our AI keeps attacking. And just before
+half-time, two all.
+
+18
+00:01:09.000 --> 00:01:11.411
+After the break, a run through the middle.
+
+19
+00:01:11.661 --> 00:01:14.050
+A shot, and a goal. Three to two.
+
+20
+00:01:16.000 --> 00:01:17.451
+And it doesn't stop there.
+
+21
+00:01:17.701 --> 00:01:20.773
+Another run at the goal, another shot.
+Four.
+
+22
+00:01:23.000 --> 00:01:27.117
+The other team can't keep up any more, and
+here comes the next one.
+
+23
+00:01:27.367 --> 00:01:28.583
+Five to two.
+
+24
+00:01:30.000 --> 00:01:33.392
+One last attack, right before the end. A
+shot,
+
+25
+00:01:33.642 --> 00:01:35.775
+and it's six to two. It wins!
+
+26
+00:01:37.000 --> 00:01:40.349
+That was one of forty new matches in the
+final test.
+
+27
+00:01:40.599 --> 00:01:43.522
+Against the easy team, it won all twenty.
+
+28
+00:01:43.772 --> 00:01:48.081
+Against the medium team, it won twelve,
+drew six, and lost two.
+
+29
+00:01:49.000 --> 00:01:51.133
+This is one of the two that it lost.
+
+30
+00:01:51.383 --> 00:01:53.303
+We didn't test the hard level.
+
+31
+00:01:53.553 --> 00:01:56.103
+It's also not a neural network. We wrote
+
+32
+00:01:56.103 --> 00:01:59.036
+the rules, and picked the numbers in
+practice.
+
+33
+00:01:59.286 --> 00:02:02.934
+And it reads positions from the game, not
+from the picture.
+
+34
+00:02:04.000 --> 00:02:07.677
+Bot, M. M. O. R. P. G., A. I. is free and
+open
+
+35
+00:02:07.677 --> 00:02:11.275
+source, and the links are in the
+description.
+
+36
+00:02:11.525 --> 00:02:12.975
+Thanks for watching.
