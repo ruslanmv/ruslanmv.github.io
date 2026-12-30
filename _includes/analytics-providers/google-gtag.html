@@ -6,4 +6,26 @@
   gtag('js', new Date());
 
   gtag('config', '{{ site.analytics.google.tracking_id }}', { 'anonymize_ip': {{ site.analytics.google.anonymize_ip | default: false }}});
+
+  /* Clicks that show real interest, with the same event names as the BOT-MMORPG-AI
+     page (docs/site.js there): mark them as key events in GA4 to measure readers,
+     not just visits. The contact form sends generate_lead itself (assets/js/contact.js). */
+  (function () {
+    var FILES = /\.(zip|pdf|exe|msi|dmg|ipynb|tar\.gz|whl)$/i;
+    function kind(url) {
+      if (url.protocol === 'mailto:') return 'email_click';
+      if (FILES.test(url.pathname)) return 'download_click';
+      if (url.hostname === 'github.com') return /\/releases/.test(url.pathname) ? 'download_click' : 'github_click';
+      if (url.hostname === 'huggingface.co' && !/^\/datasets\//.test(url.pathname)) return 'get_ai_click';
+      return '';
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      var name = kind(url);
+      if (name) gtag('event', name, { link_url: url.protocol === 'mailto:' ? 'mailto' : a.href, link_text: a.textContent.trim().slice(0, 80) });
+    }, true);
+  })();
 </script>

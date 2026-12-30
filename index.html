@@ -5,10 +5,15 @@ description: "Ruslan Magana Vsevolodovna — Senior AI Engineer building agentic
 title: "Ruslan Magana Vsevolodovna"
 og_title: "Ruslan Magana Vsevolodovna, PhD | AI Systems Engineering & Research"
 
+classes: home-hero
 header:
     overlay_image: "/assets/images/header-home.webp"
+    overlay_filter: "rgba(4, 20, 16, 0.6)"
     og_image: "/assets/images/og-default-header.jpg"
-excerpt: "<div class='header_box'><div class='author__avatar'><img src='/assets/images/avatar.png' alt='Ruslan Magana Vsevolodovna' itemprop='image'></div>
+excerpt: "<div class='header_box rmv-hero'><div class='author__avatar'><img src='/assets/images/avatar.png' alt='Ruslan Magana Vsevolodovna' itemprop='image' width='120' height='120'></div>
+<div class='rmv-hero__role'>Senior AI Engineer · Physicist (PhD)</div>
+<div class='rmv-hero__tagline'>I build agentic AI systems and open-source tools, and write practical tutorials so you can build them too.</div>
+<div class='rmv-hero__actions'><a class='rmv-hero__btn rmv-hero__btn--primary' href='/blog'>Read the tutorials</a><a class='rmv-hero__btn' href='/projects/'>See the projects</a></div>
 <div class='social__links'>
 <a href='mailto:contact@ruslanmv.com'><i class='fas fa-envelope' aria-hidden='true'></i></a>
 <a href='https://github.com/ruslanmv'><i class='fab fa-github' aria-hidden='true'></i></a>
@@ -42,13 +47,6 @@ feature_row2:
     excerpt: "Slides &amp; Videos"
     url: "/talks"
 ---
-<p align="center">
-    Artificial Intelligence 🤖, Data Science 📊, Machine Learning 🔢, and Cloud Development ☁️.<br/>
-    If you like them, you ended up in the right spot.
-</p>
-
-<hr>
-
 {% include feature_row %}
 
 <style>
@@ -107,6 +105,50 @@ feature_row2:
 </style>
 
 {% if paginator.page == 1 or paginator == nil %}
+<section class="rmv-featured" aria-labelledby="rmv-featured-title">
+  <style>
+    /* Featured project: the page most Google visitors come for. */
+    .rmv-featured{clear:both;margin:24px 0 0}
+    .rmv-featured__card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;padding:32px 34px;overflow:hidden;border-radius:14px;background:radial-gradient(120% 140% at 100% 0%,#1d3b8a 0%,rgba(29,59,138,0) 55%),radial-gradient(90% 120% at 0% 100%,#0d5a44 0%,rgba(13,90,68,0) 60%),#070d1c;color:#e6edf7}
+    .rmv-featured__label{display:inline-block;margin:0 0 10px;padding:4px 12px;border:1px solid rgba(146,242,211,.45);border-radius:999px;color:#92f2d3;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .rmv-featured h2{margin:0 0 10px;padding:0;border:0;color:#fff;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+    .rmv-featured__text{margin:0 0 20px;color:#c9d4e5;font-size:clamp(15px,1.2vw,18px);line-height:1.5}
+    .rmv-featured__actions{display:flex;flex-wrap:wrap;gap:12px}
+    .rmv-featured a.rmv-featured__btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid rgba(255,255,255,.8);border-radius:10px;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;transition:background-color .18s ease,border-color .18s ease}
+    .rmv-featured a.rmv-featured__btn:hover,.rmv-featured a.rmv-featured__btn:focus-visible{background:rgba(255,255,255,.12)}
+    .rmv-featured a.rmv-featured__btn--primary{border-color:#ffc83d;background:#ffc83d;color:#1a1200}
+    .rmv-featured a.rmv-featured__btn--primary:hover,.rmv-featured a.rmv-featured__btn--primary:focus-visible{border-color:#ffd970;background:#ffd970}
+    .rmv-featured__stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+    .rmv-featured__stats li{margin:0;padding:16px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);text-align:center}
+    .rmv-featured__stats strong{display:block;color:#fff;font-size:clamp(22px,2.2vw,30px);font-weight:800;line-height:1.1}
+    .rmv-featured__stats span{display:block;margin-top:4px;color:#9fb0c8;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+    @media(max-width:800px){
+      .rmv-featured__card{grid-template-columns:1fr;gap:22px;padding:24px 20px}
+    }
+    @media(max-width:600px){
+      .rmv-featured__actions{flex-direction:column}
+      .rmv-featured a.rmv-featured__btn{justify-content:center}
+    }
+  </style>
+  <div class="rmv-featured__card">
+    <div>
+      <p class="rmv-featured__label">Featured project</p>
+      <h2 id="rmv-featured-title">BOT-MMORPG-AI</h2>
+      <p class="rmv-featured__text">Record your gameplay, train a neural network on it, and let the AI play. Open source, free, and tested on real games, with write-ups of what worked and what didn't.</p>
+      <div class="rmv-featured__actions">
+        <a class="rmv-featured__btn rmv-featured__btn--primary" href="{{ '/BOT-MMORPG-AI/' | relative_url }}">Explore BOT-MMORPG-AI</a>
+        <a class="rmv-featured__btn" href="{{ '/ai-gaming/' | relative_url }}">Read the AI Gaming stories</a>
+      </div>
+    </div>
+    <ul class="rmv-featured__stats" aria-label="BOT-MMORPG-AI at a glance">
+      <li><strong>6</strong><span>MMORPGs</span></li>
+      <li><strong>9</strong><span>Neural nets</span></li>
+      <li><strong>Free</strong><span>Open source</span></li>
+      <li><strong>24/7</strong><span>Auto-play</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="rmv-focus" aria-labelledby="rmv-focus-title">
   <style>
     /* Research banners follow the existing homepage feature-card language. */
@@ -187,7 +229,11 @@ feature_row2:
 <h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
 
 {% for post in paginator.posts %}
-  {% include archive-single.html %}
+  {% if forloop.first and paginator.page == 1 %}
+    {% include archive-single.html eager=true %}
+  {% else %}
+    {% include archive-single.html %}
+  {% endif %}
 {% endfor %}
 
 {% include paginator.html %}

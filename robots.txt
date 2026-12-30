@@ -22,6 +22,7 @@ Disallow: /*?elementor_library=
 
 # Sitemap location
 Sitemap: https://ruslanmv.com/sitemap.xml
+Sitemap: https://ruslanmv.com/BOT-MMORPG-AI/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1

@@ -9,11 +9,25 @@
       // container. Some layouts (e.g. essays) inherit comments: true from
       // defaults but do not show the thread; without this guard Disqus's
       // embed.js calls appendChild on a null element and throws in production.
-      if (!document.getElementById('disqus_thread')) { return; }
-      var d = document, s = d.createElement('script');
-      s.src = 'https://{{ site.comments.disqus.shortname }}.disqus.com/embed.js';
-      s.setAttribute('data-timestamp', +new Date());
-      (d.head || d.body).appendChild(s);
+      var thread = document.getElementById('disqus_thread');
+      if (!thread) { return; }
+      var loaded = false;
+      function load() {
+        if (loaded) { return; }
+        loaded = true;
+        var d = document, s = d.createElement('script');
+        s.src = 'https://{{ site.comments.disqus.shortname }}.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+      }
+      // Disqus is heavy, and most readers never reach the comments: load it only
+      // when the thread comes within about one screen of view (or right away when
+      // the link points at the comments).
+      if (!('IntersectionObserver' in window) || /#(disqus_thread|comments)/.test(location.hash)) { load(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(thread);
     })();
   </script>
 <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>

@@ -14,7 +14,14 @@
   <article class="archive__item{% if post.essay %} essay-card{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
     <div style="position:relative;">
       {% if teaser %}
-        <div class="archive__item-teaser" style="background-image: url({{ teaser | absolute_url }})"></div>
+        {% comment %} A small WebP copy (scripts/make_teaser_thumbs.py) when there is one, loaded only
+           when the card comes near the screen; otherwise the original image. {% endcomment %}
+        {% assign teaser_key = teaser | strip | replace: "../", "" | replace: "./", "" %}
+        {% assign teaser_first = teaser_key | slice: 0 %}
+        {% if teaser_first == "/" %}{% assign teaser_key = teaser_key | remove_first: "/" %}{% endif %}
+        {% if include.full %}{% assign teaser_src = teaser %}{% else %}{% assign teaser_src = site.data.teaser_thumbs[teaser_key] | default: teaser %}{% endif %}
+        {% if teaser_src contains "://" %}{% assign teaser_url = teaser_src %}{% else %}{% assign teaser_url = teaser_src | absolute_url %}{% endif %}
+        <div class="archive__item-teaser"><img class="archive__item-teaser-img" src="{{ teaser_url | replace: ' ', '%20' }}" alt="" width="720" height="405" loading="{% if include.eager %}eager{% else %}lazy{% endif %}" decoding="async"></div>
       {% endif %}
       {% if post.essay %}<span class="essay-badge" title="Essay — long-form writing" aria-label="Essay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Essay</span>{% endif %}
       <div class="archive__item_titlecontainer">

@@ -151,6 +151,8 @@
       })
       .then(function (res) {
         if (res.ok && res.body && res.body.ok) {
+          // GA4 key event: a message was really sent (only the topic, never the contents).
+          if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_name: "contact", topic: data.topic });
           form.reset();
           clearStatus();
           openModal();

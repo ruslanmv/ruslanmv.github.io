@@ -114,6 +114,23 @@ h3.archive__date {
   width:100%;
 }
 
+/* Card titles sit on top of the image: white, no underline, with a soft
+   shadow so they stay readable on light images too. */
+.archive__item_titlecontainer .archive__item-title a {
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+
+  &:hover,
+  &:focus-visible {
+    color: $secondary-light-color;
+  }
+}
+
+.archive__item_titlecontainer .archive__date {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
 .feature__item--row .archive__item_titlecontainer {
   background-color: rgba(0, 0, 0, 0.35);
   padding: 0.2rem 0.2rem 0.2rem 1rem;
@@ -127,6 +144,20 @@ h3.archive__date {
   position: relative;
   min-height: 240px;
   width: 100%;
+}
+
+/* Card image: a real <img> (lazy-loaded thumbnail) filling the same box the
+   background image used to fill. */
+.archive__item-teaser img.archive__item-teaser-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
 }
 
 .wrapped_body {
@@ -255,6 +286,126 @@ h3.archive__date {
       &:hover {
         color: $secondary-color;
       }
+  }
+}
+
+/*
+   HOMEPAGE HERO (index.html sets `classes: home-hero`)
+   Says who this is and what to do next, in less height than a full photo.
+   ========================================================================== */
+
+.home-hero {
+  .page__hero--overlay {
+    padding: 3.25em 0 3em;
+    background-position: center 60%;
+  }
+
+  .page__hero--overlay .page__title {
+    margin-bottom: 0.4em;
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+  }
+
+  .page__hero--overlay .page__lead {
+    max-width: 46rem;
+  }
+
+  .rmv-hero {
+    .author__avatar {
+      display: block;
+      width: auto;
+      height: auto;
+      margin-bottom: 0.9em;
+
+      img {
+        width: 120px;
+        height: 120px;
+        max-width: 120px;
+        padding: 5px;
+      }
+    }
+
+    .rmv-hero__role {
+      margin: 0 0 0.35em;
+      color: #92f2d3;
+      font-size: $type-size-6;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .rmv-hero__tagline {
+      margin: 0 0 1.1em;
+      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+      line-height: 1.45;
+    }
+
+    .rmv-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 0.4em;
+    }
+
+    a.rmv-hero__btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      margin: 0;
+      padding: 0 22px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      color: #fff;
+      font-size: $type-size-5;
+      font-weight: 700;
+      text-decoration: none;
+      text-shadow: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+    }
+
+    a.rmv-hero__btn--primary {
+      border-color: $secondary-color;
+      background: $secondary-color;
+      color: #04130f;
+
+      &:hover,
+      &:focus-visible {
+        border-color: $secondary-light-color;
+        background: $secondary-light-color;
+        color: #04130f;
+      }
+    }
+
+    .social__links {
+      margin-top: 1.1em;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .page__hero--overlay {
+      padding: 2em 0 2.25em;
+    }
+
+    .rmv-hero {
+      .author__avatar img {
+        width: 88px;
+        height: 88px;
+        max-width: 88px;
+      }
+
+      .rmv-hero__actions {
+        flex-direction: column;
+      }
+
+      a.rmv-hero__btn {
+        justify-content: center;
+      }
+    }
   }
 }
 
