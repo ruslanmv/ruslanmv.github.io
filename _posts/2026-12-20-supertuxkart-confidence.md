@@ -82,7 +82,7 @@ The lesson I took away: a big confidence number on screen and a good score on pa
 
 The best way to understand a model like this is to try to fool it.
 
-1. Download [BOT-MMORPG-AI](https://github.com/ruslanmv/BOT-MMORPG-AI/releases) and open **ModelHub → Download models**.
+1. Get [BOT-MMORPG-AI, my free game AI app](https://ruslanmv.com/BOT-MMORPG-AI/), and open **ModelHub → Download models**.
 2. Pick **SuperTuxKart** and download the kart detector.
 3. Choose **Try it** and give it a screenshot from your own race. Write down your guess before you look at its answer.
 

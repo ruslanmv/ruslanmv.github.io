@@ -96,7 +96,7 @@ That's a guess, not a result. The way to check it is to count how often each con
 
 ## Try It
 
-FlightGear is free, so you can watch the exact same kind of flight yourself. Pause the video above just after a gust. Would you roll now, or wait a moment? Then watch what the model chose.
+FlightGear is free, so you can watch the exact same kind of flight yourself. This AI is part of [BOT-MMORPG-AI, my free app for making your own game AI](https://ruslanmv.com/BOT-MMORPG-AI/). Pause the video above just after a gust. Would you roll now, or wait a moment? Then watch what the model chose.
 
 [Read the model card](https://huggingface.co/ruslanmv/autoteach-flightgear-play) · [Read the flight test and pass rule](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/g03-flightgear-pilot.md) · [Watch the earlier banking classifier tutorial (2:20)](https://huggingface.co/datasets/ruslanmv/bot-mmorpg-ai-videos/resolve/1710a3193ce374b76c2f79acb34a74b51e2c4058/tutorials/autoteach-flightgear-bank/tutorial-16x9.mp4) · [See all the experiments in the AI Gaming Lab]({{ '/ai-gaming/' | relative_url }})
 

@@ -99,7 +99,7 @@ Not as far as "48 out of 48" makes it sound, and I'd rather say that myself.
 
 ## Try It
 
-If you play StarCraft II, watch the video above and ask yourself where you'd have attacked Skyfleet early. That's its weakest moment, and the next version needs to survive it.
+If you play StarCraft II, watch the video above and ask yourself where you'd have attacked Skyfleet early. That's its weakest moment, and the next version needs to survive it. Skyfleet lives in [BOT-MMORPG-AI, my free project for making your own game AI](https://ruslanmv.com/BOT-MMORPG-AI/).
 
 [Check all 48 match records](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/starcraft2-results/final.jsonl) · [Read the protocol](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/docs/starcraft2-task.md) · [Inspect the strategy](https://github.com/ruslanmv/BOT-MMORPG-AI/blob/051de67aa4e28fbbe14a073b8867c46492191acb/devtools/sc2/bots.py) · [See all the experiments in the AI Gaming Lab]({{ '/ai-gaming/' | relative_url }})
 
