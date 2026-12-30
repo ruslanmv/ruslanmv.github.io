@@ -1,5 +1,6 @@
 ---
-title: "Building a Medical Chatbot with Langchain and custom LLM via API"
+title: "LangChain Tutorial for Healthcare: Build a Medical Chatbot with RAG and Milvus"
+description: "Step-by-step LangChain tutorial for healthcare: build a medical question-answering chatbot with a Milvus vector store, a medical dialogue dataset from Hugging Face, a custom LLM API and a Gradio interface."
 excerpt: "Medical Chatbot by using a Simple Custom LLM"
 
 header:

@@ -1,5 +1,7 @@
 ---
-title: "How to connect Google Colab to your local computer with Jupyter Notebook"
+title: "How to Connect Google Colab to a Local Runtime (Windows and Ubuntu)"
+description: "Run Google Colab notebooks on your own computer's CPU or GPU: start Jupyter with the right allow_origin flags (or Colab's Docker image), then use Connect to local runtime. Updated for Jupyter Notebook 7."
+last_modified_at: 2026-12-30
 excerpt: "How to connect Colab to your local computer."
 
 header:
@@ -12,6 +14,18 @@ header:
 Hello everyone, today I will explain how to connect your **Google Colab** to your local computer.  
 
 When you are working on Google Colab sometimes you have  limitations such as memory, time, resources, etc. And if you don't want to pay for the resources upgrade then I will explain  how to use your pc as a host in Google Colab.
+
+> **Quick answer.** Install Jupyter (`pip install notebook`), then start it so that it accepts connections from Colab:
+>
+> ```
+> jupyter notebook --ServerApp.allow_origin='https://colab.research.google.com' --port=9090 --ServerApp.port_retries=0 --ServerApp.allow_credentials=True --no-browser
+> ```
+>
+> Copy the `http://localhost:9090/?token=...` address it prints. In Colab, click the arrow next to **Connect**, choose **Connect to local runtime...**, paste the address and click **Connect**. Your notebook now runs on your own computer.
+>
+> *Updated December 2026. The `jupyter_http_over_ws` extension used in older guides (including the first version of this post) is no longer needed, and its `jupyter serverextension enable` step fails on Jupyter Notebook 7. The command above was checked with Notebook 7.7.*
+
+Colab notebooks then run with your computer's CPU, GPU, memory and files, without Colab's session time limits. The Colab interface, sharing and saving to Drive keep working as usual.
 
 ## Introduction
 
@@ -50,15 +64,13 @@ conda create -n colab python==3.10
 conda activate colab 
 ```
 
-then we need to install Jupyter server extension for using a WebSocket to proxy HTTP traffic
+then install Jupyter Notebook in it
 
 ```
-conda install -c conda-forge jupyter_http_over_ws
+conda install -c conda-forge notebook
 ```
 
-```
-jupyter serverextension enable --py jupyter_http_over_ws
-```
+(`pip install notebook` works too.) Older versions of this guide also installed `jupyter_http_over_ws` here. You do not need it any more: current Jupyter accepts Colab's connection with the flags in the next step.
 
 If you want to control you environment on Anaconda you can install the kernel (optionally)
 
@@ -75,8 +87,10 @@ python -m ipykernel install --user --name colab --display-name "Python (Colab)"
 then you can start a local Jupyter server
 
 ```
-jupyter notebook --NotebookApp.allow_origin='https://colab.research.google.com' \ --port=9090 --no-browser
+jupyter notebook --ServerApp.allow_origin='https://colab.research.google.com' --port=9090 --ServerApp.port_retries=0 --ServerApp.allow_credentials=True --no-browser
 ```
+
+What the options do: `allow_origin` lets the Colab website talk to your Jupyter server, `port_retries=0` makes Jupyter stop with an error instead of silently picking another port if 9090 is busy, and `allow_credentials` lets Colab send its login cookie. The command is one line, so it works the same in the Windows Command Prompt, PowerShell and Linux terminals.
 
 Once the server has started,  You’ll need a copy   initial backend URL used for authentication.
 
@@ -100,7 +114,7 @@ You open a new web browser and go to the following link
 
 ## Step 5: Connect to your local runtime
 
-In Colab, click the “Connect” button and select “Connect to local runtime”. 
+In Colab, click the small arrow next to the “Connect” button and select “Connect to local runtime...”. 
 
 ![image-20220626220136430](../assets/images/posts/2022-01-24-How-to-connect-Google-Colab-to-your-computer/image-20220626220136430.png)
 
@@ -137,7 +151,7 @@ Also you can automatize the method by creation a .bat file in notepad with the f
 ```
 echo Google Colab is startig!!
 cmd "/c start chrome https://colab.research.google.com"
-cmd "/c conda activate colab && jupyter serverextension enable --py jupyter_http_over_ws && jupyter notebook --NotebookApp.allow_origin='https://colab.research.google.com' \ --port=9090 --no-browser"
+cmd "/c conda activate colab && jupyter notebook --ServerApp.allow_origin='https://colab.research.google.com' --port=9090 --ServerApp.port_retries=0 --ServerApp.allow_credentials=True --no-browser"
 cmd /k
 ```
 
@@ -341,7 +355,7 @@ conda info
 Create a Python 3 Colab enviroment named **colab** by entering the following:
 
 ```
-conda create -n colab python==3.7
+conda create -n colab python=3.11
 ```
 
 Activate this environment:
@@ -350,30 +364,20 @@ Activate this environment:
 conda activate colab
 ```
 
-In order to use **Drive files** in Colab, you'll need to **mount your Google Drive** on the Colab,
+Install Jupyter Notebook in it:
 
 ```
-conda install google-colab
+conda install -c conda-forge notebook
 ```
 
-then we need toiInstall Jupyter server extension for using a WebSocket to proxy HTTP traffic
-
-```
-conda install -c conda-forge jupyter_http_over_ws
-```
-
-```
-jupyter serverextension enable --py jupyter_http_over_ws
-```
-
-![image-20220627004421511](../assets/images/posts/2022-01-24-How-to-connect-Google-Colab-to-your-computer/image-20220627004421511.png)
+Older versions of this guide also installed `google-colab` and `jupyter_http_over_ws` here; skip both. `jupyter_http_over_ws` is no longer needed, and `drive.mount()` from `google-colab` only works on Colab's own machines, not on a local runtime. To use Drive files locally, see [Mount your Google Drive on the local Colab](#mount-your-google-drive-on-the-local-colab) below.
 
 ## Step 7: Start a local Jupyter server
 
 then you can start a local Jupyter server
 
 ```
-jupyter notebook --NotebookApp.allow_origin='https://colab.research.google.com'  --port=9090 --no-browser
+jupyter notebook --ServerApp.allow_origin='https://colab.research.google.com' --port=9090 --ServerApp.port_retries=0 --ServerApp.allow_credentials=True --no-browser
 ```
 
 Once the server has started,  You’ll need a copy   initial backend URL used for authentication.
@@ -398,7 +402,7 @@ if you want you use your cloud drive in Google Drive, you select **Google drive*
 
 ### Step 9: Connect to your local runtime
 
-In Colab, click the “Connect” button and select “Connect to local runtime”. 
+In Colab, click the small arrow next to the “Connect” button and select “Connect to local runtime...”. 
 
 ![image-20220626220136430](../assets/images/posts/2022-01-24-How-to-connect-Google-Colab-to-your-computer/image-20220626220136430.png)
 
@@ -423,7 +427,7 @@ The command “**uname -r**” shows the version of the Linux kernel that you're
 we  add new cell
 
 ```
-!uname-r
+!uname -r
 ```
 
 ![image-20220627005134357](../assets/images/posts/2022-01-24-How-to-connect-Google-Colab-to-your-computer/image-20220627005134357.png)
@@ -536,7 +540,7 @@ conda activate colab
 then you can start a local Jupyter server
 
 ```
-jupyter notebook --NotebookApp.allow_origin='https://colab.research.google.com' \ --port=9090 --no-browser
+jupyter notebook --ServerApp.allow_origin='https://colab.research.google.com' --port=9090 --ServerApp.port_retries=0 --ServerApp.allow_credentials=True --no-browser
 ```
 
 Once the server has started
@@ -571,20 +575,75 @@ Then extract the ID of file from URL:
 
 [![enter image description here](../assets/images/posts/2022-01-24-How-to-connect-Google-Colab-to-your-computer/CY7wh.png)]()
 
-Next, install `gdown` PyPI module using `conda`:
+Next, install the `gdown` package:
 
-`! conda install -y gdown`
+`!pip install gdown`
 
-Finally, download the file using `gdown` and the intended ID:
+Finally, download the file using `gdown` and the intended ID (current versions take the ID or the full share link directly; the old `--id` option has been removed):
 
-`!gdown --id <put-the-ID>`
+`!gdown <put-the-ID>`
 
 For example:
 
 ```
-!gdown --id 1-1wAx7b-USG0eQwIBVwVDUl3K1_1ReCt
+!gdown 1-1wAx7b-USG0eQwIBVwVDUl3K1_1ReCt
 ```
+
+The file must be shared as "Anyone with the link".
 
 
 
 **Congratulations!** We have learned how to connect **Google Colab** with our local computer.
+
+# Another option: Colab's Docker image
+
+Google also publishes the same software environment that Colab uses as a Docker image. If you have Docker, this gives you Colab's preinstalled libraries without setting up Anaconda:
+
+```
+docker run -p 127.0.0.1:9000:8080 us-docker.pkg.dev/colab-images/public/cpu-runtime
+```
+
+For an NVIDIA GPU (with the NVIDIA drivers and container toolkit installed):
+
+```
+docker run --gpus=all -p 127.0.0.1:9000:8080 us-docker.pkg.dev/colab-images/public/runtime
+```
+
+It prints an address like `http://127.0.0.1:9000/?token=...`; connect to it from Colab exactly as in Step 5. Google notes that the image can have outdated dependencies, so use it for experiments, not production.
+
+# Troubleshooting
+
+- **Colab says it cannot connect.** Check that the Jupyter window is still running, that you copied the whole address including `?token=...`, and that the port in the address matches the one you started with.
+- **"jupyter serverextension" not found.** You are following the old instructions. Skip that step: it is not needed with current Jupyter.
+- **Port 9090 is already in use.** Start Jupyter with another port, for example `--port=8888`, and use that address in Colab.
+- **The GPU is not used.** A local runtime uses your own Python environment, so install a GPU build of PyTorch or TensorFlow in the `colab` environment and check with `!nvidia-smi`.
+- **Security.** A local runtime lets notebook code read, write and delete files on your computer. Only run notebooks you trust.
+
+## Related tutorials
+
+- [How to use Jupyter Notebook: tips, tricks and shortcuts](/blog/How-to-use-Jupyter-Notebook)
+- [Create a simple Python environment](/blog/How-to-create-a-simple-python-environment)
+- [Install Stable Diffusion models on Google Colab](/blog/How-to-install-Stable-Diffusion-Models-on-Google-Colab)
+- [Convert a Hugging Face model to GGUF in Google Colab](/blog/How-to-convert-Models-to-GGUF-in-Google-Colab)
+
+## FAQ
+
+**Can I use my own GPU with Google Colab?**
+
+Yes. Start a local runtime as shown above on a computer with a GPU, and install a GPU build of your deep learning library in that environment. Colab then runs your code on that GPU.
+
+**Is jupyter_http_over_ws still needed?**
+
+No. Current Jupyter accepts Colab's connection with the `--ServerApp.allow_origin='https://colab.research.google.com'` flag. With Jupyter Notebook 7, the old `jupyter serverextension enable` step fails.
+
+**Should I use NotebookApp or ServerApp flags?**
+
+`--ServerApp.*` for Jupyter Notebook 7 and later. The older `--NotebookApp.*` flags still work for now but print a warning that they have moved.
+
+**Does drive.mount() work on a local runtime?**
+
+No, it only works on Colab's hosted machines. Use Google Drive for desktop, as described above, or download files with `gdown`.
+
+**Does a local runtime have Colab's time limits?**
+
+No. The notebook runs on your computer for as long as the Jupyter server is running.

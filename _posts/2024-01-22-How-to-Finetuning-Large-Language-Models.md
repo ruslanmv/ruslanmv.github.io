@@ -1,5 +1,6 @@
 ---
-title: "How to Fine-tune Large Language Models"
+title: "How to Fine-Tune an LLM with Hugging Face Transformers (Step-by-Step Example)"
+description: "Fine-tune a large language model step by step in Python: prepare an instruction dataset, tokenize it, train with the Hugging Face Trainer and compare the base and fine-tuned model, using a medical Q&A dataset."
 excerpt: "Getting started with Fine-tune Large Language Models"
 
 header:

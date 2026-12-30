@@ -1,7 +1,7 @@
 ---
 title: "BeeAI Framework Tutorial: Build Python AI Agents Step by Step"
-description: "A practical BeeAI Framework guide for building agents, tools, workflows, structured outputs, and multi-agent applications in Python."
-last_modified_at: 2026-06-02
+description: "BeeAI Framework tutorial for Python: build AI agents with tools, memory, structured outputs and multi-agent workflows, using local Ollama models or watsonx. Checked with beeai-framework 0.1.87."
+last_modified_at: 2026-12-30
 excerpt: "BeeAI Framework: Complete Guide from Beginner to Expert"
 
 header:
@@ -18,6 +18,37 @@ Initially, you will learn foundational concepts like creating and rendering **Pr
 Further, you'll gain expertise in enforcing **Structured Outputs** using robust Pydantic schemas, ensuring your AI's responses adhere to predefined formats, thus enhancing reliability and predictability. You will also understand how to utilize **System Prompts** to strategically guide the behavior of language models, optimizing their responses for your specific use cases.
 
 The tutorial advances into sophisticated areas such as developing **ReAct Agents and Tools**, which empowers your AI agents with reasoning and actionable capabilities through seamless integration of external tools. Finally, you will master **Workflows**, effectively orchestrating multiple steps and complex agent interactions into streamlined, dynamic processes, including the sophisticated management of multi-agent systems.
+
+> **Quick answer.** Install the framework, pull a local model with Ollama, and run an agent with a tool:
+>
+> ```bash
+> pip install beeai-framework
+> ollama pull granite3.3:8b
+> ```
+>
+> ```python
+> import asyncio
+>
+> from beeai_framework.agents.requirement import RequirementAgent
+> from beeai_framework.backend import ChatModel
+> from beeai_framework.tools.weather import OpenMeteoTool
+>
+>
+> async def main() -> None:
+>     agent = RequirementAgent(
+>         llm=ChatModel.from_name("ollama:granite3.3:8b"),
+>         tools=[OpenMeteoTool()],
+>         instructions="You answer questions about the weather.",
+>     )
+>     response = await agent.run("What is the weather like in Rome today?")
+>     print(response.last_message.text)
+>
+>
+> if __name__ == "__main__":
+>     asyncio.run(main())
+> ```
+>
+> Change `ollama:granite3.3:8b` to `watsonx:ibm/granite-3-8b-instruct` (or another provider, see [Supported providers](#supported-providers)) to use a hosted model instead. *Updated December 2026 and checked with `beeai-framework` 0.1.87: the imports and calls shown in this post work with it. The project's own examples now start with `RequirementAgent`, as above; the `ReActAgent` used in the sections below still works.*
 
 Below is a comprehensive table of contents for easy navigation through your journey with the **BeeAI Framework**.
 
@@ -61,15 +92,15 @@ Below is a comprehensive table of contents for easy navigation through your jour
   - [Advanced Features](#advanced-features)
     - [Workflow Nesting](#workflow-nesting)
     - [Multi-Agent Workflows: Orchestration with BeeAI](#multi-agent-workflows-orchestration-with-beeai)
-      - [Orchestration with Watsonx.ai Backend](#orchestration-with-watsonxai-backend)
+      - [Orchestration with Watsonx.ai Backend](#multi-agent-workflows-orchestration-with-beeai)
     - [Memory in Workflows](#memory-in-workflows)
 
 - [Backend](#backend)
-  - [Overview](#overview-1)
+  - [Overview](#overview)
   - [Supported Providers](#supported-providers)
   - [Backend Initialization](#backend-initialization)
   - [Chat Model](#chat-model)
-    - [Chat Model Configuration](#chat-model-configuration)
+    - [Chat Model Configuration](#chat-model)
     - [Text Generation](#text-generation)
     - [Streaming Responses](#streaming-responses)
     - [Structured Generation](#structured-generation)
@@ -97,7 +128,7 @@ This section outlines the steps to set up your environment for running BeeAI Fra
 
 ### Prerequisites
 
-- **Python 3.12+**:  Required for BeeAI Framework.
+- **Python 3.11 to 3.14**: Required by the current BeeAI Framework release.
 - **Anaconda or Miniconda (Recommended)**: For easier environment management.
 
 ### Step-by-step Setup
@@ -505,17 +536,20 @@ BeeAI framework's backend is designed with a provider-based architecture, allowi
 
 The table below lists supported providers, their dependencies, and required environment variables. Ensure these variables are properly configured before using each provider.
 
-| Provider         | Chat Support | Dependency            | Required Environment Variables                               |
-| ---------------- | ------------ | --------------------- | ------------------------------------------------------------ |
-| Ollama           | Yes            | ollama-ai-provider    | `OLLAMA_CHAT_MODEL`,`OLLAMA_BASE_URL`                        |
-| OpenAI           | Yes            | openai                | `OPENAI_CHAT_MODEL`,`OPENAI_API_BASE`,`OPENAI_API_KEY`,`OPENAI_ORGANIZATION` |
-| Watsonx          | Yes           | @ibm-cloud/watsonx-ai | `WATSONX_CHAT_MODEL`,`WATSONX_API_KEY`,`WATSONX_PROJECT_ID`,`WATSONX_SPACE_ID`,`WATSONX_VERSION`,`WATSONX_REGION` |
-| Groq             | Yes            |                       | `GROQ_CHAT_MODEL`,`GROQ_API_KEY`                             |
-| Amazon Bedrock   | Yes            | boto3                 | `AWS_CHAT_MODEL`,`AWS_ACCESS_KEY_ID`,`AWS_SECRET_ACCESS_KEY`,`AWS_REGION_NAME` |
-| Google Vertex AI | Yes            |                       | `VERTEXAI_CHAT_MODEL`,`VERTEXAI_PROJECT`,`GOOGLE_APPLICATION_CREDENTIALS`,`GOOGLE_APPLICATION_CREDENTIALS_JSON`,`GOOGLE_CREDENTIALS` |
-| Azure OpenAI     | No            | Coming soon!          | `AZURE_OPENAI_CHAT_MODEL`,`AZURE_OPENAI_API_KEY`,`AZURE_OPENAI_API_ENDPOINT`,`AZURE_OPENAI_API_RESOURCE`,`AZURE_OPENAI_API_VERSION` |
-| Anthropic        | Yes            |                       | `ANTHROPIC_CHAT_MODEL`,`ANTHROPIC_API_KEY`                   |
-| xAI              | Yes           |                       | `XAI_CHAT_MODEL`,`XAI_API_KEY`                               |
+| Provider | Name in `ChatModel.from_name` | Main environment variables |
+| --- | --- | --- |
+| Ollama | `ollama:granite3.3:8b` | `OLLAMA_CHAT_MODEL`, `OLLAMA_BASE_URL` |
+| watsonx.ai | `watsonx:ibm/granite-3-8b-instruct` | `WATSONX_API_KEY`, `WATSONX_PROJECT_ID` (or `WATSONX_SPACE_ID`), `WATSONX_REGION`, `WATSONX_CHAT_MODEL` |
+| OpenAI | `openai:<model>` | `OPENAI_API_KEY`, `OPENAI_API_BASE`, `OPENAI_CHAT_MODEL` |
+| Anthropic | `anthropic:<model>` | `ANTHROPIC_API_KEY`, `ANTHROPIC_CHAT_MODEL` |
+| Groq | `groq:<model>` | `GROQ_API_KEY`, `GROQ_CHAT_MODEL` |
+| Amazon Bedrock | `amazon_bedrock:<model>` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_CHAT_MODEL` |
+| Azure OpenAI | `azure_openai:<deployment>` | `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_BASE`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_CHAT_MODEL` |
+| Google Vertex AI | `vertexai:<model>` | `GOOGLE_VERTEX_PROJECT`, `GOOGLE_VERTEX_LOCATION`, `GOOGLE_VERTEX_CREDENTIALS`, `GOOGLE_VERTEX_CHAT_MODEL` |
+| Google Gemini | `gemini:<model>` | `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL` |
+| xAI | `xai:<model>` | `XAI_API_KEY`, `XAI_CHAT_MODEL` |
+
+All of these adapters are included in `pip install beeai-framework`. The package also has adapters for Mistral, DeepSeek, Qwen, NVIDIA, LangChain and Hugging Face Transformers.
 
 
 ### Backend initialization
@@ -524,13 +558,15 @@ The Backend class serves as a central entry point to access models from your cho
 
 **Watsonx Initialization**
 
-To use Watsonx with BeeAI framework, you need to install the Watsonx adapter and set up your environment variables.
+To use Watsonx with BeeAI framework, set up your environment variables. The watsonx adapter is included in the main package, so no extra install is needed.
 
 **Installation:**
 
 ```bash
-pip install beeai-framework[watsonx]
+pip install beeai-framework
 ```
+
+(Older guides use `pip install beeai-framework[watsonx]`; that extra no longer exists, and pip only prints a warning.)
 
 **Environment Variables:**
 
@@ -701,6 +737,35 @@ Throughout this BeeAI journey, you've developed critical skills:
 - **Embedding Models**: Enhancing applications with semantic understanding.
 
 You're now equipped to architect advanced, intelligent systems that deeply understand and interact with the world. BeeAI Framework empowers you to turn your AI visions into reality.
+
+## Related tutorials
+
+- [watsonx Orchestrate tutorial: build a multi-agent system](/blog/hello-watsonx-orchestrate)
+- [Agent planning and reasoning with ReAct](/blog/Agent-Planning-and-Reasoning-with-ReAct)
+- [AutoGen tutorial: build and orchestrate AI agents](/blog/AutoGen-Tutorial-Build-and-Orchestrate-AI-Agents)
+- [Run Ollama and Open WebUI locally](/blog/How-to-run-ollama-webui-locally)
+
+## FAQ
+
+**What is the BeeAI Framework?**
+
+An open-source framework, started at IBM and now part of the Linux Foundation AI & Data, for building AI agents and multi-agent workflows in Python and TypeScript. It works with local models through Ollama and with hosted providers such as watsonx.ai and OpenAI.
+
+**How do I install BeeAI?**
+
+`pip install beeai-framework`, with Python 3.11 to 3.14. For local models, also install Ollama and pull a model, for example `ollama pull granite3.3:8b`.
+
+**Should I use RequirementAgent or ReActAgent?**
+
+Both work. `RequirementAgent` lets you set rules for when tools are used (for example, "think first"), and it is what the project's current examples use. `ReActAgent`, used in this tutorial, follows the classic reason-then-act loop.
+
+**Can BeeAI run with local LLMs?**
+
+Yes. Use `ChatModel.from_name("ollama:<model>")` with any model you have pulled in Ollama.
+
+**How do I use BeeAI with watsonx.ai?**
+
+Set `WATSONX_API_KEY`, `WATSONX_PROJECT_ID` and `WATSONX_REGION`, then use `ChatModel.from_name("watsonx:ibm/granite-3-8b-instruct")`.
 
 ### Connect:
 

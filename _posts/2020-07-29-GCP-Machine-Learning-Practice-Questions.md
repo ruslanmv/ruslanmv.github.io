@@ -1,5 +1,6 @@
 ---
-title: "GCP Machine Learning Practice Questions"
+title: "Google Cloud Professional ML Engineer Practice Questions (130+ with Answers)"
+description: "Over 130 scenario-based Google Cloud machine learning practice questions with answers, in the style of the Professional Machine Learning Engineer exam: Vertex AI, BigQuery ML, AutoML, pipelines and MLOps."
 excerpt: "Machine Learning questions in Google Cloud Platform."
 
 header:

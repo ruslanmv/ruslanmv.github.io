@@ -1,7 +1,7 @@
 ---
 title: "watsonx Orchestrate Tutorial: Build a Multi-Agent System Step by Step"
-description: "A practical IBM watsonx Orchestrate tutorial: build agents, skills, and a multi-agent system with hands-on Python examples, integrations, and deployment tips."
-last_modified_at: 2026-06-02
+description: "Hands-on IBM watsonx Orchestrate ADK tutorial and demo: install the Developer Edition, build agents and Python tools, connect them under an orchestrator agent, and chat with them. Checked with ADK 3.0."
+last_modified_at: 2026-12-30
 excerpt: "Agentic AI with Watsonx Orchestrate"
 
 header:
@@ -21,6 +21,22 @@ Welcome to the world of AI agents\! In this tutorial, you'll learn how to build 
   * **Orchestrator Agent**: The "manager" agent that receives all user requests and decides which specialist should handle the task.
 
 This "manager-worker" pattern is fundamental to creating sophisticated and reliable AI systems. Let's get started\!
+
+> **Quick answer.** With Python 3.11 to 3.14 and Docker running, the whole demo comes down to these commands once your `.env` file is set up (Step 3 explains each option):
+>
+> ```bash
+> pip install --upgrade ibm-watsonx-orchestrate
+> orchestrate server start --env-file=.env
+> orchestrate env activate local
+> orchestrate tools import -k python -f tools/calculator_tool.py
+> orchestrate agents import -f agents/greeting_agent.yaml
+> orchestrate agents import -f agents/echo_agent.yaml
+> orchestrate agents import -f agents/calculator_agent.yaml
+> orchestrate agents import -f agents/orchestrator_agent.yaml
+> orchestrate chat start
+> ```
+>
+> *Updated December 2026. Checked with the watsonx Orchestrate ADK 3.0.0: the commands, `.env` settings, agent YAML files and the calculator tool in this post all still work with it (the agent files load and the tools run). What you should check for your account is the model: run `orchestrate models list` and, if `llama-3-2-90b-vision-instruct` is not listed, put one that is into the `llm:` line of each agent.*
 
 
 ## Environment Configuration for watsonx Orchestrate Developer Edition
@@ -234,7 +250,9 @@ Now, we'll install the IBM watsonx Orchestrate Agent Developer Kit (ADK) and sta
 
  Use `pip` to install the core `orchestrate` library.
 
-    pip install --upgrade ibm-watsonx-orchestrate==1.6.2
+    pip install --upgrade ibm-watsonx-orchestrate
+
+This installs the latest ADK (3.0.0 in December 2026), which needs Python 3.11 to 3.14. The post was first written with version 1.6.2; if you need to reproduce that exact setup, install `ibm-watsonx-orchestrate==1.6.2` instead.
 
 ### File Configuration Options
 
@@ -1432,6 +1450,9 @@ Even the best developers run into a few snags. If your system isn't behaving as 
   * **Seeing a `Tool for agent not found` error?**
     This is almost always an import order issue. Remember the golden rule: **tools must be imported *before* the agents that use them.** Delete the agent, re-import your tool, and then import the agent again.
 
+  * **The agent answers with a model error, or the model is not found?**
+    The models available depend on your account and region. Run `orchestrate models list` and copy one of the listed names into the `llm:` line of your agent YAML files (for example `watsonx/openai/gpt-oss-120b`, if your account offers it), then import the agents again.
+
   * **The server fails with `Address already in use`?**
     This classic error simply means another process (likely a previous server instance) is already using a required port. Stop the old server with `orchestrate server stop` before starting a new one.
 
@@ -1453,3 +1474,35 @@ You can download the full project [here](https://github.com/ruslanmv/hello-watso
 
 The power is now in your hands. Take these concepts, explore the advanced features, and start building automations that solve real-world problems. We can't wait to see what you create.
 
+## Related tutorials
+
+- [Build a multi-agent system with watsonx.ai](/blog/How-to-build-multiagent-system-with-WatsonX)
+- [Multi-agent systems with CrewAI and watsonx](/blog/How-to-build-multi-agent-system-with-crewAI-and-Watsonx)
+- [Connect a watsonx agent to an MCP gateway](/blog/watsonx-agent-to-mcp-gateway)
+- [BeeAI Framework tutorial: build Python AI agents](/blog/BeeAI-Framework-Practical-Guide)
+
+## FAQ
+
+**What is the watsonx Orchestrate ADK?**
+
+The Agent Development Kit is IBM's Python package and `orchestrate` command line tool for building watsonx Orchestrate agents and tools as code. It includes the Developer Edition, a local Orchestrate server that runs in Docker.
+
+**What is the difference between the ADK and the Agent Builder?**
+
+The Agent Builder is the no-code screen inside watsonx Orchestrate for creating agents in the browser. The ADK builds the same kind of agents from YAML files and Python tools, which suits version control, testing and automation. This tutorial uses the ADK.
+
+**Can I try watsonx Orchestrate locally for free?**
+
+The Developer Edition runs on your own computer, but it still needs IBM credentials: a watsonx.ai account (option 1 in Step 3) or a watsonx Orchestrate instance (option 2).
+
+**How do I make one agent call other agents?**
+
+List them under `collaborators:` in the orchestrator agent's YAML and explain in its `instructions` when to use each one, as in the orchestrator agent above. Import the collaborators before the orchestrator.
+
+**Which Python version does the ADK need?**
+
+Python 3.11 to 3.14 for the current release.
+
+**Where can I get the code for this demo?**
+
+The full project is on GitHub: [ruslanmv/hello-watsonx-orchestrate](https://github.com/ruslanmv/hello-watsonx-orchestrate).
