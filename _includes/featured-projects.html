@@ -1,0 +1,148 @@
+<!-- ==========================================================================
+     Featured projects slider (homepage). Content: _data/featured_projects.yml
+     - Text-only slides sit in a horizontal scroll-snap track, so they can be swiped and
+       still work with JavaScript off.
+     - The script adds autoplay (paused on hover, focus, hidden tab and for
+       visitors who prefer reduced motion), arrows, keyboard keys and the
+       progress indicators.
+     ========================================================================== -->
+{% assign fp = site.data.featured_projects %}
+{% if fp %}
+<section class="rmv-fp" aria-roledescription="carousel" aria-label="Featured projects">
+  <style>
+    .rmv-fp{clear:both;margin:28px 0 0}
+    .rmv-fp__frame{position:relative;overflow:hidden;border-radius:18px;background:#070b16;box-shadow:0 18px 40px rgba(7,11,22,.18)}
+    .rmv-fp__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+    .rmv-fp__track::-webkit-scrollbar{display:none}
+    .rmv-fp__slide{--accent:#2ee59d;--accent-text:#03140c;position:relative;flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;display:flex;align-items:center;min-height:300px;padding:52px 56px 84px;isolation:isolate;color:#e8edf6}
+    .rmv-fp__slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 90% at 92% 30%,color-mix(in srgb,var(--accent) 26%,transparent) 0%,transparent 70%);pointer-events:none}
+    .rmv-fp__label{display:inline-block;margin:0 0 16px;color:var(--accent);background:none;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:none}
+    .rmv-fp .rmv-fp__title{margin:0 0 10px;padding:0;border:0;color:#fff;font-size:clamp(28px,3.2vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+    .rmv-fp .rmv-fp__headline{margin:0 0 12px;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:600;line-height:1.35}
+    .rmv-fp .rmv-fp__text{margin:0 0 28px;max-width:36rem;color:#a9b4c7;font-size:clamp(15px,1.15vw,17px);line-height:1.55}
+    .rmv-fp__actions{display:flex;flex-wrap:wrap;gap:12px}
+    .rmv-fp a.rmv-fp__btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid rgba(255,255,255,.28);border-radius:10px;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+    .rmv-fp a.rmv-fp__btn:hover,.rmv-fp a.rmv-fp__btn:focus-visible{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+    .rmv-fp a.rmv-fp__btn--primary{border-color:var(--accent);background:var(--accent);color:var(--accent-text)}
+    .rmv-fp a.rmv-fp__btn--primary:hover,.rmv-fp a.rmv-fp__btn--primary:focus-visible{border-color:var(--accent);background:var(--accent);color:var(--accent-text);transform:translateY(-1px)}
+    .rmv-fp__nav{position:absolute;left:56px;right:56px;bottom:28px;display:flex;align-items:center;gap:18px}
+    .rmv-fp__dots{display:flex;flex:1;gap:10px;margin:0;padding:0;list-style:none}
+    .rmv-fp__dots li{flex:1;max-width:120px;margin:0}
+    .rmv-fp__dot{display:block;width:100%;padding:10px 0;border:0;background:none;cursor:pointer}
+    .rmv-fp__dot span{display:block;position:relative;height:3px;overflow:hidden;border-radius:3px;background:rgba(255,255,255,.18)}
+    .rmv-fp__dot span::after{content:"";position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:#fff}
+    .rmv-fp__dot[aria-current="true"] span::after{transform:scaleX(1)}
+    .rmv-fp.is-playing .rmv-fp__dot[aria-current="true"] span::after{animation:rmv-fp-progress var(--fp-delay,7s) linear forwards}
+    @keyframes rmv-fp-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .rmv-fp__arrows{display:flex;gap:8px}
+    .rmv-fp__arrow{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background-color .18s ease}
+    .rmv-fp__arrow:hover,.rmv-fp__arrow:focus-visible{background:rgba(255,255,255,.1)}
+    .rmv-fp__arrow svg{width:16px;height:16px}
+    .rmv-fp__arrows[hidden],.rmv-fp__dots[hidden]{display:none}
+    @media(max-width:860px){
+      .rmv-fp__slide{align-items:flex-start;min-height:0;padding:32px 24px 76px}
+      .rmv-fp__nav{left:24px;right:24px;bottom:20px}
+      .rmv-fp .rmv-fp__text{margin-bottom:22px}
+    }
+    @media(max-width:480px){
+      .rmv-fp__actions{flex-direction:column}
+      .rmv-fp a.rmv-fp__btn{justify-content:center}
+      .rmv-fp__arrows{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){.rmv-fp__track{scroll-behavior:auto}}
+  </style>
+
+  <div class="rmv-fp__frame">
+    <div class="rmv-fp__track" tabindex="0" aria-live="off">
+      {% for p in fp %}
+      <article class="rmv-fp__slide" id="fp-{{ p.id }}" style="--accent:{{ p.accent }};--accent-text:{{ p.accent_text }}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}: {{ p.title | escape }}">
+        <div class="rmv-fp__body">
+          <span class="rmv-fp__label">{{ p.label | escape }}</span>
+          <h2 class="rmv-fp__title">{{ p.title | escape }}</h2>
+          <p class="rmv-fp__headline">{{ p.headline | escape }}</p>
+          <p class="rmv-fp__text">{{ p.text | escape }}</p>
+          <div class="rmv-fp__actions">
+            {% assign pu = p.primary.url %}{% unless pu contains "://" %}{% assign pu = pu | relative_url %}{% endunless %}
+            {% assign su = p.secondary.url %}{% unless su contains "://" %}{% assign su = su | relative_url %}{% endunless %}
+            <a class="rmv-fp__btn rmv-fp__btn--primary" href="{{ pu }}">{{ p.primary.label | escape }}</a>
+            <a class="rmv-fp__btn" href="{{ su }}">{{ p.secondary.label | escape }}</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="rmv-fp__nav">
+      <ol class="rmv-fp__dots" hidden>
+        {% for p in fp %}
+        <li><button type="button" class="rmv-fp__dot" data-index="{{ forloop.index0 }}" aria-label="Show {{ p.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}><span></span></button></li>
+        {% endfor %}
+      </ol>
+      <div class="rmv-fp__arrows" hidden>
+        <button type="button" class="rmv-fp__arrow" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="rmv-fp__arrow" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var root = document.currentScript.closest(".rmv-fp");
+    if (!root) return;
+    var track = root.querySelector(".rmv-fp__track");
+    var slides = root.querySelectorAll(".rmv-fp__slide");
+    var dots = root.querySelectorAll(".rmv-fp__dot");
+    var DELAY = 7000, index = 0, timer = null, paused = false;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (slides.length < 2) return;
+    root.querySelector(".rmv-fp__dots").hidden = false;
+    root.querySelector(".rmv-fp__arrows").hidden = false;
+    root.style.setProperty("--fp-delay", DELAY + "ms");
+
+    function mark(i) {
+      index = i;
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      slides.forEach(function (s, k) { s.setAttribute("aria-hidden", k === i ? "false" : "true"); s.inert = k !== i; });
+      restart();
+    }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? "auto" : "smooth" });
+      mark(i);
+    }
+    function restart() {
+      clearTimeout(timer);
+      root.classList.remove("is-playing");
+      if (reduce || paused) return;
+      void root.offsetWidth; /* restart the progress animation */
+      root.classList.add("is-playing");
+      timer = setTimeout(function () { go(index + 1); }, DELAY);
+    }
+    function pause(p) { paused = p; restart(); }
+
+    dots.forEach(function (d) { d.addEventListener("click", function () { go(+d.dataset.index); }); });
+    root.querySelectorAll(".rmv-fp__arrow").forEach(function (b) { b.addEventListener("click", function () { go(index + +b.dataset.dir); }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+    });
+    /* Swiping: follow the slide the track settles on. */
+    var settle;
+    track.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== index && slides[i]) mark(i);
+      }, 120);
+    }, { passive: true });
+    root.addEventListener("mouseenter", function () { pause(true); });
+    root.addEventListener("mouseleave", function () { pause(false); });
+    root.addEventListener("focusin", function () { pause(true); });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) pause(false); });
+    document.addEventListener("visibilitychange", function () { pause(document.hidden); });
+    mark(0);
+  })();
+  </script>
+</section>
+{% endif %}

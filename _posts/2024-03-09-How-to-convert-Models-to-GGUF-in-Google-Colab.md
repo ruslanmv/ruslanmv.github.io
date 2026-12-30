@@ -1,7 +1,7 @@
 ---
 title: "Convert a Hugging Face Model to GGUF in Google Colab (Step by Step)"
-description: "Convert and quantize a Hugging Face LLM to GGUF format in Google Colab using llama.cpp, then run it locally with llama.cpp or Ollama."
-last_modified_at: 2026-06-02
+description: "Convert and quantize a Hugging Face model (safetensors) to GGUF with current llama.cpp in Google Colab, choose Q4_K_M or Q8_0, and run it with llama.cpp or Ollama."
+last_modified_at: 2026-12-30
 excerpt: "How to convert Models to GGUF format"
 
 header:
@@ -13,17 +13,31 @@ header:
 
 Hello everyone today we are going to convert a LLM model from Hugging Face to GGUF Format by using Google Colab.
 
+> **Quick answer.** Clone llama.cpp, build `llama-quantize` with CMake, convert the Hugging Face folder to an f16 GGUF with `convert_hf_to_gguf.py`, then quantize it:
+>
+> ```bash
+> git clone https://github.com/ggml-org/llama.cpp
+> pip install -r llama.cpp/requirements.txt
+> cmake -S llama.cpp -B llama.cpp/build
+> cmake --build llama.cpp/build --config Release -j --target llama-quantize
+> hf download ruslanmv/Medical-Llama3-v2 --local-dir Medical-Llama3-v2
+> python llama.cpp/convert_hf_to_gguf.py Medical-Llama3-v2 --outtype f16 --outfile medical-llama3-v2-f16.gguf
+> llama.cpp/build/bin/llama-quantize medical-llama3-v2-f16.gguf medical-llama3-v2-q4_k_m.gguf Q4_K_M
+> ```
+>
+> The same commands work in a Colab cell with `!` in front. *Updated December 2026 for current llama.cpp: it no longer builds with `make`, the converter is `convert_hf_to_gguf.py` (with underscores), and the tools are in `build/bin/`. The commands above were checked against llama.cpp from December 2026.*
+
 ![](./../assets/images/posts/2024-03-09-How-to-convert-Models-to-GGUF-in-Google-Colab/hugging.png)
 
 ## Introduction
 
-GGUF (General Graph Universal Format) is an efficient format optimized for deploying large language models (LLMs) on GPUs. This tutorial will guide you through converting the "ruslanmv/Medical-Llama3-v2" model from Hugging Face to GGUF format using Google Colab.
+GGUF is the model file format used by llama.cpp and by tools built on it, such as Ollama and LM Studio. One GGUF file holds the weights, the tokenizer and the model settings, and it supports quantized weights, so a model that needs a large GPU in its original form can run on an ordinary laptop CPU, a GPU, or both. This tutorial will guide you through converting the "ruslanmv/Medical-Llama3-v2" model from Hugging Face to GGUF format using Google Colab.
 
 ## Why GGUF?
 
-- **Performance:** Optimized for fast inference on GPUs.
-- **Compatibility:** Works seamlessly with the `llama.cpp` library.
-- **Customization:** Supports quantization and fine-tuning for specific needs.
+- **Performance:** Fast inference on CPUs and GPUs, with quantized models that need far less memory.
+- **Compatibility:** Works with `llama.cpp`, Ollama, LM Studio and other llama.cpp-based tools.
+- **Customization:** Many quantization levels, from near-lossless `Q8_0` to small `Q4_K_M` and below.
 
 ## Prerequisites
 
@@ -62,7 +76,7 @@ and select L4 GPU and click save.
    - Clone the `llama.cpp` repository to access the conversion tools:
 
      ```python
-     !git clone https://github.com/ggerganov/llama.cpp.git
+     !git clone https://github.com/ggml-org/llama.cpp.git
      ```
 
 
@@ -93,7 +107,7 @@ Model quantization offers a solution. It's a technique to reduce the model's siz
 **Setting Up the Environment**
 
 ```python
-!git clone https://github.com/ggerganov/llama.cpp.git
+!git clone https://github.com/ggml-org/llama.cpp.git
 !apt update
 !apt install -y build-essential cmake git libssl-dev libcurl4-openssl-dev
 ```
@@ -104,11 +118,12 @@ We start by cloning the `llama.cpp` repository, which provides essential tools f
 
 ```python
 from IPython.display import clear_output
-!make
+!cmake -S llama.cpp -B llama.cpp/build
+!cmake --build llama.cpp/build --config Release -j --target llama-quantize llama-imatrix llama-gguf-split llama-cli
 clear_output(wait=True)
 ```
 
-Here, we use the `make` command to compile the code within `llama.cpp`, providing us with the tools we need for quantization. (If you're using CUDA, there are specific commands for enabling it, but we'll keep it simple for now.)
+Here, we use CMake to compile the tools we need for quantization; they end up in `llama.cpp/build/bin/`. llama.cpp used to build with `make`, but the Makefile has been replaced by CMake, and running `make` now stops with a "Build system changed" message. Building only the four tools we use keeps the build to a few minutes. (For a CUDA build, add `-DGGML_CUDA=ON` to the first command; quantizing does not need it.)
 
 **Core Quantization Process**
 
@@ -143,7 +158,7 @@ This section imports various Python modules, primarily for handling files, inter
 
 ```python
 def generate_importance_matrix(model_path, train_data_path):
-    imatrix_command = f"./llama-imatrix -m ../{model_path} -f {train_data_path} -ngl 99 --output-frequency 10"
+    imatrix_command = f"./build/bin/llama-imatrix -m ../{model_path} -f {train_data_path} -ngl 99 --output-frequency 10"
 
     os.chdir("llama.cpp")
 
@@ -175,7 +190,7 @@ def split_upload_model(model_path, repo_id,HF_TOKEN, split_max_tensors=256, spli
     if HF_TOKEN is None:
         raise ValueError("You have to be logged in.")
     
-    split_cmd = f"llama.cpp/llama-gguf-split --split --split-max-tensors {split_max_tensors}"
+    split_cmd = f"llama.cpp/build/bin/llama-gguf-split --split --split-max-tensors {split_max_tensors}"
     if split_max_size:
         split_cmd += f" --split-max-size {split_max_size}"
     split_cmd += f" {model_path} {model_path.split('.')[0]}"
@@ -278,7 +293,7 @@ llama-cli --hf-repo {new_repo_id} --hf-file {quantized_gguf_name} -p "Your promp
 llama-server --hf-repo {new_repo_id} --hf-file {quantized_gguf_name} -c 2048
 
 
-For more advanced usage, refer to the [llama.cpp repository](https://github.com/ggerganov/llama.cpp).
+For more advanced usage, refer to the [llama.cpp repository](https://github.com/ggml-org/llama.cpp).
 """
 
     # Convert card_text to BytesIO object
@@ -332,14 +347,14 @@ def process_model(model_id, q_method, use_imatrix, private_repo, train_data_file
             else "*.bin"
         )
 
-        dl_pattern += pattern
+        dl_pattern.append(pattern)
 
-        api.snapshot_download(repo_id=model_id, local_dir=model_name, local_dir_use_symlinks=False, allow_patterns=dl_pattern)
+        api.snapshot_download(repo_id=model_id, local_dir=model_name, allow_patterns=dl_pattern)
         print("Model downloaded successfully!")
         print(f"Current working directory: {os.getcwd()}")
         print(f"Model directory contents: {os.listdir(model_name)}")
 
-        conversion_script = "convert-hf-to-gguf.py"
+        conversion_script = "convert_hf_to_gguf.py"
         fp16_conversion = f"python llama.cpp/{conversion_script} {model_name} --outtype f16 --outfile {fp16}"
         result = subprocess.run(fp16_conversion, shell=True, capture_output=True)
         print(result)
@@ -368,9 +383,9 @@ def process_model(model_id, q_method, use_imatrix, private_repo, train_data_file
         quantized_gguf_name = f"{model_name.lower()}-{q_method.lower()}-imat.gguf" if use_imatrix else f"{model_name.lower()}-{q_method.lower()}.gguf"
         quantized_gguf_path = quantized_gguf_name
         if use_imatrix:
-            quantise_ggml = f"./llama.cpp/llama-quantize --imatrix {imatrix_path} {fp16} {quantized_gguf_path} {q_method}"
+            quantise_ggml = f"./llama.cpp/build/bin/llama-quantize --imatrix {imatrix_path} {fp16} {quantized_gguf_path} {q_method}"
         else:
-            quantise_ggml = f"./llama.cpp/llama-quantize {fp16} {quantized_gguf_path} {q_method}"
+            quantise_ggml = f"./llama.cpp/build/bin/llama-quantize {fp16} {quantized_gguf_path} {q_method}"
         result = subprocess.run(quantise_ggml, shell=True, capture_output=True)
         if result.returncode != 0:
             raise Exception(f"Error quantizing: {result.stderr}")
@@ -585,6 +600,38 @@ This downloads the quantized model, in our example `Medical-Llama3-v2.gguf`, to 
 * **Hugging Face Hub:**  This is a convenient platform to store and share your models.
 
 
+## Which quantization should I choose?
+
+| Type | Size compared with f16 | When to use it |
+|---|---|---|
+| `Q8_0` | about half | Almost no quality loss; use it when you have the memory |
+| `Q6_K` | about 40% | Very close to Q8_0, a bit smaller |
+| `Q5_K_M` | about 35% | Good quality with a clear size saving |
+| `Q4_K_M` | about 30% | The usual default: good balance of size, speed and quality |
+| `IQ3_M`, `IQ4_XS` | smaller still | For tight memory; best made with an importance matrix (the `imatrix` option above) |
+
+As a rough guide, an 8B model is about 16 GB in f16, about 8.5 GB in `Q8_0` and about 5 GB in `Q4_K_M`. If you are unsure, start with `Q4_K_M` and move up if answers get worse.
+
+## Run the GGUF model locally
+
+With llama.cpp, for a quick test from the command line:
+
+```bash
+llama.cpp/build/bin/llama-cli -m medical-llama3-v2-q4_k_m.gguf -p "What are the symptoms of anemia?" -st
+```
+
+`-st` (single turn) prints one answer and exits; leave it out to keep chatting with the model.
+
+With Ollama, point a `Modelfile` at the file and create a model from it:
+
+```bash
+echo "FROM ./medical-llama3-v2-q4_k_m.gguf" > Modelfile
+ollama create medical-llama3 -f Modelfile
+ollama run medical-llama3
+```
+
+If you uploaded the GGUF to the Hugging Face Hub with the app above, Ollama can also run it straight from there: `ollama run hf.co/<your-username>/<repo-name>:Q4_K_M`.
+
 ## Conclusion
 
 Congratulations! You've successfully converted the "ruslanmv/Medical-Llama3-v2" model from Hugging Face to the GGUF format using Google Colab. The GGUF version of your model is now ready for efficient deployment and inference using the `llama.cpp` library. Experiment with quantization settings to further optimize the model's size and performance.
@@ -594,5 +641,40 @@ Congratulations! You've successfully converted the "ruslanmv/Medical-Llama3-v2" 
 Yo can see complete Python at the following [Google Colab notebook](https://colab.research.google.com/github/ruslanmv/convert-model-to-gguf/blob/master/LLM_to_GGUF.ipynb)
 
 [![](./../assets/images/posts/2024-03-09-How-to-convert-Models-to-GGUF-in-Google-Colab/2024-06-30-21-28-22.png)](https://colab.research.google.com/github/ruslanmv/convert-model-to-gguf/blob/master/LLM_to_GGUF.ipynb)
+
+If the notebook still runs `make` or calls `convert-hf-to-gguf.py`, apply the same three changes as in this post: build with CMake, use `convert_hf_to_gguf.py`, and call the tools from `llama.cpp/build/bin/`.
+
+## Related tutorials
+
+- [Download Hugging Face models to a custom folder](/blog/How-to-download-and-save-HuggingFace-models-to-custom-path)
+- [Fine-tune Llama 3 with Unsloth (LoRA) and export to GGUF](/blog/Fine-tune-Llama-3-with-Unsloth-LoRA-Alpaca-and-GGUF)
+- [Run Ollama and Open WebUI locally](/blog/How-to-run-ollama-webui-locally)
+- [Fine-tune large language models](/blog/How-to-Finetuning-Large-Language-Models)
+
+## FAQ
+
+**How do I convert safetensors to GGUF?**
+
+Download the model folder (it contains the `.safetensors` files and `config.json`), then run `python llama.cpp/convert_hf_to_gguf.py <folder> --outtype f16 --outfile model-f16.gguf`.
+
+**Why does `make` fail in llama.cpp?**
+
+llama.cpp now builds only with CMake: `cmake -B build` then `cmake --build build --config Release`. The tools are created in `build/bin/`.
+
+**Where is convert-hf-to-gguf.py?**
+
+It is now called `convert_hf_to_gguf.py`, with underscores, in the root of the llama.cpp repository.
+
+**Can I convert to GGUF without a GPU?**
+
+Yes. Converting and quantizing run on the CPU; the GPU in Colab only speeds up the optional importance matrix step. What you need most is disk space and RAM for the f16 file.
+
+**Which quantization is best?**
+
+`Q4_K_M` is the usual default. Use `Q8_0` if you have the memory and want almost no quality loss.
+
+**How do I run a GGUF model in Ollama?**
+
+Create a `Modelfile` with `FROM ./model.gguf`, then `ollama create my-model -f Modelfile` and `ollama run my-model`.
 
 **Congratulations!** Yyou should be able to convert and download the GGUF format of the "ruslanmv/Medical-Llama3-v2" model efficiently.

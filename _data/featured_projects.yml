@@ -1,0 +1,44 @@
+# Featured projects slider on the homepage (_includes/featured-projects.html).
+# Keep each slide light: a label, the name, one headline, one short sentence, two buttons (no images).
+# The first entry is shown first.
+#   accent      : the slide's colour (label, glow, primary button)
+#   accent_text : text colour on the primary button
+- id: agent-matrix
+  label: Flagship project
+  title: Agent-Matrix
+  headline: The self-healing operating system for AI agents.
+  text: Find, install and run verified agents, MCP servers and tools from Matrix Hub.
+  primary: { label: Explore Matrix Hub, url: "https://www.matrixhub.io/" }
+  secondary: { label: About Agent-Matrix, url: "https://agent-matrix.github.io/" }
+  accent: "#2ee59d"
+  accent_text: "#03140c"
+
+- id: ollabridge
+  label: LLM gateway
+  title: OllaBridge
+  headline: One gateway. Every LLM. Anywhere.
+  text: All your local and cloud models behind one OpenAI-compatible URL.
+  primary: { label: Visit OllaBridge, url: "https://ollabridge.com/" }
+  secondary: { label: Read the introduction, url: "/blog/ollabridge-use-your-gpu-from-anywhere/" }
+  accent: "#8b7bff"
+  accent_text: "#0b0820"
+
+- id: gitpilot
+  label: AI coding assistant
+  title: GitPilot
+  headline: A team of AI agents for your repository.
+  text: They read your code, plan the change, write it and open the pull request.
+  primary: { label: Explore GitPilot, url: "/gitpilot/" }
+  secondary: { label: View on GitHub, url: "https://github.com/ruslanmv/gitpilot" }
+  accent: "#ff7a45"
+  accent_text: "#1e0b02"
+
+- id: bot-mmorpg-ai
+  label: Gaming AI
+  title: BOT-MMORPG-AI
+  headline: Make your own gaming AI.
+  text: Record your gameplay, train a neural network on it, and watch it play.
+  primary: { label: Explore the project, url: "/BOT-MMORPG-AI/" }
+  secondary: { label: AI Gaming stories, url: "/ai-gaming/" }
+  accent: "#ffc83d"
+  accent_text: "#1a1200"
